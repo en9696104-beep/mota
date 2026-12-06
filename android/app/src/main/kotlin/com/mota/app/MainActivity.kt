@@ -12,5 +12,10 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler { call, result ->
                 WorkNative.handle(call, result, this)
             }
+        // 应用内更新：校验通过后拉起系统安装器
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, ApkInstaller.CHANNEL)
+            .setMethodCallHandler { call, result ->
+                ApkInstaller.handle(call, result, this)
+            }
     }
 }

@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- 下载 GGUF 模型需要网络；推理全程本地进行，不联网 -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- 应用内更新：安装下载好的 APK（Android 8+ 未知来源安装） -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
 
     <application
         android:label="MOTA"
@@ -48,6 +50,16 @@
             android:name=".RunCommandService"
             android:exported="true"
             android:process=":shell"/>
+        <!-- 应用内更新：FileProvider 授权临时 APK 给系统安装器 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"/>
+        </provider>
         <!-- Shizuku 客户端提供者（Shizuku 官方集成要求） -->
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
@@ -80,6 +92,11 @@
         <intent>
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="https"/>
+        </intent>
+        <!-- 应用内安装：查询可处理 APK 的安装器（Android 11+ 包可见性） -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:mimeType="application/vnd.android.package-archive"/>
         </intent>
     </queries>
 </manifest>

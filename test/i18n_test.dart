@@ -56,6 +56,9 @@ void main() {
         '魔搭 ModelScope',
         '手动上传',
         '设为默认下载源',
+        '下载并安装',
+        '备用下载',
+        '更新失败',
       ];
       for (final key in mustHave) {
         expect(en.containsKey(key), isTrue, reason: '缺少映射: $key');

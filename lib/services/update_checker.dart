@@ -5,16 +5,32 @@ import 'package:dio/dio.dart';
 import '../config/app_config.dart';
 
 /// 远端版本信息（[AppConfig.updateUrls] 指向的 JSON 结构）
+///
+/// [downloadUrl] 必须是「裸 APK 直链」，即 content-type 为
+/// application/vnd.android.package-archive、下载后文件名以 .apk 结尾。
+/// 可选校验字段 [sha256]/[size] 用于下载完成后验证完整性（防止下载到
+/// 半截文件或被替换成 zip 交付包）；[mirrorUrl] 为备用下载地址。
 class UpdateInfo {
   const UpdateInfo({
     required this.version,
     required this.downloadUrl,
     required this.releaseNotes,
+    this.sha256,
+    this.size,
+    this.mirrorUrl,
+    this.mirrorNote,
   });
 
   final String version;
   final String downloadUrl;
   final String releaseNotes;
+  final String? sha256;
+  final int? size;
+  final String? mirrorUrl;
+  final String? mirrorNote;
+
+  /// 是否存在可用于完整性校验的元数据
+  bool get hasIntegrityInfo => sha256 != null || size != null;
 }
 
 /// 检查更新结果：info 与 reason 二选一
@@ -58,11 +74,18 @@ class UpdateChecker {
         final downloadUrl = json['download_url'] as String?;
         if (version == null || version.isEmpty) continue;
         if (downloadUrl == null || downloadUrl.isEmpty) continue;
+        final rawSize = json['size'];
         return UpdateCheckResult(
           info: UpdateInfo(
             version: version,
             downloadUrl: downloadUrl,
             releaseNotes: json['release_notes'] as String? ?? '',
+            sha256: json['sha256'] as String?,
+            size: rawSize is int
+                ? rawSize
+                : (rawSize is String ? int.tryParse(rawSize) : null),
+            mirrorUrl: json['mirror_url'] as String?,
+            mirrorNote: json['mirror_note'] as String?,
           ),
         );
       } catch (_) {

@@ -133,6 +133,13 @@ class AppTranslations extends Translations {
     '（未提供更新说明）': '(No release notes)',
     '暂不更新': 'Later',
     '立即更新': 'Update Now',
+    '下载并安装': 'Download & Install',
+    '备用下载': 'Backup link',
+    '正在下载安装包 @p%': 'Downloading installer @p%',
+    '更新失败': 'Update failed',
+    '安装未启动': 'Installer did not start',
+    '请检查系统是否允许安装未知来源应用':
+        'Please allow installing unknown apps in system settings',
     '打开失败': 'Could not open',
     '下载地址无效': 'Invalid download URL',
     '未找到可处理该链接的应用': 'No app can handle this link',

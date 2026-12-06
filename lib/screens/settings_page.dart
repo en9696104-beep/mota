@@ -11,6 +11,7 @@ import '../services/ask_user_service.dart';
 import '../services/locale_service.dart';
 import '../services/memory_service.dart';
 import '../services/model_repository.dart';
+import '../services/apk_install_service.dart';
 import '../services/remote/api_model_service.dart';
 import '../services/update_checker.dart';
 import '../theme/app_theme.dart';
@@ -28,7 +29,10 @@ class SettingsPage extends StatefulWidget {
 class _SettingsPageState extends State<SettingsPage> {
   bool _checking = false;
 
-  /// 检查更新：多源拉远端版本 JSON → 比较 → 有新版本弹窗（可直接跳转 download_url）
+  /// 应用内下载进度（0~1），null 表示未在下载
+  final RxnDouble _apkProgress = RxnDouble();
+
+  /// 检查更新：多源拉远端版本 JSON → 比较 → 有新版本弹窗
   Future<void> _checkUpdate() async {
     if (_checking) return;
     setState(() => _checking = true);
@@ -95,6 +99,33 @@ class _SettingsPageState extends State<SettingsPage> {
                 fontSize: 11,
               ),
             ),
+            Obx(() {
+              final p = _apkProgress.value;
+              if (p == null) return const SizedBox.shrink();
+              return Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '正在下载安装包 @p%'.trParams({
+                        'p': '${(p * 100).round()}',
+                      }),
+                      style: const TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 11,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    LinearProgressIndicator(
+                      value: p,
+                      color: AppColors.accent,
+                      backgroundColor: AppColors.surfaceHigh,
+                    ),
+                  ],
+                ),
+              );
+            }),
           ],
         ),
         actions: [
@@ -105,20 +136,61 @@ class _SettingsPageState extends State<SettingsPage> {
               style: const TextStyle(color: AppColors.textSecondary),
             ),
           ),
+          if (info.mirrorUrl != null && info.mirrorUrl!.isNotEmpty)
+            TextButton(
+              onPressed: () => _openDownload(info.mirrorUrl!),
+              child: Text(
+                '备用下载'.tr,
+                style: const TextStyle(color: AppColors.textSecondary),
+              ),
+            ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: AppColors.accent,
               foregroundColor: Colors.black,
             ),
-            onPressed: () => _openDownload(info.downloadUrl),
+            onPressed: () => _downloadAndInstall(info),
             child: Text(
-              '立即更新'.tr,
+              '下载并安装'.tr,
               style: const TextStyle(fontWeight: FontWeight.w600),
             ),
           ),
         ],
       ),
     );
+  }
+
+  /// 应用内下载 → 完整性校验 → 调起系统安装器
+  Future<void> _downloadAndInstall(UpdateInfo info) async {
+    _apkProgress.value = 0.0;
+    try {
+      final file = await ApkInstallService.instance.download(
+        version: info.version,
+        urls: ApkInstallService.urlsFrom(info),
+        expectedSha256: info.sha256,
+        expectedSize: info.size,
+        onProgress: (p) => _apkProgress.value = p,
+      );
+      _apkProgress.value = null;
+      if (!mounted) return;
+      final ok = await ApkInstallService.instance.install(file);
+      if (!ok) {
+        Get.snackbar(
+          '安装未启动'.tr,
+          '请检查系统是否允许安装未知来源应用'.tr,
+          snackPosition: SnackPosition.BOTTOM,
+          duration: const Duration(seconds: 5),
+        );
+      }
+    } catch (e) {
+      _apkProgress.value = null;
+      Get.snackbar(
+        '更新失败'.tr,
+        '$e',
+        snackPosition: SnackPosition.BOTTOM,
+        duration: const Duration(seconds: 6),
+      );
+    }
   }
 
   /// 打开远端下载地址（系统浏览器）

@@ -2,34 +2,35 @@
 
 本地大模型（GGUF）应用：在设备端离线运行开源模型，提供模型商店、API 模型接入与多模型协作。支持 **Android** 与 **Linux 桌面**。
 
-> **当前源码版本 v3.2.0** · Apache License 2.0 · [下载安装包](#下载安装) ⬇️
+> **当前源码版本 v3.2.1** · Apache License 2.0 · [下载安装包](#下载安装) ⬇️
 
 ## 下载安装
 
-> ### ⬇️ 一键下载 [v3.2.0 Release](https://github.com/en9696104-beep/mota/releases/tag/v3.2.0)
+> ### ⬇️ 一键下载 [v3.2.1 Release](https://github.com/en9696104-beep/mota/releases/tag/v3.2.1)
 >
 > 进入 Release 页面后，在 **Assets** 区域下载对应文件（点开即可看到下载次数）：
 
 | 平台 | 安装包 | 大小 | 说明 |
 |---|---|---|---|
-| Android (arm64) | [mota-v3.2.0-android-arm64.apk](https://github.com/en9696104-beep/mota/releases/download/v3.2.0/mota-v3.2.0-android-arm64.apk) | 181.7 MB | 下载后确认为 `.apk` 再安装 |
-| Linux (x64) | [mota-v3.2.0-linux-x64.tar.gz](https://github.com/en9696104-beep/mota/releases/download/v3.2.0/mota-v3.2.0-linux-x64.tar.gz) | 37.3 MB | 解压后进入 `bundle/` 运行可执行文件 |
+| Android (arm64) | [mota-v3.2.1-android-arm64.apk](https://github.com/en9696104-beep/mota/releases/download/v3.2.1/mota-v3.2.1-android-arm64.apk) | 181.8 MB | 裸 APK 直链，下载后可直接安装 |
+| Linux (x64) | [mota-v3.2.1-linux-x64.tar.gz](https://github.com/en9696104-beep/mota/releases/download/v3.2.1/mota-v3.2.1-linux-x64.tar.gz) | 37.3 MB | 解压后进入 `bundle/` 运行可执行文件 |
 
-- **国内备用地址**：[文叔叔交付包](https://c.wss.ink/f/lfkucpny3ol)（约 110 MB）。GitHub 下载慢或中断时**优先用这个**，国内 CDN 更快更稳。
-- 当前可下载的是 **v3.2.0 稳定版**，新增「下载源可选」（HF 官方 / HF 镜像 / 魔搭 / 手动上传）。
-- 应用内「设置 → 检查更新」也会给出最新下载地址。
+- **推荐用应用内更新**：打开 App →「设置 → 检查更新 → 下载并安装」。App 会在下载完成后**自动校验文件大小与 SHA256**，校验不通过绝不安装，并自动切换备用直链重试。这是最稳妥的安装方式。
+- 当前可下载的是 **v3.2.1 稳定版**：彻底整治 APK 安装问题（应用内下载校验 + 一键安装），并继承 v3.2.0 的「下载源可选」。
+- **关于「下载下来是 zip」**：这是因为点到了**国内备用地址**——文叔叔存的是**交付包 zip**（内含 APK 与说明文件），不是裸 APK，必须**先解压、取出里面的 `.apk` 再安装**。GitHub Release 上的才是可直接安装的裸 APK，两者别混用。备用地址仅作 GitHub 下载慢/中断时的兜底：
 
-### ⚠️ 安装不了？先检查下载是否完整
+  > 备用（zip 交付包，需解压取 APK）：[文叔叔](https://c.wss.ink/f/lfkucpny3ol) · 约 110 MB
 
-APK 有 **181.7 MB（190571678 字节）**，网络中断会导致文件不完整，表现为「下载下来是 zip」「解析软件包时出现问题」「点击没反应」。排查步骤：
+### ⚠️ 安装不了？按此排查
 
-1. **看文件大小**：下载后的 APK 必须正好是 **190571678 字节（约 181.7 MB）**。小于这个数就是没下完 → 重新下载，或改用上面的**国内备用地址**。
-2. **看后缀名**：确认文件是 `.apk` 结尾；若被浏览器存成 `.zip`/`.apk.zip`，重命名为 `.apk`。
-3. **校验哈希**（可选）：Release 里附了 `SHA256SUMS.txt`，APK 的正确 SHA256 为：
-   `5319c97fe437c886c1ae5dfec4a264e417e940d145a77ce9980e1da7f375d60d`
+1. **确认拿到的是裸 APK**：文件名应以 `.apk` 结尾、大小约 **181.8 MB（190604998 字节）**。如果你手上是一个 zip 包或 HTML 文件，说明下的是备用交付包或网页，不是安装包。
+2. **校验哈希**：Release 附了 `SHA256SUMS.txt`，APK 的正确 SHA256 为：
+   `b790a4944a88f7cf3cd2de6c54e229414bae6241726477ebb76c753a3187205e`
    - Linux/macOS：`sha256sum 文件名.apk`
    - Windows：`certutil -hashfile 文件名.apk SHA256`
-4. 哈希一致仍装不上，多为**旧版签名冲突**：先卸载已装的 MOTA 再装（本机数据会保留在内部存储）。
+   - 哈希不符 = 文件未下完整或被替换 → 删掉重下，优先用应用内更新。
+3. **签名冲突**：哈希一致仍装不上，多为**旧版签名冲突** → 先卸载已装的 MOTA 再装（本机数据会保留在内部存储）。
+4. **未知来源安装**：Android 8+ 首次安装需允许「安装未知应用」权限，按系统弹窗授权即可。
 
 ## 功能亮点
 
