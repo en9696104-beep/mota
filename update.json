@@ -1,5 +1,9 @@
 {
   "version": "3.2.0",
-  "download_url": "https://c.wss.ink/f/lfkucpny3ol",
-  "release_notes": "MOTA v3.2.0\n\n- 新增「选择下载源」：HF 官方 / HF 镜像（国内加速）/ 魔搭 ModelScope / 手动上传\n- 记住默认源；投影器随主源同 host 切换；不改数据文件，远端缓存零迁移\n- 仓库整洁化：README 置顶下载入口\n- 继承 v3.1.4：修复商店卡片「超长蛋挞」布局；v3.1.3：检查更新三源回退；v3.1.2：模型名无省略号、Apache 2.0、16KB 页对齐\n- 全量 131/131 测试通过\n\nAndroid 若下载得到 zip 后缀，改回 .apk 后安装。完整说明见仓库 README。"
+  "download_url": "https://github.com/en9696104-beep/mota/releases/download/v3.2.0/mota-v3.2.0-android-arm64.apk",
+  "sha256": "5319c97fe437c886c1ae5dfec4a264e417e940d145a77ce9980e1da7f375d60d",
+  "size": 190571678,
+  "mirror_url": "https://c.wss.ink/f/lfkucpny3ol",
+  "mirror_note": "文叔叔备用：这是交付包 zip，需解压取出 APK 后再安装；主链接是可直接安装的裸 APK",
+  "release_notes": "MOTA v3.2.0\n\n- 新增「选择下载源」：HF 官方 / HF 镜像（国内加速）/ 魔搭 ModelScope / 手动上传\n- 记住默认源；投影器随主源同 host 切换；不改数据文件，远端缓存零迁移\n- 仓库整洁化：README 置顶下载入口\n- 继承 v3.1.4：修复商店卡片「超长蛋挞」布局；v3.1.3：检查更新三源回退；v3.1.2：模型名无省略号、Apache 2.0、16KB 页对齐\n- 全量 131/131 测试通过\n\n下载已改为 GitHub Release 裸 APK 直链（文件名 .apk、可直接安装）。国内备用链接是 zip 交付包，需解压取 APK。完整说明见仓库 README。"
 }
