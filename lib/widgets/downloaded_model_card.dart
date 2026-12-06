@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../controllers/my_models_controller.dart';
+import '../controllers/store_controller.dart';
 import '../data/models/ai_model.dart';
 import '../routes/app_routes.dart';
+import '../services/storage_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/format_theme.dart';
 import 'format_badge.dart';
@@ -160,6 +162,69 @@ class DownloadedModelCard extends StatelessWidget {
     await controller.removeModel(model.id);
   }
 
+  /// 投影器状态条：已装则显示就绪；未装则显示「补装」，点击单独下载投影器。
+  /// 用 Obx 监听补装进度；每次 rebuild 同步读取本地投影器文件状态。
+  Widget _projectorChip() {
+    final store = Get.find<StoreController>();
+    return Obx(() {
+      final downloading = store.isDownloadingProjector(model.id);
+      final progress = store.projectorProgressOf(model.id);
+      // 同步读取文件系统，补装完成后随进度清空触发的 rebuild 自动刷新
+      final has = StorageService.to.projectorPathFor(model.id) != null;
+      final label = downloading
+          ? '安装投影器 @p%'.trParams({
+              'p': (progress * 100).toInt().toString(),
+            })
+          : has
+              ? '投影器已就绪'.tr
+              : '补装投影器'.tr;
+      return GestureDetector(
+        onTap: downloading ? null : () => store.installProjector(model),
+        behavior: HitTestBehavior.opaque,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+            color: has && !downloading
+                ? AppColors.accentSoft
+                : AppColors.surfaceHigh,
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(
+              color: has && !downloading
+                  ? AppColors.accent.withValues(alpha: 0.5)
+                  : AppColors.border,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                downloading
+                    ? Icons.downloading_rounded
+                    : has
+                        ? Icons.check_circle_outline_rounded
+                        : Icons.view_in_ar_outlined,
+                size: 12,
+                color: has && !downloading
+                    ? AppColors.accent
+                    : AppColors.textTertiary,
+              ),
+              const SizedBox(width: 4),
+              Text(
+                label,
+                style: TextStyle(
+                  color: has && !downloading
+                      ? AppColors.accent
+                      : AppColors.textSecondary,
+                  fontSize: 10,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -218,6 +283,10 @@ class DownloadedModelCard extends StatelessWidget {
                 ),
               ],
             ),
+            if (model.needsProjector) ...[
+              const SizedBox(height: 6),
+              _projectorChip(),
+            ],
             const SizedBox(height: 8),
             Wrap(
               spacing: 4,

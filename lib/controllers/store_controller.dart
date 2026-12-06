@@ -59,6 +59,9 @@ class StoreController extends GetxController {
   /// 下载进度：模型 id -> 0.0 ~ 1.0（key 存在即正在下载）
   final progress = <String, double>{}.obs;
 
+  /// 投影器补装进度（与主模型进度分开，互不干扰）
+  final projectorProgress = <String, double>{}.obs;
+
   /// 筛选面板是否展开
   final panelExpanded = false.obs;
 
@@ -235,18 +238,25 @@ class StoreController extends GetxController {
     final initial = (saved != null && sources.contains(saved))
         ? saved
         : sources.first;
+    final projectorPref = await loadDownloadProjectorPreference();
 
-    final source = await DownloadSourceSheet.show(
+    final choice = await DownloadSourceSheet.show(
       sources: sources,
       initial: initial,
+      needsProjector: model.needsProjector,
+      initialDownloadProjector: resolveDownloadProjector(projectorPref),
     );
-    if (source == null) return;
+    if (choice == null) return;
 
-    if (source == DownloadSource.localImport) {
+    if (choice.source == DownloadSource.localImport) {
       await _importLocalFile();
       return;
     }
-    await startDownload(model, source: source);
+    await startDownload(
+      model,
+      source: choice.source,
+      downloadProjector: choice.downloadProjector,
+    );
   }
 
   /// 手动上传：复用已有导入服务（选择本地文件 → 架构面板 → 落库）。
@@ -271,7 +281,12 @@ class StoreController extends GetxController {
 
   /// 开始真实下载（dio → .tmp → rename 原子完成）。
   /// [source] 为空时兼容旧调用：取第一个可用的 URL 源。
-  Future<void> startDownload(AiModel model, {DownloadSource? source}) async {
+  /// [downloadProjector] 为 false 时只下主模型，投影器可稍后补装。
+  Future<void> startDownload(
+    AiModel model, {
+    DownloadSource? source,
+    bool downloadProjector = true,
+  }) async {
     if (isDownloaded(model.id) || isDownloading(model.id)) return;
 
     final effective = source ?? model.availableSources.firstWhere(
@@ -294,13 +309,17 @@ class StoreController extends GetxController {
         id: model.id,
         url: url,
         projectorUrl: model.projectorUrlFor(effective),
+        downloadProjector: downloadProjector,
         onProgress: (p) => progress[model.id] = p,
       );
       if (ok) {
         await _myModels.addModel(model);
         Get.snackbar(
           '下载完成'.tr,
-          '@name 已保存到本地'.trParams({'name': model.name}),
+          downloadProjector && model.needsProjector
+              ? '@name 已保存到本地'.trParams({'name': model.name})
+              : '@name 已保存（未装投影器，可在我的模型里补装）'
+                  .trParams({'name': model.name}),
           snackPosition: SnackPosition.BOTTOM,
         );
       }
@@ -315,8 +334,69 @@ class StoreController extends GetxController {
     }
   }
 
+  /// 为已下载的模型单独补装多模态投影器。
+  /// 仅使用偏好中的默认源（投影器与主模型必须同族同源）。
+  Future<void> installProjector(AiModel model) async {
+    if (!model.needsProjector ||
+        isDownloadingProjector(model.id) ||
+        !isDownloaded(model.id)) {
+      return;
+    }
+    final saved = await loadDefaultSource();
+    final sources = model.availableSources;
+    final effective = (saved != null && sources.contains(saved))
+        ? saved
+        : sources.firstWhere(
+            (s) => s.isRemote,
+            orElse: () => DownloadSource.localImport,
+          );
+    final projectorUrl = model.projectorUrlFor(effective);
+    if (projectorUrl == null || projectorUrl.isEmpty) {
+      Get.snackbar(
+        '无法下载'.tr,
+        '该来源暂未提供投影器地址'.tr,
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
+
+    projectorProgress[model.id] = 0.0;
+    try {
+      final ok = await DownloadService.instance.downloadProjectorOnly(
+        id: model.id,
+        url: projectorUrl,
+        onProgress: (p) => projectorProgress[model.id] = p,
+      );
+      if (ok) {
+        Get.snackbar(
+          '投影器已安装'.tr,
+          '@name 现在可以使用多模态能力'
+              .trParams({'name': model.name}),
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      }
+    } catch (e) {
+      Get.snackbar(
+        '投影器安装失败'.tr,
+        e.toString(),
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    } finally {
+      projectorProgress.remove(model.id);
+    }
+  }
+
   /// 取消下载
   void cancelDownload(String id) => DownloadService.instance.cancel(id);
+
+  /// 取消投影器补装
+  void cancelProjectorDownload(String id) =>
+      DownloadService.instance.cancel(id);
+
+  bool isDownloadingProjector(String id) =>
+      DownloadService.instance.isDownloadingProjector(id);
+
+  double projectorProgressOf(String id) => projectorProgress[id] ?? 0;
 
   // ---------- 过滤逻辑：维度间 AND，维度内 OR ----------
 

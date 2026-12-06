@@ -107,8 +107,36 @@ String? resolveUrl(String? url, DownloadSource source) {
   }
 }
 
+/// 一次下载的用户选择：来源 + 是否同时下载多模态投影器。
+///
+/// 投影器开关只对 [AiModel.needsProjector] 为 true 的模型有意义，
+/// 但作为值对象不持有模型引用，方便在面板与控制器间传递与测试。
+class DownloadChoice {
+  const DownloadChoice({
+    required this.source,
+    required this.downloadProjector,
+  });
+
+  final DownloadSource source;
+
+  /// 是否同时下载投影器（多模态必备；关闭则仅下主模型）
+  final bool downloadProjector;
+
+  @override
+  bool operator ==(Object other) =>
+      other is DownloadChoice &&
+      other.source == source &&
+      other.downloadProjector == downloadProjector;
+
+  @override
+  int get hashCode => Object.hash(source, downloadProjector);
+}
+
 /// 默认下载源偏好键
 const String defaultDownloadSourceKey = 'default_download_source_v1';
+
+/// 投影器下载偏好键
+const String downloadProjectorKey = 'download_projector_v1';
 
 /// 读取用户保存的默认下载源；无偏好或值非法返回 null
 Future<DownloadSource?> loadDefaultSource() async {
@@ -121,4 +149,21 @@ Future<void> saveDefaultSource(DownloadSource source) async {
   if (!source.isRemote) return;
   final prefs = await SharedPreferences.getInstance();
   await prefs.setString(defaultDownloadSourceKey, source.name);
+}
+
+/// 读取投影器下载偏好；null 表示用户从未设置。
+///
+/// 未设置时保持旧行为（默认下载），确保升级后老用户体验不变。
+Future<bool?> loadDownloadProjectorPreference() async {
+  final prefs = await SharedPreferences.getInstance();
+  return prefs.getBool(downloadProjectorKey);
+}
+
+/// 解析投影器开关的生效值：未设置默认 true（下载）。
+bool resolveDownloadProjector(bool? preference) => preference ?? true;
+
+/// 保存投影器下载偏好
+Future<void> saveDownloadProjectorPreference(bool download) async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setBool(downloadProjectorKey, download);
 }

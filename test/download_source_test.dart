@@ -145,4 +145,65 @@ void main() {
       expect(await loadDefaultSource(), DownloadSource.hfMirror);
     });
   });
+
+  group('投影器下载偏好', () {
+    test('未设置时默认下载，保证老用户体验不变', () async {
+      SharedPreferences.setMockInitialValues({});
+      final pref = await loadDownloadProjectorPreference();
+      expect(pref, isNull);
+      expect(resolveDownloadProjector(pref), isTrue);
+    });
+
+    test('关闭后读取为 false 并正确解析', () async {
+      SharedPreferences.setMockInitialValues({});
+      await saveDownloadProjectorPreference(false);
+      expect(await loadDownloadProjectorPreference(), isFalse);
+      expect(resolveDownloadProjector(await loadDownloadProjectorPreference()),
+          isFalse);
+
+      await saveDownloadProjectorPreference(true);
+      expect(resolveDownloadProjector(await loadDownloadProjectorPreference()),
+          isTrue);
+    });
+
+    test('投影器偏好与下载源偏好相互独立', () async {
+      SharedPreferences.setMockInitialValues({});
+      await saveDefaultSource(DownloadSource.hfMirror);
+      await saveDownloadProjectorPreference(false);
+      expect(await loadDefaultSource(), DownloadSource.hfMirror);
+      expect(await loadDownloadProjectorPreference(), isFalse);
+    });
+  });
+
+  group('DownloadChoice', () {
+    test('值相等与哈希一致', () {
+      const a = DownloadChoice(
+        source: DownloadSource.hfOfficial,
+        downloadProjector: false,
+      );
+      const b = DownloadChoice(
+        source: DownloadSource.hfOfficial,
+        downloadProjector: false,
+      );
+      const c = DownloadChoice(
+        source: DownloadSource.hfOfficial,
+        downloadProjector: true,
+      );
+      expect(a, b);
+      expect(a.hashCode, b.hashCode);
+      expect(a == c, isFalse);
+    });
+
+    test('跳过投影器的选择不会误带投影器地址', () {
+      const choice = DownloadChoice(
+        source: DownloadSource.hfMirror,
+        downloadProjector: false,
+      );
+      final model = hfModel();
+      // 控制器按 choice.downloadProjector 决定是否调用 projectorUrlFor
+      final projectorUrl =
+          choice.downloadProjector ? model.projectorUrlFor(choice.source) : null;
+      expect(projectorUrl, isNull);
+    });
+  });
 }

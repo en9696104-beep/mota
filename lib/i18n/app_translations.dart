@@ -52,6 +52,18 @@ class AppTranslations extends Translations {
     '@name 已加入我的模型': '@name added to My Models',
     '下载完成': 'Download complete',
     '@name 已保存到本地': '@name saved locally',
+    '同时下载投影器': 'Download projector too',
+    '多模态（图像/语音）能力所需；关掉只下主模型，省流量与空间':
+        'Required for multimodal (image/voice); turn off to download only the main model and save data & space',
+    '@name 已保存（未装投影器，可在我的模型里补装）':
+        '@name saved (no projector; install it later from My Models)',
+    '投影器已安装': 'Projector installed',
+    '@name 现在可以使用多模态能力': '@name now supports multimodal',
+    '投影器安装失败': 'Projector install failed',
+    '该来源暂未提供投影器地址': 'No projector URL from this source',
+    '安装投影器 @p%': 'Installing projector @p%',
+    '投影器已就绪': 'Projector ready',
+    '补装投影器': 'Install projector',
 
     // ---- 筛选面板 ----
     '多维度筛选': 'Filters',
