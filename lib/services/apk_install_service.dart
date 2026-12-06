@@ -209,11 +209,15 @@ class ApkInstallService {
 
   /// 从更新信息中提取用于应用内下载的直链列表。
   /// 注意：mirror_url 是网页分享链接（HTML），不作为应用内下载源。
+  /// 备用镜像从主链接自动派生（把 github.com 直链前缀换成加速镜像），
+  /// 这样版本升级时无需改动代码。
   static List<String> urlsFrom(UpdateInfo info) {
-    final urls = <String>[info.downloadUrl];
-    final seen = <String>{info.downloadUrl.trim()};
-    for (final url in AppApkUrls.extra) {
-      if (seen.add(url.trim())) urls.add(url);
+    final primary = info.downloadUrl.trim();
+    final urls = <String>[primary];
+    final seen = <String>{primary};
+    for (final mirror in AppApkUrls.mirrorPrefixes) {
+      final derived = AppApkUrls.derive(primary, mirror);
+      if (derived != null && seen.add(derived)) urls.add(derived);
     }
     return urls;
   }
@@ -234,11 +238,25 @@ class ApkInstallService {
   }
 }
 
-/// 额外的裸 APK 直链（备用）。留空表示仅用 update.json 的 download_url。
-/// 如需接入国内镜像，这里填入的是「直接返回 apk 字节流」的地址，
-/// 而不是文叔叔这类 HTML 分享页。
+/// GitHub Release 加速镜像前缀（国内下载 GitHub 大文件容易中断）。
+/// 从主链接自动派生，版本升级无需改代码；下载后统一走 SHA256/大小校验，
+/// 镜像即使返回错误内容也会被拦截，安全可控。
+/// 注意：只派生 github.com 的 release 直链，绝不派生文叔叔 HTML 分享页。
 class AppApkUrls {
   AppApkUrls._();
 
-  static const List<String> extra = <String>[];
+  static const List<String> mirrorPrefixes = <String>[
+    'https://ghfast.top/https://github.com/',
+    'https://gh-proxy.com/https://github.com/',
+  ];
+
+  /// 若 [primary] 是 github.com 直链，派生出镜像链接；否则返回 null。
+  static String? derive(String primary, String mirrorPrefix) {
+    const gh = 'https://github.com/';
+    if (!primary.startsWith(gh)) return null;
+    final tail = primary.substring(gh.length);
+    // 只放行 release 下载路径，避免把仓库主页等误当安装包镜像
+    if (!tail.contains('/releases/download/')) return null;
+    return '$mirrorPrefix$tail';
+  }
 }

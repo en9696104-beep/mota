@@ -118,7 +118,7 @@ void main() {
       expect(info.hasIntegrityInfo, isFalse);
     });
 
-    test('urlsFrom 返回裸 APK 主链接且不含 HTML 镜像', () {
+    test('urlsFrom 返回主链接 + 派生加速镜像，且不含 HTML 镜像', () {
       const info = UpdateInfo(
         version: '3.2.0',
         downloadUrl: 'https://github.com/o/r/releases/download/v3.2.0/a.apk',
@@ -126,8 +126,36 @@ void main() {
         mirrorUrl: 'https://c.wss.ink/f/xxx',
       );
       final urls = ApkInstallService.urlsFrom(info);
-      expect(urls, contains('https://github.com/o/r/releases/download/v3.2.0/a.apk'));
+      expect(urls.first, 'https://github.com/o/r/releases/download/v3.2.0/a.apk');
+      expect(urls.length, greaterThan(1));
+      expect(
+        urls.any((u) => u.startsWith('https://ghfast.top/https://github.com/')),
+        isTrue,
+      );
       expect(urls.any((u) => u.contains('wss.ink')), isFalse);
+    });
+
+    test('非 GitHub 链接不派生镜像', () {
+      const info = UpdateInfo(
+        version: '1.0.0',
+        downloadUrl: 'https://example.com/app.apk',
+        releaseNotes: '',
+      );
+      expect(ApkInstallService.urlsFrom(info), ['https://example.com/app.apk']);
+    });
+
+    test('derive 只派生 release 下载路径', () {
+      expect(
+        AppApkUrls.derive(
+          'https://github.com/o/r/releases/download/v1/a.apk',
+          'https://mirror/',
+        ),
+        'https://mirror/o/r/releases/download/v1/a.apk',
+      );
+      expect(
+        AppApkUrls.derive('https://github.com/o/r', 'https://mirror/'),
+        isNull,
+      );
     });
   });
 }
