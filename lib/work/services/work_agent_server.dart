@@ -3,9 +3,11 @@
 /// 挂载在现有 ApiService（shelf）的 Router 上，与 OpenAI/MCP 端点共存：
 /// - POST /work/pair              配对：配对码 → 令牌
 /// - GET  /work/status            设备状态与能力宣告（需令牌）
+/// - GET  /work/screenshot        实时截屏（需令牌，返回 PNG 字节）
 /// - POST /work/task              下发任务（需令牌）
 /// - GET  /work/task/{id}/events  任务事件 SSE 流（需令牌）
 /// - POST /work/task/{id}/approve 审批回传（需令牌）
+/// - POST /work/gui/{action}      低延迟 GUI 动作（需令牌，远程操控用）
 ///
 /// 设计借鉴 Octop（MIT）的工具审批与护栏模型：每个步骤执行前过
 /// [WorkGuard] 三态判定（allow / requireApproval / deny），
@@ -23,6 +25,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/work_permission.dart';
 import '../models/work_task.dart';
+import 'desktop_gui_commands.dart';
+import 'desktop_gui_executor.dart';
 import 'work_executor_desktop.dart';
 import 'work_executor_mobile.dart';
 import 'work_guard.dart';
@@ -70,13 +74,37 @@ class WorkAgentServer {
   /// 移动执行器（无障碍 / Shizuku / Root；文件类委托桌面实现）
   final MobileWorkExecutor mobileExecutor = const MobileWorkExecutor();
 
-  /// 按本机平台分发执行器：移动端走原生通道，桌面端走 dart:io
+  /// 桌面 GUI 执行器（截图 / 鼠标 / 键盘 / 窗口管理）
+  final DesktopGuiExecutor guiExecutor = const DesktopGuiExecutor();
+
+  /// GUI 语义动作集合（这些动作在桌面端交给 GUI 执行器）
+  static const Set<String> _guiActions = <String>{
+    'screenshot',
+    'click',
+    'double_click',
+    'right_click',
+    'move_mouse',
+    'drag',
+    'scroll',
+    'type_text',
+    'hotkey',
+    'key_press',
+    'list_windows',
+    'activate_window',
+    'open_app',
+  };
+
+  /// 按本机平台与动作类型分发：GUI 动作 → GUI 执行器；
+  /// 移动端其余动作 → 原生通道；桌面端其余动作 → dart:io 文件/命令执行器。
   Future<ExecResult> _execute(
     String action,
     WorkPermissionTier tier, {
     String? target,
     Map<String, dynamic> args = const <String, dynamic>{},
   }) {
+    if (_guiActions.contains(action)) {
+      return guiExecutor.execute(action, tier, target: target, args: args);
+    }
     if (WorkPlatform.current.isMobile) {
       return mobileExecutor.execute(action, tier, target: target, args: args);
     }
@@ -137,9 +165,11 @@ class WorkAgentServer {
     router
       ..post('/work/pair', _handlePair)
       ..get('/work/status', _handleStatus)
+      ..get('/work/screenshot', _handleScreenshot)
       ..post('/work/task', _handleTask)
       ..get('/work/task/<taskId>/events', _handleTaskEvents)
-      ..post('/work/task/<taskId>/approve', _handleApprove);
+      ..post('/work/task/<taskId>/approve', _handleApprove)
+      ..post('/work/gui/<action>', _handleGuiAction);
   }
 
   // ---------------------------------------------------------------- 鉴权
@@ -206,6 +236,104 @@ class WorkAgentServer {
               'requires_native_grant': tier.requiresNativeGrant,
             },
       'agent_ready': false, // Phase 3 起反映 LlamaService 状态
+    });
+  }
+
+  /// GET /work/screenshot —— 实时截屏，返回 PNG 字节流（手机远程操控看屏用）
+  ///
+  /// 需令牌鉴权 + controlUi 能力（本地被控档位）；截图失败返回 503 + JSON 原因。
+  Future<shelf.Response> _handleScreenshot(shelf.Request request) async {
+    if (!_authorized(request)) return _unauthorized();
+    final tier = WorkPermissions.tierById(_localTierId);
+    if (tier == null || !tier.has(WorkCapability.controlUi)) {
+      return _json(403, <String, dynamic>{
+        'ok': false,
+        'error': '本机未开启桌面操控权限：请在 工作台 → 本机节点 切换到「桌面操控」或「完全权限」',
+      });
+    }
+    if (GuiCommandBuilder.detectPlatform() == WorkGuiPlatform.unsupported) {
+      return _json(400, <String, dynamic>{
+        'ok': false,
+        'error': '当前平台不支持截屏',
+      });
+    }
+    final result = await guiExecutor.execute('screenshot', tier);
+    if (!result.ok) {
+      return _json(503, <String, dynamic>{'ok': false, 'error': result.output});
+    }
+    // result.output 形如 data:image/png;base64,<...>
+    const prefix = 'data:image/png;base64,';
+    final b64 = result.output.startsWith(prefix)
+        ? result.output.substring(prefix.length)
+        : result.output;
+    try {
+      final bytes = base64Decode(b64);
+      return shelf.Response(
+        200,
+        headers: <String, String>{
+          'Content-Type': 'image/png',
+          'Cache-Control': 'no-store',
+          'Access-Control-Allow-Origin': '*',
+        },
+        body: bytes,
+      );
+    } catch (_) {
+      return _json(503, <String, dynamic>{
+        'ok': false,
+        'error': '截屏数据解析失败',
+      });
+    }
+  }
+
+  /// POST /work/gui/{action} —— 低延迟 GUI 动作（远程操控直接触发）
+  ///
+  /// 与 /work/task 的区别：无需步骤编排与 SSE，适合手机触控的实时点击/输入。
+  /// 仍需令牌 + 能力位 + 护栏判定（危险动作强制审批，返回 202 挂起提示）。
+  Future<shelf.Response> _handleGuiAction(shelf.Request request) async {
+    if (!_authorized(request)) return _unauthorized();
+    final action = request.params['action'] ?? '';
+    if (!_guiActions.contains(action)) {
+      return _json(400, <String, dynamic>{
+        'ok': false,
+        'error': '未登记的 GUI 动作: $action',
+      });
+    }
+    Map<String, dynamic> body;
+    try {
+      final raw = await request.readAsString();
+      body = (raw.isEmpty ? <String, dynamic>{} : jsonDecode(raw))
+          as Map<String, dynamic>;
+    } catch (_) {
+      return _json(400, <String, dynamic>{
+        'ok': false,
+        'error': '请求体不是合法 JSON',
+      });
+    }
+    final tier = WorkPermissions.tierById(_localTierId);
+    if (tier == null) {
+      return _json(403, <String, dynamic>{'ok': false, 'error': '未配置权限档位'});
+    }
+    final target = body['target'] as String?;
+    final args = (body['args'] as Map<String, dynamic>?) ?? const {};
+    final decision = guard.evaluate(tier: tier, action: action, target: target);
+    if (decision.verdict == GuardVerdict.deny) {
+      return _json(403, <String, dynamic>{
+        'ok': false,
+        'error': decision.reason ?? '动作被拒绝',
+      });
+    }
+    if (decision.verdict == GuardVerdict.requireApproval) {
+      // 实时操控不引入长挂起审批：要求控制端改用带审批的任务下发
+      return _json(202, <String, dynamic>{
+        'ok': false,
+        'error': '该动作需审批，请通过「任务调度」下发',
+        'verdict': 'require_approval',
+      });
+    }
+    final result = await _execute(action, tier, target: target, args: args);
+    return _json(result.ok ? 200 : 400, <String, dynamic>{
+      'ok': result.ok,
+      'output': result.output,
     });
   }
 

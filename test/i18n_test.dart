@@ -59,6 +59,10 @@ void main() {
         '下载并安装',
         '备用下载',
         '更新失败',
+        '远程操控',
+        '远程操控 · @d',
+        '输入文字到电脑',
+        '暂停刷新',
       ];
       for (final key in mustHave) {
         expect(en.containsKey(key), isTrue, reason: '缺少映射: $key');

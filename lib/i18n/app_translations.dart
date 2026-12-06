@@ -223,6 +223,17 @@ class AppTranslations extends Translations {
     '端点地址': 'Endpoint',
     '平台': 'Platform',
     '发起配对': 'Pair',
+    // ---- 远程操控（手机控制电脑） ----
+    '远程操控': 'Remote Control',
+    '远程操控 · @d': 'Remote Control · @d',
+    '等待截图…': 'Waiting for screenshot…',
+    '截图失败：请确认对端在线且已开启「桌面操控」权限':
+        'Screenshot failed: make sure the peer is online and Desktop Control is enabled',
+    '输入文字到电脑': 'Type text on the computer',
+    '操作未执行': 'Action not performed',
+    '继续刷新': 'Resume refresh',
+    '暂停刷新': 'Pause refresh',
+    '立即刷新': 'Refresh now',
     '请在对端设备的 MOTA → 工作台中查看本机配对码（6 位数字）并输入：':
         "Enter the 6-digit pairing code shown on the peer's MOTA workbench:",
   };

@@ -117,6 +117,20 @@ class WorkPlanner {
       '- write_file: 写入文件，target 为文件路径，args.content 为要写入的内容',
       '- delete_file: 删除文件，target 为文件路径',
       '- run_shell: 执行 shell 命令，target 为命令字符串',
+      // 桌面 GUI（computer use）：先看屏幕再决定坐标
+      '- screenshot: 截取桌面屏幕（仅桌面端）',
+      '- click: 鼠标左键点击，args 传 {"x": 像素x, "y": 像素y}（仅桌面端）',
+      '- double_click: 双击，args 传 {"x","y"}（仅桌面端）',
+      '- right_click: 右键点击，args 传 {"x","y"}（仅桌面端）',
+      '- move_mouse: 移动鼠标，args 传 {"x","y"}（仅桌面端）',
+      '- drag: 拖拽，args 传 {"x1","y1","x2","y2"}（仅桌面端）',
+      '- scroll: 滚动，args 传 {"x","y","clicks"}（仅桌面端，clicks 正上负下）',
+      '- type_text: 键盘输入文本，args 传 {"text": "内容"}（桌面/移动通用）',
+      '- hotkey: 组合键，args 传 {"combo": "ctrl+c"}（仅桌面端）',
+      '- key_press: 单键，args 传 {"key": "enter"}（仅桌面端）',
+      '- list_windows: 列出打开的窗口（仅桌面端）',
+      '- activate_window: 激活窗口，target 为窗口标题（仅桌面端）',
+      '- open_app: 打开应用/文件，target 为应用名或路径（仅桌面端）',
       '- tap: 点击屏幕坐标，args 传 {"x": 像素x, "y": 像素y}（仅移动端）',
       '- swipe: 滑动屏幕，args 传 {"x1","y1","x2","y2"}（仅移动端）',
       '- input_text: 输入文本，args 传 {"text": "内容"}（仅移动端）',
@@ -133,6 +147,19 @@ class WorkPlanner {
     'write_file': '写文件',
     'delete_file': '删文件',
     'run_shell': '执行命令',
+    'screenshot': '截屏',
+    'click': '点击',
+    'double_click': '双击',
+    'right_click': '右键',
+    'move_mouse': '移动鼠标',
+    'drag': '拖拽',
+    'scroll': '滚动',
+    'type_text': '输入文本',
+    'hotkey': '组合键',
+    'key_press': '按键',
+    'list_windows': '列窗口',
+    'activate_window': '激活窗口',
+    'open_app': '打开应用',
     'tap': '点击',
     'swipe': '滑动',
     'input_text': '输入文本',
@@ -142,11 +169,38 @@ class WorkPlanner {
   /// 动作中文名（未登记动作回落原名）
   static String labelOf(String action) => actionLabels[action] ?? action;
 
+  /// 移动端专属动作（桌面执行器不认识）
+  static const Set<String> mobileOnlyActions = <String>{
+    'tap',
+    'swipe',
+    'input_text',
+    'read_screen',
+  };
+
+  /// 桌面端专属动作（移动执行器不认识）
+  static const Set<String> desktopOnlyActions = <String>{
+    'screenshot',
+    'click',
+    'double_click',
+    'right_click',
+    'move_mouse',
+    'drag',
+    'scroll',
+    'hotkey',
+    'key_press',
+    'list_windows',
+    'activate_window',
+    'open_app',
+  };
+
   /// 某平台下可手动添加的动作（过滤跨平台无效动作）
   static List<String> actionsForPlatform(WorkPlatform platform) {
-    const mobileOnly = <String>{'tap', 'swipe', 'input_text', 'read_screen'};
     return WorkCapabilities.registeredActions
-        .where((a) => platform.isMobile || !mobileOnly.contains(a))
+        .where(
+          (a) => platform.isMobile
+              ? !desktopOnlyActions.contains(a)
+              : !mobileOnlyActions.contains(a),
+        )
         .toList();
   }
 
@@ -164,5 +218,9 @@ $actionCatalogText
 3. 步骤尽量少而精，通常 1-4 步；能一步完成的不要拆成多步
 4. 用户指令信息不足时，用合理默认值补全（如缺省路径用当前用户主目录），不要反问
 5. 目标设备的权限档位可能无法执行某些动作，那是运行时的事，你只管按指令规划
-6. 危险操作（删除、执行命令）也要如实规划，运行时有人工审批把关''';
+6. 危险操作（删除、执行命令）也要如实规划，运行时有人工审批把关
+7. 桌面 GUI 任务遵循「先 screenshot 看屏幕，再 click/type_text 操作」的闭环：
+   需要点某个按钮但不知道坐标时，先规划 screenshot 步骤（结果含 base64 截图），
+   再按屏幕内容规划 click 步骤；连续操作时每一步都要给出明确的坐标与理由
+8. 移动端不要规划桌面专属动作，桌面端不要规划 tap/swipe 等移动端动作''';
 }

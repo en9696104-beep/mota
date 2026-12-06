@@ -225,13 +225,20 @@ void main() {
     expect(WorkCapabilities.allows(viewOnly, 'write_file'), isFalse);
     expect(WorkCapabilities.allows(viewOnly, 'run_shell'), isFalse);
     expect(WorkCapabilities.allows(full, 'run_shell'), isTrue);
-    expect(WorkCapabilities.allows(full, 'tap'), isFalse);
     expect(WorkCapabilities.allows(root, 'tap'), isTrue);
     expect(WorkCapabilities.allows(full, 'format_disk'), isFalse,
         reason: '未登记动作默认拒绝');
 
-    // 桌面 3 档 / 移动 5 档
-    expect(WorkPermissions.tiersFor(WorkPlatform.linux).length, 3);
+    // 桌面完全权限含 GUI 操控（controlUi 能力位）；实际执行按平台分发，
+    // 桌面执行器不实现 tap，移动端执行器不实现 click，故无跨平台副作用。
+    expect(WorkCapabilities.allows(full, 'click'), isTrue);
+    expect(WorkCapabilities.allows(full, 'screenshot'), isTrue);
+    final desktopControl = WorkPermissions.tierById('desktop_control')!;
+    expect(WorkCapabilities.allows(desktopControl, 'click'), isTrue);
+    expect(WorkCapabilities.allows(desktopControl, 'run_shell'), isFalse);
+
+    // 桌面 4 档（新增桌面操控）/ 移动 5 档
+    expect(WorkPermissions.tiersFor(WorkPlatform.linux).length, 4);
     expect(WorkPermissions.tiersFor(WorkPlatform.android).length, 5);
   });
 }

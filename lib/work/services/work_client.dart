@@ -3,6 +3,7 @@ library;
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
@@ -194,6 +195,52 @@ class WorkClient {
           );
     }, onError: controller.addError);
     return controller.stream;
+  }
+
+  /// 拉取对端实时截屏（PNG 字节）。失败返回 null。
+  ///
+  /// 用于手机端远程操控的「看屏幕」。需对端开启桌面操控档位。
+  Future<Uint8List?> fetchScreenshot() async {
+    try {
+      final resp = await _http
+          .get(_uri('/work/screenshot'), headers: _authHeaders)
+          .timeout(const Duration(seconds: 15));
+      if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
+        return resp.bodyBytes;
+      }
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// 触发一个低延迟 GUI 动作（远程操控：点击/输入/按键）。
+  /// 返回 (ok, output)；需审批的动作对端返回 202，由 UI 引导改用任务调度。
+  Future<(bool, String)> guiAction(
+    String action, {
+    String? target,
+    Map<String, dynamic> args = const <String, dynamic>{},
+  }) async {
+    try {
+      final resp = await _http
+          .post(
+            _uri('/work/gui/$action'),
+            headers: <String, String>{
+              ..._authHeaders,
+              'Content-Type': 'application/json',
+            },
+            body: jsonEncode(<String, dynamic>{
+              'target': target,
+              'args': args,
+            }),
+          )
+          .timeout(const Duration(seconds: 15));
+      final body = jsonDecode(resp.body) as Map<String, dynamic>;
+      return (resp.statusCode == 200 && body['ok'] == true,
+          body['error'] as String? ?? body['output'] as String? ?? '');
+    } catch (e) {
+      return (false, 'GUI 请求失败: $e');
+    }
   }
 
   /// 审批回传

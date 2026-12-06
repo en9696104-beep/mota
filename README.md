@@ -2,30 +2,30 @@
 
 本地大模型（GGUF）应用：在设备端离线运行开源模型，提供模型商店、API 模型接入与多模型协作。支持 **Android** 与 **Linux 桌面**。
 
-> **当前源码版本 v3.2.1** · Apache License 2.0 · [下载安装包](#下载安装) ⬇️
+> **当前源码版本 v3.3.0** · Apache License 2.0 · [下载安装包](#下载安装) ⬇️
 
 ## 下载安装
 
-> ### ⬇️ 一键下载 [v3.2.1 Release](https://github.com/en9696104-beep/mota/releases/tag/v3.2.1)
+> ### ⬇️ 一键下载 [v3.3.0 Release](https://github.com/en9696104-beep/mota/releases/tag/v3.3.0)
 >
 > 进入 Release 页面后，在 **Assets** 区域下载对应文件（点开即可看到下载次数）：
 
 | 平台 | 安装包 | 大小 | 说明 |
 |---|---|---|---|
-| Android (arm64) | [mota-v3.2.1-android-arm64.apk](https://github.com/en9696104-beep/mota/releases/download/v3.2.1/mota-v3.2.1-android-arm64.apk) | 181.8 MB | 裸 APK 直链，下载后可直接安装 |
-| Linux (x64) | [mota-v3.2.1-linux-x64.tar.gz](https://github.com/en9696104-beep/mota/releases/download/v3.2.1/mota-v3.2.1-linux-x64.tar.gz) | 37.3 MB | 解压后进入 `bundle/` 运行可执行文件 |
+| Android (arm64) | [mota-v3.3.0-android-arm64.apk](https://github.com/en9696104-beep/mota/releases/download/v3.3.0/mota-v3.3.0-android-arm64.apk) | 181.9 MB | 裸 APK 直链，下载后可直接安装 |
+| Linux (x64) | [mota-v3.3.0-linux-x64.tar.gz](https://github.com/en9696104-beep/mota/releases/download/v3.3.0/mota-v3.3.0-linux-x64.tar.gz) | 37.3 MB | 解压后进入 `bundle/` 运行可执行文件 |
 
 - **推荐用应用内更新**：打开 App →「设置 → 检查更新 → 下载并安装」。App 会在下载完成后**自动校验文件大小与 SHA256**，校验不通过绝不安装，并自动切换备用直链重试。这是最稳妥的安装方式。
-- 当前可下载的是 **v3.2.1 稳定版**：彻底整治 APK 安装问题（应用内下载校验 + 一键安装），并继承 v3.2.0 的「下载源可选」。
+- 当前可下载的是 **v3.3.0 稳定版**：新增「手机操控电脑」（Work 工作台远程操控 + GUI 任务调度），继承 v3.2.1 的应用内下载校验与一键安装。
 - **关于「下载下来是 zip」**：这是因为点到了**国内备用地址**——文叔叔存的是**交付包 zip**（内含 APK 与说明文件），不是裸 APK，必须**先解压、取出里面的 `.apk` 再安装**。GitHub Release 上的才是可直接安装的裸 APK，两者别混用。备用地址仅作 GitHub 下载慢/中断时的兜底：
 
   > 备用（zip 交付包，需解压取 APK）：[文叔叔](https://c.wss.ink/f/lfkucpny3ol) · 约 110 MB
 
 ### ⚠️ 安装不了？按此排查
 
-1. **确认拿到的是裸 APK**：文件名应以 `.apk` 结尾、大小约 **181.8 MB（190604998 字节）**。如果你手上是一个 zip 包或 HTML 文件，说明下的是备用交付包或网页，不是安装包。
+1. **确认拿到的是裸 APK**：文件名应以 `.apk` 结尾、大小约 **181.9 MB（190621562 字节）**。如果你手上是一个 zip 包或 HTML 文件，说明下的是备用交付包或网页，不是安装包。
 2. **校验哈希**：Release 附了 `SHA256SUMS.txt`，APK 的正确 SHA256 为：
-   `44ce0917fa3fda4127ee6fc29dce9c7fe196f97f44b436db54829507bc57f0b8`
+   `1315e8ed54c70b3a41432633f674ef6e70224f55453c4dbc0f7968bf3ffe042c`
    - Linux/macOS：`sha256sum 文件名.apk`
    - Windows：`certutil -hashfile 文件名.apk SHA256`
    - 哈希不符 = 文件未下完整或被替换 → 删掉重下，优先用应用内更新。
@@ -39,7 +39,20 @@
 - **API 模型**：导入 OpenAI 兼容接口配置，可接云端或自建服务
 - **多模型协作**：群聊、合作系统角色分工
 - **扩展能力**：Ask 人机问答、Work 工作台、记忆、JS 脚本、MCP 客户端
+- **手机操控电脑**（v3.3.0）：像 computer-use 一样让手机看屏幕、点鼠标、敲键盘操控电脑干活，支持实时远程操控与自然语言任务调度两种模式
 - **检查更新**：多源版本配置，远端商店数据可热更新
+
+### 📱 手机操控电脑（Work 工作台）
+
+手机和电脑都装 MOTA、在同一局域网内，即可配对后操控：
+
+1. **电脑端**：打开「工作台」，开启"被控服务（允许局域网访问）"，把本机权限档位切到 **桌面操控**（只看屏+鼠标键盘）或 **完全权限**（含文件/命令）；记下 6 位配对码。
+2. **手机端**：打开「工作台 → 添加设备」，填电脑的 `http://IP:端口`，平台选桌面；首次下发任务或远程操控时输入配对码。
+3. **两种玩法**：
+   - **远程操控**（设备卡上的显示器图标）：实时看电脑屏幕，点屏=左键、长按=右键、拖动=拖拽，底部可输入文字、按 Ctrl+C / Win / Enter 等快捷键。
+   - **任务调度**（设备卡上的闪电图标）：用自然语言描述任务，本地模型拆解为"截图 → 点击 → 输入"步骤后自动执行；敏感动作走人工审批。
+
+> 桌面 GUI 自动化依赖系统工具：Linux 需 `xdotool` +（`imagemagick`/`scrot`/`gnome-screenshot` 任一），macOS 需系统辅助功能授权，Windows 用 PowerShell 内置能力。所有动作都经权限档位与护栏校验，危险操作强制审批。
 
 ## 源码仓库
 

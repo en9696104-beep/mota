@@ -6,6 +6,7 @@ import '../../theme/app_theme.dart';
 import '../controllers/work_controller.dart';
 import '../models/work_device.dart';
 import '../models/work_permission.dart';
+import '../screens/work_remote_page.dart';
 import '../screens/work_task_page.dart';
 import '../services/work_agent_server.dart';
 
@@ -567,6 +568,17 @@ class _DeviceCard extends StatelessWidget {
               ),
             ),
           ),
+          // 远程操控（仅桌面设备：实时看屏 + 鼠标键盘）
+          if (device.platform.isDesktop)
+            IconButton(
+              icon: const Icon(
+                Icons.screen_share_outlined,
+                size: 20,
+                color: AppColors.accent,
+              ),
+              tooltip: '远程操控'.tr,
+              onPressed: () => Get.to(() => WorkRemotePage(device: device)),
+            ),
           // 发起调度（控制端任务页）
           IconButton(
             icon: const Icon(
