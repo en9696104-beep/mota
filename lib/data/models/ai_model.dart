@@ -15,7 +15,10 @@ enum ModelCapability {
   rerank('重排', '检索结果重排序'),
   security('安全审核', '内容安全分类'),
   code('代码', '代码生成'),
-  reasoning('推理', '数理逻辑 / 思维链');
+  reasoning('推理', '数理逻辑 / 思维链'),
+
+  /// 图像 / 视频生成（FLUX、SDXL 等）：产出素材，不做图像理解
+  image('绘图', '文生图 / 图生图 / 视频生成');
 
   const ModelCapability(this.label, this.hint);
 
@@ -217,11 +220,24 @@ class AiModel {
     final tagsLower = tags.map((t) => t.toLowerCase()).toSet();
     final nameLower = name.toLowerCase();
 
+    // 生成类模型（文生图 / 文生视频）只出图，不具备视觉理解能力
+    final generatesMedia = tagsLower.any(
+      (t) =>
+          t.contains('图像生成') ||
+          t.contains('视频生成') ||
+          t.contains('文生图') ||
+          t.contains('图生图') ||
+          t.contains('文生视频'),
+    );
+    if (generatesMedia) {
+      result.add(ModelCapability.image);
+    }
     // 文本类模型默认具备对话能力
     if (domain == '文本' || domain == '多模态' || domain == '全模态') {
       result.add(ModelCapability.chat);
     }
-    if (domain == '多模态' || domain == '全模态' || domain == '图像') {
+    if (!generatesMedia &&
+        (domain == '多模态' || domain == '全模态' || domain == '图像')) {
       result.add(ModelCapability.vision);
     }
     if (tagsLower.any((t) => t.contains('ocr'))) {

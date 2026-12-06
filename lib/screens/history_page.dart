@@ -17,6 +17,22 @@ class HistoryPage extends StatelessWidget {
       appBar: AppBar(
         title: Text('历史对话'.tr),
         actions: [
+          IconButton(
+            tooltip: '导入对话记录'.tr,
+            icon: const Icon(Icons.file_download_outlined),
+            onPressed: () async {
+              final summary = await controller.pickAndImport();
+              if (summary == null) return;
+              Get.snackbar(
+                summary.isEmpty ? '导入完成' : '导入成功',
+                summary.isEmpty
+                    ? summary.warnings.join('\n')
+                    : '${summary.describe}${summary.warnings.isEmpty ? '' : '\n${summary.warnings.join('\n')}'}',
+                snackPosition: SnackPosition.BOTTOM,
+                duration: const Duration(seconds: 4),
+              );
+            },
+          ),
           Obx(
             () => Padding(
               padding: const EdgeInsets.only(right: 16),

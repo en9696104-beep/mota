@@ -15,6 +15,7 @@ import '../services/apk_install_service.dart';
 import '../services/remote/api_model_service.dart';
 import '../services/update_checker.dart';
 import '../theme/app_theme.dart';
+import '../widgets/mcp_preset_sheet.dart';
 import '../widgets/model_avatar.dart';
 import '../widgets/model_name_text.dart';
 
@@ -986,94 +987,7 @@ class _ApiSection extends StatelessWidget {
 class _McpClientSection extends StatelessWidget {
   const _McpClientSection();
 
-  Future<void> _showAddDialog() async {
-    final controller = TextEditingController();
-    final url = await Get.dialog<String>(
-      AlertDialog(
-        backgroundColor: AppColors.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(
-          '添加 MCP 服务器'.tr,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              '输入 MCP 服务器的 Streamable HTTP 端点地址'.tr,
-              style: const TextStyle(
-                color: AppColors.textTertiary,
-                fontSize: 12,
-              ),
-            ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: controller,
-              autofocus: true,
-              style: const TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 14,
-              ),
-              cursorColor: AppColors.accent,
-              decoration: const InputDecoration(
-                hintText: 'http://192.168.1.5:3000/mcp',
-                hintStyle: TextStyle(
-                  color: AppColors.textTertiary,
-                  fontSize: 13,
-                ),
-                filled: true,
-                fillColor: AppColors.surfaceHigh,
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Get.back(),
-            child: Text(
-              '取消'.tr,
-              style: const TextStyle(color: AppColors.textSecondary),
-            ),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.accent,
-              foregroundColor: Colors.black,
-            ),
-            onPressed: () => Get.back(result: controller.text.trim()),
-            child: Text('连接'.tr),
-          ),
-        ],
-      ),
-    );
-    if (url == null || url.isEmpty) return;
-    final ok = await Get.find<McpController>().addServer(url);
-    if (ok) {
-      final entry = Get.find<McpController>().servers.lastWhere(
-        (s) => s.url == McpController.normalizeUrl(url),
-      );
-      Get.snackbar(
-        '连接成功'.tr,
-        '发现 @n 个工具'.trParams({'n': '${entry.tools.length}'}),
-        snackPosition: SnackPosition.BOTTOM,
-      );
-    } else {
-      final error = Get.find<McpController>().servers
-          .where((s) => s.url == McpController.normalizeUrl(url))
-          .map((s) => s.error.value)
-          .firstOrNull;
-      Get.snackbar(
-        '连接失败'.tr,
-        error ?? '请检查地址与网络'.tr,
-        snackPosition: SnackPosition.BOTTOM,
-      );
-    }
-  }
+  Future<void> _openConnectorSheet() => McpPresetSheet.show();
 
   @override
   Widget build(BuildContext context) {
@@ -1129,7 +1043,7 @@ class _McpClientSection extends StatelessWidget {
             ...mcp.servers.map((entry) => _McpServerCard(entry: entry)),
           const SizedBox(height: 10),
           OutlinedButton.icon(
-            onPressed: _showAddDialog,
+            onPressed: _openConnectorSheet,
             style: OutlinedButton.styleFrom(
               foregroundColor: AppColors.accent,
               side: const BorderSide(color: AppColors.accent),
@@ -1139,13 +1053,13 @@ class _McpClientSection extends StatelessWidget {
               ),
             ),
             icon: const Icon(Icons.add, size: 18),
-            label: const Text('添加服务器'),
+            label: const Text('连接外部应用'),
           ),
           const SizedBox(height: 8),
           const _HintText(
             'MCP（Model Context Protocol）让模型调用外部工具。'
-            '在电脑上运行任意 MCP 服务器后填入其 HTTP 地址即可，'
-            '需手机与电脑在同一 Wi-Fi。',
+            '可直接选预设应用，或粘贴 mcpServers 配置；'
+            '自建服务器需手机与电脑在同一 Wi-Fi。',
           ),
         ],
       );
@@ -1188,7 +1102,7 @@ class _McpServerCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  entry.url,
+                  entry.label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(

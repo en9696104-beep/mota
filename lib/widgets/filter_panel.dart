@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../controllers/store_controller.dart';
 import '../data/models/ai_model.dart';
+import '../data/models/filter_options.dart';
 import '../services/model_repository.dart';
 import '../theme/app_theme.dart';
 import '../theme/format_theme.dart';
@@ -141,8 +142,9 @@ class _DimensionSections extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Obx：领域/垂直等选项为动态 getter，目录就绪或更新后自动刷新
-    return Obx(
-      () => Padding(
+    return Obx(() {
+      final models = ModelRepository.to.models;
+      return Padding(
         padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,10 +152,12 @@ class _DimensionSections extends StatelessWidget {
             const Divider(color: AppColors.border, height: 1),
             const SizedBox(height: 10),
             // 架构维度：专属极客配色 Chip（置顶，最基础的筛选维度）
-            const _FormatDimensionTitle(),
+            _FormatDimensionTitle(
+              formats: formatsWithMinCount(models),
+            ),
             _DimensionTitle(
               title: '大小',
-              options: SizeBucket.values.map((b) => b.label).toList(),
+              options: _visibleSizeLabels(models),
               selected: controller.selectedSizes.map((b) => b.label).toList(),
               onToggle: (label) {
                 final bucket = SizeBucket.values
@@ -163,8 +167,7 @@ class _DimensionSections extends StatelessWidget {
             ),
             _DimensionTitle(
               title: '能力',
-              options: ModelCapability.values
-                  .where((c) => _hasModelsOf(c))
+              options: capabilitiesWithMinCount(models)
                   .map((c) => c.label)
                   .toList(),
               selected:
@@ -177,42 +180,61 @@ class _DimensionSections extends StatelessWidget {
             ),
             _DimensionTitle(
               title: '领域',
-              options: controller.domainOptions,
+              options: optionsWithMinCount(
+                models: models,
+                options: controller.domainOptions,
+                selector: (m) => m.domain,
+              ),
               selected: controller.selectedDomains.toList(),
               onToggle: controller.toggleDomain,
               translateOptions: true,
             ),
             _DimensionTitle(
               title: '垂直',
-              options: controller.verticalOptions,
+              options: optionsWithMinCount(
+                models: models,
+                options: controller.verticalOptions,
+                selector: (m) => m.vertical,
+              ),
               selected: controller.selectedVerticals.toList(),
               onToggle: controller.toggleVertical,
               translateOptions: true,
             ),
             _DimensionTitle(
               title: '厂商',
-              options: controller.vendorOptions,
+              options: optionsWithMinCount(
+                models: models,
+                options: controller.vendorOptions,
+                selector: (m) => m.vendor,
+              ),
               selected: controller.selectedVendors.toList(),
               onToggle: controller.toggleVendor,
             ),
             _DimensionTitle(
               title: '协议',
-              options: controller.licenseOptions,
+              options: optionsWithMinCount(
+                models: models,
+                options: controller.licenseOptions,
+                selector: (m) => m.license,
+              ),
               selected: controller.selectedLicenses.toList(),
               onToggle: controller.toggleLicense,
             ),
           ],
         ),
-      ),
-    );
+      );
+    });
   }
 
-  /// 只展示商店中真实存在该能力的选项（避免「点了筛不出任何模型」的空分类）
-  bool _hasModelsOf(ModelCapability capability) {
-    for (final m in ModelRepository.to.models) {
-      if (m.effectiveCapabilities.contains(capability)) return true;
-    }
-    return false;
+  /// 大小档位：只显示模型数 ≥20 的档位（全部不足时回退全部）
+  List<String> _visibleSizeLabels(List<AiModel> models) {
+    final visible = SizeBucket.values.where((bucket) {
+      final count =
+          models.where((m) => bucket.matches(m.sizeInGB)).length;
+      return count >= 20;
+    }).toList();
+    final buckets = visible.isEmpty ? SizeBucket.values : visible;
+    return buckets.map((b) => b.label).toList();
   }
 }
 
@@ -295,7 +317,10 @@ class _DimensionTitle extends StatelessWidget {
 /// 架构维度标题行 + 专属配色 Chip 行
 /// - GGUF 纯白 / MNN 科技蓝 / LiteRT 谷歌四色渐变 / Apple 钛金属灰
 class _FormatDimensionTitle extends StatelessWidget {
-  const _FormatDimensionTitle();
+  const _FormatDimensionTitle({required this.formats});
+
+  /// 满足最少模型数的架构（MNN / LiteRT / Apple 适配中、无数据时隐藏）
+  final List<ModelFormat> formats;
 
   @override
   Widget build(BuildContext context) {
@@ -319,7 +344,7 @@ class _FormatDimensionTitle extends StatelessWidget {
             return Wrap(
               spacing: 6,
               runSpacing: 6,
-              children: ModelFormat.values.map((format) {
+              children: formats.map((format) {
                 final isSelected = selected.contains(format);
                 return GestureDetector(
                   onTap: () => controller.toggleFormat(format),

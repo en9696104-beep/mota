@@ -4,14 +4,52 @@ import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../services/mcp/mcp_config_parser.dart';
+import '../services/mcp/mcp_presets.dart';
 import '../services/mcp/mcp_protocol.dart';
+
+/// 一次配置导入的结果（给 UI 汇报用）
+class McpImportSummary {
+  const McpImportSummary({
+    required this.added,
+    required this.failed,
+    this.warnings = const <String>[],
+  });
+
+  /// 成功连接并入库的服务器名
+  final List<String> added;
+
+  /// 连接失败的服务器名
+  final List<String> failed;
+
+  /// 解析阶段的跳过说明（stdio、缺 url 等）
+  final List<String> warnings;
+
+  String describe() {
+    final parts = <String>[];
+    if (added.isNotEmpty) parts.add('已连接 ${added.length} 个应用');
+    if (failed.isNotEmpty) parts.add('${failed.length} 个连接失败');
+    if (warnings.isNotEmpty) parts.add(warnings.first);
+    return parts.isEmpty ? '未发现可用配置' : parts.join(' · ');
+  }
+}
 
 /// 一个已配置的 MCP 服务器连接（含运行时状态）
 class McpServerEntry {
-  McpServerEntry({required this.url});
+  McpServerEntry({
+    required this.url,
+    this.name = '',
+    this.headers = const <String, String>{},
+  });
 
   /// Streamable HTTP 端点（如 http://192.168.1.5:3000/mcp）
   final String url;
+
+  /// 展示名（应用名；为空时回退到主机名）
+  final String name;
+
+  /// 附加请求头（如 Authorization: Bearer xxx）
+  final Map<String, String> headers;
 
   /// 连接是否就绪（initialize + tools/list 均成功）
   final connected = false.obs;
@@ -21,6 +59,34 @@ class McpServerEntry {
 
   /// 最近一次连接错误信息
   final error = ''.obs;
+
+  /// 界面展示标题
+  String get label {
+    if (name.isNotEmpty) return name;
+    final uri = Uri.tryParse(url);
+    if (uri == null || uri.host.isEmpty) return url;
+    return uri.host;
+  }
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'url': url,
+    if (name.isNotEmpty) 'name': name,
+    if (headers.isNotEmpty) 'headers': headers,
+  };
+
+  /// 容忍脏数据：缺 url 返回 null
+  static McpServerEntry? fromJson(Map<String, dynamic> json) {
+    final url = json['url'];
+    if (url is! String || url.trim().isEmpty) return null;
+    final rawHeaders = json['headers'];
+    return McpServerEntry(
+      url: url.trim(),
+      name: '${json['name'] ?? ''}'.trim(),
+      headers: rawHeaders is Map
+          ? rawHeaders.map((k, v) => MapEntry('$k', '$v'))
+          : const <String, String>{},
+    );
+  }
 }
 
 /// MCP 客户端：连接外部 MCP 服务器（Streamable HTTP），
@@ -28,7 +94,8 @@ class McpServerEntry {
 class McpController extends GetxController {
   final servers = <McpServerEntry>[].obs;
 
-  static const String _prefsKey = 'mcp_servers_v1';
+  static const String _prefsKey = 'mcp_servers_v2';
+  static const String _legacyPrefsKey = 'mcp_servers_v1';
   static const Duration _rpcTimeout = Duration(seconds: 15);
 
   @override
@@ -39,8 +106,27 @@ class McpController extends GetxController {
 
   Future<void> _loadFromPrefs() async {
     final prefs = await SharedPreferences.getInstance();
-    final urls = prefs.getStringList(_prefsKey) ?? const <String>[];
-    servers.assignAll(urls.map((u) => McpServerEntry(url: u)));
+    final raw = prefs.getStringList(_prefsKey);
+    final entries = <McpServerEntry>[];
+    if (raw != null) {
+      for (final item in raw) {
+        try {
+          final decoded = jsonDecode(item);
+          if (decoded is Map) {
+            final entry = McpServerEntry.fromJson(decoded.cast<String, dynamic>());
+            if (entry != null) entries.add(entry);
+          }
+        } catch (_) {
+          // 单条脏数据不影响其它条目
+        }
+      }
+    }
+    if (entries.isEmpty) {
+      // 旧版本只存了 URL 列表，迁移过来
+      final legacy = prefs.getStringList(_legacyPrefsKey) ?? const <String>[];
+      entries.addAll(legacy.map((u) => McpServerEntry(url: u)));
+    }
+    servers.assignAll(entries);
     // 自动重连（静默；失败的标记为未连接，不阻塞 UI）
     for (final entry in servers.toList()) {
       _connect(entry);
@@ -51,7 +137,7 @@ class McpController extends GetxController {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(
       _prefsKey,
-      servers.map((s) => s.url).toList(),
+      servers.map((s) => jsonEncode(s.toJson())).toList(),
     );
   }
 
@@ -69,20 +155,60 @@ class McpController extends GetxController {
     return url;
   }
 
-  /// 添加并连接一个 MCP 服务器；连接失败返回 false（不入列表）
-  Future<bool> addServer(String rawUrl) async {
+  /// 添加并连接一个 MCP 服务器；连接失败返回 false（条目保留以便重试/删除）
+  Future<bool> addServer(
+    String rawUrl, {
+    String? name,
+    Map<String, String> headers = const <String, String>{},
+  }) async {
     final url = normalizeUrl(rawUrl);
     if (url.isEmpty) return false;
     if (servers.any((s) => s.url == url)) {
       Get.snackbar('已存在', '该服务器已在列表中');
       return false;
     }
-    final entry = McpServerEntry(url: url);
-    final ok = await _connect(entry);
-    if (!ok) return false;
+    final entry = McpServerEntry(
+      url: url,
+      name: (name ?? '').trim(),
+      headers: headers,
+    );
     servers.add(entry);
+    final ok = await _connect(entry);
     await _saveToPrefs();
-    return true;
+    return ok;
+  }
+
+  /// 添加一个预设应用（如 DeepWiki / GitHub），必要时带上用户填的 Key
+  Future<bool> addPreset(McpPreset preset, {String? input}) {
+    return addServer(
+      preset.resolveUrl(input),
+      name: preset.name,
+      headers: preset.resolveHeaders(input),
+    );
+  }
+
+  /// 导入 `mcpServers` 配置（Claude Desktop / Cursor / VS Code 风格）
+  Future<McpImportSummary> importConfig(String raw) async {
+    final parsed = parseMcpServersConfig(raw);
+    final added = <String>[];
+    final failed = <String>[];
+    for (final item in parsed.entries) {
+      final url = normalizeUrl(item.url);
+      if (servers.any((s) => s.url == url)) {
+        continue;
+      }
+      final ok = await addServer(url, name: item.name, headers: item.headers);
+      if (ok) {
+        added.add(item.name);
+      } else {
+        failed.add(item.name);
+      }
+    }
+    return McpImportSummary(
+      added: added,
+      failed: failed,
+      warnings: parsed.warnings,
+    );
   }
 
   /// 移除服务器（不断开底层连接，MCP 无状态）
@@ -100,6 +226,7 @@ class McpController extends GetxController {
       final initResponse = await _rpc(
         entry.url,
         McpMethod.initialize,
+        headers: entry.headers,
         params: <String, dynamic>{
           'protocolVersion': mcpProtocolVersion,
           'capabilities': <String, dynamic>{},
@@ -113,7 +240,11 @@ class McpController extends GetxController {
         final err = initResponse['error'] as Map;
         throw Exception(err['message'] ?? 'initialize 失败');
       }
-      final toolsResponse = await _rpc(entry.url, McpMethod.toolsList);
+      final toolsResponse = await _rpc(
+        entry.url,
+        McpMethod.toolsList,
+        headers: entry.headers,
+      );
       final result = toolsResponse?['result'];
       final toolsJson = result is Map ? result['tools'] : null;
       entry.tools.assignAll(
@@ -145,6 +276,7 @@ class McpController extends GetxController {
       entry.url,
       McpMethod.toolsCall,
       params: <String, dynamic>{'name': name, 'arguments': arguments},
+      headers: entry.headers,
     );
     if (response == null) throw Exception('服务器无响应');
     if (response['error'] is Map) {
@@ -177,6 +309,7 @@ class McpController extends GetxController {
     String url,
     String method, {
     Map<String, dynamic>? params,
+    Map<String, String> headers = const <String, String>{},
   }) async {
     final response = await Dio()
         .post<dynamic>(
@@ -190,6 +323,7 @@ class McpController extends GetxController {
           options: Options(
             headers: <String, String>{
               'Accept': 'application/json, text/event-stream',
+              ...headers,
             },
             responseType: ResponseType.plain,
           ),

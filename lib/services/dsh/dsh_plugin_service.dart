@@ -169,9 +169,8 @@ class DshPluginService extends GetxService {
   /// 从已解压目录完成安装：解析清单 → 发现工具 → 去重入库
   Future<DshPlugin> _installFromDir(Directory dir) async {
     final manifest = DshManifestParser.parse(dir.path);
-    final source = File(manifest.entryFile).readAsStringSync();
-
-    final tools = await DshRuntime.instance.discoverTools(source);
+    final entryFiles = manifest.entryFiles;
+    final tools = await _discoverAll(entryFiles);
 
     // 同 id 插件：先移除旧目录再覆盖
     final existing = plugins.where((p) => p.id == manifest.pluginId).toList();
@@ -188,12 +187,42 @@ class DshPluginService extends GetxService {
       version: manifest.version,
       dirPath: dir.path,
       entryFile: manifest.entryFile,
+      entryFiles: entryFiles,
       enabled: true,
       tools: tools,
     );
     plugins.add(plugin);
     await _persist();
     return plugin;
+  }
+
+  /// 依次加载全部入口并合并工具（同名工具保留首个）。
+  /// 单入口失败直接抛出；多入口时单个失败不阻断其余模块。
+  Future<List<DshToolDef>> _discoverAll(List<String> entryFiles) async {
+    final all = <DshToolDef>[];
+    final names = <String>{};
+    Object? firstError;
+    var loaded = 0;
+    for (final path in entryFiles) {
+      try {
+        final source = File(path).readAsStringSync();
+        final tools = await DshRuntime.instance.discoverTools(source);
+        loaded++;
+        for (final tool in tools) {
+          if (names.add(tool.name)) {
+            all.add(tool.copyWith(sourceEntry: path));
+          }
+        }
+      } catch (e) {
+        firstError ??= e;
+      }
+    }
+    if (loaded == 0 && firstError != null) {
+      throw firstError is DshPluginException
+          ? firstError
+          : DshPluginException('插件加载失败：$firstError');
+    }
+    return all;
   }
 
   /// 解压归档（自动剥掉 GitHub 归档的顶层目录 `repo-main/`）
@@ -262,8 +291,7 @@ class DshPluginService extends GetxService {
     }
     // 重新发现工具（插件可能已更新）
     try {
-      final source = File(plugin.entryFile).readAsStringSync();
-      plugin.tools = await DshRuntime.instance.discoverTools(source);
+      plugin.tools = await _discoverAll(plugin.allEntryFiles);
       plugin.enabled = true;
     } on DshPluginException {
       plugin.enabled = false;
@@ -306,7 +334,12 @@ class DshPluginService extends GetxService {
     if (plugin == null) {
       return DshToolResult(ok: false, error: '插件工具不存在：$toolName');
     }
-    final source = File(plugin.entryFile).readAsStringSync();
+    final tool = plugin.tools.firstWhere((t) => t.name == toolName);
+    // 多入口插件：按工具注册时记录的入口调用
+    final entry = tool.sourceEntry.isNotEmpty
+        ? tool.sourceEntry
+        : plugin.entryFile;
+    final source = File(entry).readAsStringSync();
     return DshRuntime.instance.callTool(
       pluginSource: source,
       toolName: toolName,

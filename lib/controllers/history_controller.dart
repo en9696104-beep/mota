@@ -1,9 +1,12 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:get/get.dart';
 
 import '../data/models/chat_session.dart';
 import '../data/models/chat_turn.dart';
 import '../routes/app_routes.dart';
+import '../screens/imported_chat_page.dart';
 import '../services/chat_history_db.dart';
+import '../services/import/import_service.dart';
 import '../services/model_repository.dart';
 import '../services/storage_service.dart';
 
@@ -53,8 +56,14 @@ class HistoryController extends GetxController {
     await ChatHistoryDatabase.instance.deleteTurnsForModel(id);
   }
 
-  /// 打开会话，跳转对话页（携带本地模型路径，未下载则只带模型名）
+  /// 打开会话：
+  /// - 导入的记录（`import:` 前缀）进入只读查看页
+  /// - 普通会话跳转对话页（携带本地模型路径，未下载则只带模型名）
   void openSession(ChatSession session) {
+    if (session.id.startsWith(ImportService.importedIdPrefix)) {
+      Get.to(() => ImportedChatPage(session: session));
+      return;
+    }
     final path = StorageService.to.pathFor(session.id);
     Get.toNamed(
       AppRoutes.chat,
@@ -65,5 +74,29 @@ class HistoryController extends GetxController {
         if (path != null) 'modelPath': path,
       },
     );
+  }
+
+  /// 一键导入对话记录（DeepSeek / DSH / ChatGPT 导出）
+  Future<ImportSummary?> pickAndImport() async {
+    final result = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: const [
+        'json',
+        'jsonl',
+        'ndjson',
+        'md',
+        'markdown',
+        'txt',
+        'html',
+        'htm',
+        'zip',
+      ],
+    );
+    final path = result?.paths.whereType<String>().firstOrNull;
+    if (path == null) return null;
+    final fileName = result?.names.firstOrNull;
+    final summary = await ImportService.importPath(path, fileName: fileName);
+    await loadFromDatabase();
+    return summary;
   }
 }

@@ -2,30 +2,30 @@
 
 本地大模型（GGUF）应用：在设备端离线运行开源模型，提供模型商店、API 模型接入与多模型协作。支持 **Android** 与 **Linux 桌面**。
 
-> **当前源码版本 v3.4.0** · Apache License 2.0 · [下载安装包](#下载安装) ⬇️
+> **当前源码版本 v3.5.0** · Apache License 2.0 · [下载安装包](#下载安装) ⬇️
 
 ## 下载安装
 
-> ### ⬇️ 一键下载 [v3.4.0 Release](https://github.com/en9696104-beep/mota/releases/tag/v3.4.0)
+> ### ⬇️ 一键下载 [v3.5.0 Release](https://github.com/en9696104-beep/mota/releases/tag/v3.5.0)
 >
 > 进入 Release 页面后，在 **Assets** 区域下载对应文件（点开即可看到下载次数）：
 
 | 平台 | 安装包 | 大小 | 说明 |
 |---|---|---|---|
-| Android (arm64) | [mota-v3.4.0-android-arm64.apk](https://github.com/en9696104-beep/mota/releases/download/v3.4.0/mota-v3.4.0-android-arm64.apk) | 181.9 MB | 裸 APK 直链，下载后可直接安装 |
-| Linux (x64) | [mota-v3.4.0-linux-x64.tar.gz](https://github.com/en9696104-beep/mota/releases/download/v3.4.0/mota-v3.4.0-linux-x64.tar.gz) | 37.3 MB | 解压后进入 `bundle/` 运行可执行文件 |
+| Android (arm64) | [mota-v3.5.0-android-arm64.apk](https://github.com/en9696104-beep/mota/releases/download/v3.5.0/mota-v3.5.0-android-arm64.apk) | 103.7 MB | 裸 APK 直链，下载后可直接安装 |
+| Linux (x64) | [mota-v3.5.0-linux-x64.tar.gz](https://github.com/en9696104-beep/mota/releases/download/v3.5.0/mota-v3.5.0-linux-x64.tar.gz) | 37.5 MB | 解压后进入 `bundle/` 运行可执行文件 |
 
 - **推荐用应用内更新**：打开 App →「设置 → 检查更新 → 下载并安装」。App 会在下载完成后**自动校验文件大小与 SHA256**，校验不通过绝不安装，并自动切换备用直链重试。这是最稳妥的安装方式。
-- 当前可下载的是 **v3.4.0 稳定版**：新增「投影器可选」（多模态模型可只下主模型、日后单独补装投影器），继承 v3.3.0 的手机操控电脑与 v3.2.1 的应用内下载校验安装。
+- 当前可下载的是 **v3.5.0 稳定版**：新增一键导入（DeepSeek / ChatGPT 对话与 DSH 插件）、连接外部应用（MCP 预设 + 配置导入）、模型商店扩至 852 个并保证每个筛选 20+，继承 v3.4.0 投影器可选、v3.3.0 手机操控电脑与 v3.2.1 的应用内下载校验安装。
 - **关于「下载下来是 zip」**：这是因为点到了**国内备用地址**——文叔叔存的是**交付包 zip**（内含 APK 与说明文件），不是裸 APK，必须**先解压、取出里面的 `.apk` 再安装**。GitHub Release 上的才是可直接安装的裸 APK，两者别混用。备用地址仅作 GitHub 下载慢/中断时的兜底：
 
   > 备用（zip 交付包，需解压取 APK）：[文叔叔](https://c.wss.ink/f/lfkucpny3ol) · 约 110 MB
 
 ### ⚠️ 安装不了？按此排查
 
-1. **确认拿到的是裸 APK**：文件名应以 `.apk` 结尾、大小约 **181.9 MB（190638550 字节）**。如果你手上是一个 zip 包或 HTML 文件，说明下的是备用交付包或网页，不是安装包。
+1. **确认拿到的是裸 APK**：文件名应以 `.apk` 结尾、大小约 **103.7 MB（108773476 字节）**。如果你手上是一个 zip 包或 HTML 文件，说明下的是备用交付包或网页，不是安装包。
 2. **校验哈希**：Release 附了 `SHA256SUMS.txt`，APK 的正确 SHA256 为：
-   `f1a8dd6911a510bff9253c296731d6b917c23abc06a24e98679e59e97d360f21`
+   `c64ab9e5476d06bb4d38a3f5fc9979ca887beddd52dc4edd59787d102de2cd69`
    - Linux/macOS：`sha256sum 文件名.apk`
    - Windows：`certutil -hashfile 文件名.apk SHA256`
    - 哈希不符 = 文件未下完整或被替换 → 删掉重下，优先用应用内更新。
@@ -35,11 +35,14 @@
 ## 功能亮点
 
 - **本地推理**：加载 GGUF 量化模型，数据不出设备
-- **模型商店**：浏览/筛选 100+ 开源模型，权重可自选 HF 官方、HF 镜像、魔搭下载，或手动导入本地文件
+- **模型商店**：852 个开源模型，领域 / 垂直 / 厂商 / 协议 / 能力 / 体积 / 架构七维筛选，每个档位保证 20+ 模型；权重可自选 HF 官方、HF 镜像、魔搭下载，或手动导入本地文件
 - **投影器可选**（v3.4.0）：下载 OCR / 视觉 / 语音等多模态模型时可关闭投影器，只下主模型省流量与空间；日后想用多模态，在「我的模型」卡片点「补装投影器」单独补下即可
 - **API 模型**：导入 OpenAI 兼容接口配置，可接云端或自建服务
 - **多模型协作**：群聊、合作系统角色分工
-- **扩展能力**：Ask 人机问答、Work 工作台、记忆、JS 脚本、MCP 客户端
+- **扩展能力**：Ask 人机问答、Work 工作台、记忆、JS 脚本、DSH 插件、MCP 客户端
+- **一键导入**（v3.5.0）：DeepSeek / ChatGPT 导出的 JSON、JSONL、Markdown、HTML 与 zip 自动识别，对话进「历史」只读查看；同包内的 DSH 插件自动安装
+- **连接外部应用**（v3.5.0）：像 ChatGPT 连接器一样，一键接入 DeepWiki、Context7、Microsoft Learn、Cloudflare、GitMCP、Hugging Face、GitHub、Exa、Tavily，也能整段粘贴 `mcpServers` 配置
+- **DSH 插件兼容**（v3.5.0）：多入口清单、异步 / 默认导出 `apply`、CommonJS、位置参数 `defineTool`、`inputSchema` / `handler`、`ctx.command` 均可运行
 - **手机操控电脑**（v3.4.0）：像 computer-use 一样让手机看屏幕、点鼠标、敲键盘操控电脑干活，支持实时远程操控与自然语言任务调度两种模式
 - **检查更新**：多源版本配置，远端商店数据可热更新
 

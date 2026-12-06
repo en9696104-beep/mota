@@ -2,8 +2,10 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../controllers/history_controller.dart';
 import '../services/dsh/dsh_models.dart';
 import '../services/dsh/dsh_plugin_service.dart';
+import '../services/import/import_service.dart';
 import '../theme/app_theme.dart';
 
 /// DSH 插件管理页：安装（本地目录 / zip / GitHub）+ 启停 + 移除 + 工具清单。
@@ -69,6 +71,19 @@ class DshPluginsPage extends StatelessWidget {
                     fontWeight: FontWeight.w600),
               ),
             ),
+            ListTile(
+              leading: const Icon(Icons.auto_awesome_outlined,
+                  color: AppColors.accent),
+              title: const Text('一键导入（自动识别）',
+                  style: TextStyle(color: AppColors.textPrimary, fontSize: 14)),
+              subtitle: const Text('DeepSeek / DSH 对话记录或插件 zip，自动分类导入',
+                  style: TextStyle(color: AppColors.textTertiary, fontSize: 11)),
+              onTap: () {
+                Get.back();
+                _importAuto();
+              },
+            ),
+            const Divider(color: AppColors.border, height: 1),
             ListTile(
               leading: const Icon(Icons.folder_open_outlined,
                   color: AppColors.accent),
@@ -160,6 +175,52 @@ class DshPluginsPage extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// 一键导入：自动识别对话记录或插件包
+  static Future<void> _importAuto() async {
+    final result = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: const [
+        'zip',
+        'json',
+        'jsonl',
+        'ndjson',
+        'md',
+        'markdown',
+        'txt',
+        'html',
+        'htm',
+      ],
+    );
+    final path = result?.paths.whereType<String>().firstOrNull;
+    if (path == null) return;
+    try {
+      final summary = await ImportService.importPath(
+        path,
+        fileName: result?.names.firstOrNull,
+      );
+      if (Get.isRegistered<HistoryController>()) {
+        await Get.find<HistoryController>().loadFromDatabase();
+      }
+      final detail = summary.isEmpty
+          ? summary.warnings.join('\n')
+          : '${summary.describe}'
+              '${summary.warnings.isEmpty ? '' : '\n${summary.warnings.join('\n')}'}';
+      Get.snackbar(
+        summary.isEmpty ? '导入完成' : '导入成功',
+        detail.isEmpty ? '没有可导入的内容' : detail,
+        snackPosition: SnackPosition.BOTTOM,
+        duration: const Duration(seconds: 4),
+      );
+    } catch (e) {
+      Get.snackbar(
+        '导入失败',
+        e.toString(),
+        snackPosition: SnackPosition.BOTTOM,
+        duration: const Duration(seconds: 5),
+      );
+    }
   }
 
   static Future<void> _install(Future<DshPlugin> Function() action) async {

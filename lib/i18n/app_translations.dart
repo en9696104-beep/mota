@@ -104,6 +104,7 @@ class AppTranslations extends Translations {
     '重排': 'Rerank',
     '安全审核': 'Safety',
     '推理': 'Reasoning',
+    '绘图': 'Image Gen',
 
     // ---- 我的模型 ----
     '导入成功': 'Imported',
@@ -206,6 +207,33 @@ class AppTranslations extends Translations {
     '移除': 'Remove',
     '复制地址': 'Copy URL',
     '启动失败': 'Start failed',
+    '连接外部应用': 'Connect Apps',
+    '一键接入常用工具服务，本地模型即可调用其能力':
+        'Connect popular tool services in one tap; local models can then use them',
+    '需 Key': 'Key',
+    '更多接入方式': 'Other ways to connect',
+    '粘贴 mcpServers 配置': 'Paste mcpServers config',
+    '手动输入地址': 'Enter URL manually',
+    '粘贴 MCP 配置': 'Paste MCP config',
+    '导入': 'Import',
+    '导入完成': 'Import finished',
+    '导入完成（未连接）': 'Import finished (nothing connected)',
+    '已连接': 'Already connected',
+    '未填写': 'Missing input',
+    '填写参数': 'Enter a value',
+    '手动添加服务器': 'Add server manually',
+    '名称（可选）': 'Name (optional)',
+    '请检查网络与 Key 是否有效': 'Check the network and whether the key is valid',
+    '支持 Claude Desktop / Cursor / VS Code 的 mcpServers 配置，可一次导入多个 HTTP 服务器':
+        'Accepts mcpServers config from Claude Desktop / Cursor / VS Code; multiple HTTP servers at once',
+    'stdio（command 启动本地进程）的条目无法在手机上运行，会自动跳过。':
+        'stdio entries (local processes via command) cannot run on mobile and are skipped.',
+    '需要浏览器 OAuth 授权的应用（如 Notion、Linear）暂不支持。':
+        'Apps requiring browser OAuth (e.g. Notion, Linear) are not supported yet.',
+    '从 Claude Desktop / Cursor / VS Code 复制过来':
+        'Copy it from Claude Desktop / Cursor / VS Code',
+    '局域网自建或任意 Streamable HTTP 端点':
+        'Self-hosted on LAN or any Streamable HTTP endpoint',
 
     // ---- Work 工作台 ----
     '工作台': 'Workbench',
