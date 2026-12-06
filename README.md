@@ -19,7 +19,7 @@
 - 当前可下载的是 **v3.5.0 稳定版**：新增一键导入（DeepSeek / ChatGPT 对话与 DSH 插件）、连接外部应用（MCP 预设 + 配置导入）、模型商店扩至 852 个并保证每个筛选 20+，继承 v3.4.0 投影器可选、v3.3.0 手机操控电脑与 v3.2.1 的应用内下载校验安装。
 - **关于「下载下来是 zip」**：这是因为点到了**国内备用地址**——文叔叔存的是**交付包 zip**（内含 APK 与说明文件），不是裸 APK，必须**先解压、取出里面的 `.apk` 再安装**。GitHub Release 上的才是可直接安装的裸 APK，两者别混用。备用地址仅作 GitHub 下载慢/中断时的兜底：
 
-  > 备用（zip 交付包，需解压取 APK）：[文叔叔](https://c.wss.ink/f/lfkucpny3ol) · 约 110 MB
+  > 备用（zip 交付包，需解压取 APK）：[文叔叔](https://c.wss.ink/f/6a8v3yjyc43) · 约 142 MB
 
 ### ⚠️ 安装不了？按此排查
 
@@ -60,15 +60,15 @@
 
 ## 源码仓库
 
-两个仓库内容同步，均为 `main` 分支、保留完整提交历史：
+GitHub 为主仓（更新最及时），极狐 GitLab 为国内镜像（可能滞后一个版本）：
 
-- 极狐 GitLab（主仓）：**https://jihulab.com/mota-project/mota**
-- GitHub（镜像）：**https://github.com/en9696104-beep/mota**
+- GitHub（主仓）：**https://github.com/en9696104-beep/mota**
+- 极狐 GitLab（国内镜像）：**https://jihulab.com/mota-project/mota**
 
 ```bash
-git clone https://jihulab.com/mota-project/mota.git
-# 或
 git clone https://github.com/en9696104-beep/mota.git
+# 或（国内网络更稳，但可能滞后）
+git clone https://jihulab.com/mota-project/mota.git
 ```
 
 仓库根目录的 `update.json` 与 `assets/store_data.json` 是纯静态 JSON，作为「检查更新」与「商店数据」的远端数据源（多源回退、无需自建后端）。App 内置三个源、按序回退：
