@@ -10,14 +10,26 @@
 >
 > 进入 Release 页面后，在 **Assets** 区域下载对应文件（点开即可看到下载次数）：
 
-| 平台 | 安装包 | 说明 |
-|---|---|---|
-| Android (arm64) | [mota-v3.2.0-android-arm64.apk](https://github.com/en9696104-beep/mota/releases/download/v3.2.0/mota-v3.2.0-android-arm64.apk) | 下载后若为 `.zip`，改回 `.apk` 安装 |
-| Linux (x64) | [mota-v3.2.0-linux-x64.tar.gz](https://github.com/en9696104-beep/mota/releases/download/v3.2.0/mota-v3.2.0-linux-x64.tar.gz) | 解压后进入 `bundle/` 运行可执行文件 |
+| 平台 | 安装包 | 大小 | 说明 |
+|---|---|---|---|
+| Android (arm64) | [mota-v3.2.0-android-arm64.apk](https://github.com/en9696104-beep/mota/releases/download/v3.2.0/mota-v3.2.0-android-arm64.apk) | 181.7 MB | 下载后确认为 `.apk` 再安装 |
+| Linux (x64) | [mota-v3.2.0-linux-x64.tar.gz](https://github.com/en9696104-beep/mota/releases/download/v3.2.0/mota-v3.2.0-linux-x64.tar.gz) | 37.3 MB | 解压后进入 `bundle/` 运行可执行文件 |
 
-- **国内备用地址**：[文叔叔交付包](https://c.wss.ink/f/lfkucpny3ol)（约 110 MB，含全部四个文件）。GitHub 下载慢时用这个。
+- **国内备用地址**：[文叔叔交付包](https://c.wss.ink/f/lfkucpny3ol)（约 110 MB）。GitHub 下载慢或中断时**优先用这个**，国内 CDN 更快更稳。
 - 当前可下载的是 **v3.2.0 稳定版**，新增「下载源可选」（HF 官方 / HF 镜像 / 魔搭 / 手动上传）。
 - 应用内「设置 → 检查更新」也会给出最新下载地址。
+
+### ⚠️ 安装不了？先检查下载是否完整
+
+APK 有 **181.7 MB（190571678 字节）**，网络中断会导致文件不完整，表现为「下载下来是 zip」「解析软件包时出现问题」「点击没反应」。排查步骤：
+
+1. **看文件大小**：下载后的 APK 必须正好是 **190571678 字节（约 181.7 MB）**。小于这个数就是没下完 → 重新下载，或改用上面的**国内备用地址**。
+2. **看后缀名**：确认文件是 `.apk` 结尾；若被浏览器存成 `.zip`/`.apk.zip`，重命名为 `.apk`。
+3. **校验哈希**（可选）：Release 里附了 `SHA256SUMS.txt`，APK 的正确 SHA256 为：
+   `5319c97fe437c886c1ae5dfec4a264e417e940d145a77ce9980e1da7f375d60d`
+   - Linux/macOS：`sha256sum 文件名.apk`
+   - Windows：`certutil -hashfile 文件名.apk SHA256`
+4. 哈希一致仍装不上，多为**旧版签名冲突**：先卸载已装的 MOTA 再装（本机数据会保留在内部存储）。
 
 ## 功能亮点
 
