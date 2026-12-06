@@ -1,7 +1,7 @@
 {
   "version": "3.2.1",
   "download_url": "https://github.com/en9696104-beep/mota/releases/download/v3.2.1/mota-v3.2.1-android-arm64.apk",
-  "sha256": "b790a4944a88f7cf3cd2de6c54e229414bae6241726477ebb76c753a3187205e",
+  "sha256": "44ce0917fa3fda4127ee6fc29dce9c7fe196f97f44b436db54829507bc57f0b8",
   "size": 190604998,
   "mirror_url": "https://c.wss.ink/f/lfkucpny3ol",
   "mirror_note": "文叔叔备用：这是交付包 zip，需解压取出 APK 后再安装；主链接是可直接安装的裸 APK",
