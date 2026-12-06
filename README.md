@@ -25,7 +25,7 @@
 
 1. **确认拿到的是裸 APK**：文件名应以 `.apk` 结尾、大小约 **103.7 MB（108773476 字节）**。如果你手上是一个 zip 包或 HTML 文件，说明下的是备用交付包或网页，不是安装包。
 2. **校验哈希**：Release 附了 `SHA256SUMS.txt`，APK 的正确 SHA256 为：
-   `c64ab9e5476d06bb4d38a3f5fc9979ca887beddd52dc4edd59787d102de2cd69`
+   `ced2e2ef2009875956a676401cd2b0db80cf12175fd0bf63e845cd0777c2e7cf`
    - Linux/macOS：`sha256sum 文件名.apk`
    - Windows：`certutil -hashfile 文件名.apk SHA256`
    - 哈希不符 = 文件未下完整或被替换 → 删掉重下，优先用应用内更新。

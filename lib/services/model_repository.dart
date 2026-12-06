@@ -34,6 +34,11 @@ class ModelRepository extends GetxService {
     final prefs = await SharedPreferences.getInstance();
     List<AiModel>? list;
     var source = '本地内置';
+    // 先解析内置数据：远程只做「覆盖 + 追加」，保证版本回退/远端陈旧时
+    // 新模型不会凭空消失（远端 852 个而缓存源只有 103 个的典型场景）
+    final bundled = _parseModels(
+      await rootBundle.loadString('assets/store_data.json'),
+    )!;
 
     // 1. 远端拉取（多源回退：CNB → Gitee → GitHub Raw）；
     //    源未配置（占位符未替换）时跳过，零等待直接走本地
@@ -49,7 +54,7 @@ class ModelRepository extends GetxService {
           final raw = response.data;
           final parsed = _parseModels(raw);
           if (parsed != null && parsed.isNotEmpty) {
-            list = parsed;
+            list = mergeById(bundled, parsed);
             source = '远程';
             await prefs.setString(AppConfig.storeDataCacheKey, raw!);
             break;
@@ -65,15 +70,13 @@ class ModelRepository extends GetxService {
       final cached = prefs.getString(AppConfig.storeDataCacheKey);
       final parsed = _parseModels(cached);
       if (parsed != null && parsed.isNotEmpty) {
-        list = parsed;
+        list = mergeById(bundled, parsed);
         source = '远程缓存';
       }
     }
 
     // 3. assets 内置（最终兜底）
-    list ??= _parseModels(
-      await rootBundle.loadString('assets/store_data.json'),
-    )!;
+    list ??= bundled;
 
     final cached = prefs.getString(_starsCacheKey);
     if (cached != null && cached.isNotEmpty) {
@@ -95,6 +98,21 @@ class ModelRepository extends GetxService {
     dataSource.value = source;
     loaded.value = true;
     return this;
+  }
+
+  /// 以内置列表为底，用远端条目按 id 覆盖并追加新模型。
+  ///
+  /// 远端数据用于热更新（新增模型、改地址、改描述），但**不允许删掉内置模型**：
+  /// 远端源可能尚未同步到最新版本，直接采信会让整批新模型消失。
+  static List<AiModel> mergeById(
+    List<AiModel> bundled,
+    List<AiModel> remote,
+  ) {
+    final byId = <String, AiModel>{for (final m in bundled) m.id: m};
+    for (final m in remote) {
+      byId[m.id] = m;
+    }
+    return byId.values.toList();
   }
 
   /// 解析模型列表 JSON；格式不符返回 null（调用方走下一级数据源）

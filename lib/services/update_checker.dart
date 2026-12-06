@@ -64,35 +64,48 @@ class UpdateChecker {
     if (!AppConfig.remoteConfigured) {
       return const UpdateCheckResult(reason: '更新源尚未配置：等待代码仓库创建后自动生效');
     }
-    for (final url in AppConfig.updateUrls) {
-      try {
-        final response = await _dio.get<String>(url);
-        final raw = response.data;
-        if (raw == null || raw.isEmpty) continue;
-        final json = jsonDecode(raw) as Map<String, dynamic>;
-        final version = json['version'] as String?;
-        final downloadUrl = json['download_url'] as String?;
-        if (version == null || version.isEmpty) continue;
-        if (downloadUrl == null || downloadUrl.isEmpty) continue;
-        final rawSize = json['size'];
-        return UpdateCheckResult(
-          info: UpdateInfo(
-            version: version,
-            downloadUrl: downloadUrl,
-            releaseNotes: json['release_notes'] as String? ?? '',
-            sha256: json['sha256'] as String?,
-            size: rawSize is int
-                ? rawSize
-                : (rawSize is String ? int.tryParse(rawSize) : null),
-            mirrorUrl: json['mirror_url'] as String?,
-            mirrorNote: json['mirror_note'] as String?,
-          ),
-        );
-      } catch (_) {
-        continue; // 当前源不可达（被墙/404/超时）：切下一源
-      }
+    // 三个源并行拉取，取**版本最高**的一份：
+    // 任一源（如国内镜像）未及时同步时，不会被旧版本挡住新版本提示
+    final fetched = await Future.wait(
+      AppConfig.updateUrls.map(_fetchOne),
+    );
+    final infos = fetched.whereType<UpdateInfo>().toList();
+    if (infos.isEmpty) {
+      return const UpdateCheckResult(reason: '所有更新源均不可达（网络受限或稍后再试）');
     }
-    return const UpdateCheckResult(reason: '所有更新源均不可达（网络受限或稍后再试）');
+    var best = infos.first;
+    for (final info in infos.skip(1)) {
+      if (isNewer(info.version, best.version)) best = info;
+    }
+    return UpdateCheckResult(info: best);
+  }
+
+  /// 拉取单个源；任何异常（超时/404/HTML/字段缺失）返回 null
+  static Future<UpdateInfo?> _fetchOne(String url) async {
+    try {
+      final response = await _dio.get<String>(url);
+      final raw = response.data;
+      if (raw == null || raw.isEmpty) return null;
+      final json = jsonDecode(raw) as Map<String, dynamic>;
+      final version = json['version'] as String?;
+      final downloadUrl = json['download_url'] as String?;
+      if (version == null || version.isEmpty) return null;
+      if (downloadUrl == null || downloadUrl.isEmpty) return null;
+      final rawSize = json['size'];
+      return UpdateInfo(
+        version: version,
+        downloadUrl: downloadUrl,
+        releaseNotes: json['release_notes'] as String? ?? '',
+        sha256: json['sha256'] as String?,
+        size: rawSize is int
+            ? rawSize
+            : (rawSize is String ? int.tryParse(rawSize) : null),
+        mirrorUrl: json['mirror_url'] as String?,
+        mirrorNote: json['mirror_note'] as String?,
+      );
+    } catch (_) {
+      return null;
+    }
   }
 
   /// 兼容旧接口：只取结果
