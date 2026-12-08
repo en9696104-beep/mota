@@ -22622,5 +22622,1522 @@
     "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-ASR-0.6B-GGUF/resolve/main/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf",
     "projectorSizeMB": 204,
     "chatTemplate": "chatml"
+  },
+  {
+    "id": "unsloth-gpt-oss-20b-gguf-gpt-oss-20b-q2-k",
+    "name": "GPT-OSS-20B · Q2_K",
+    "author": "OpenAI",
+    "vendor": "OpenAI",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "openai/gpt-oss",
+    "githubStars": 21000,
+    "params": "21B-A3.6B",
+    "quant": "Q2_K",
+    "sizeInGB": 10.681,
+    "tags": [
+      "官方",
+      "MoE"
+    ],
+    "colorIndex": 5,
+    "description": "OpenAI 开源权重 GPT-OSS 20B，MoE 架构。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-Q2_K.gguf",
+    "chatTemplate": "gpt-oss",
+    "capabilities": [
+      "chat",
+      "reasoning",
+      "code"
+    ]
+  },
+  {
+    "id": "unsloth-gpt-oss-20b-gguf-gpt-oss-20b-q2-k-l",
+    "name": "GPT-OSS-20B · Q2_K_L",
+    "author": "OpenAI",
+    "vendor": "OpenAI",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "openai/gpt-oss",
+    "githubStars": 21000,
+    "params": "21B-A3.6B",
+    "quant": "Q2_K_L",
+    "sizeInGB": 10.803,
+    "tags": [
+      "官方",
+      "MoE"
+    ],
+    "colorIndex": 5,
+    "description": "OpenAI 开源权重 GPT-OSS 20B，MoE 架构。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-Q2_K_L.gguf",
+    "chatTemplate": "gpt-oss",
+    "capabilities": [
+      "chat",
+      "reasoning",
+      "code"
+    ]
+  },
+  {
+    "id": "unsloth-gpt-oss-20b-gguf-gpt-oss-20b-q3-k-s",
+    "name": "GPT-OSS-20B · Q3_K_S",
+    "author": "OpenAI",
+    "vendor": "OpenAI",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "openai/gpt-oss",
+    "githubStars": 21000,
+    "params": "21B-A3.6B",
+    "quant": "Q3_K_S",
+    "sizeInGB": 10.677,
+    "tags": [
+      "官方",
+      "MoE"
+    ],
+    "colorIndex": 5,
+    "description": "OpenAI 开源权重 GPT-OSS 20B，MoE 架构。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-Q3_K_S.gguf",
+    "chatTemplate": "gpt-oss",
+    "capabilities": [
+      "chat",
+      "reasoning",
+      "code"
+    ]
+  },
+  {
+    "id": "unsloth-gpt-oss-20b-gguf-gpt-oss-20b-q4-0",
+    "name": "GPT-OSS-20B · Q4_0",
+    "author": "OpenAI",
+    "vendor": "OpenAI",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "openai/gpt-oss",
+    "githubStars": 21000,
+    "params": "21B-A3.6B",
+    "quant": "Q4_0",
+    "sizeInGB": 10.712,
+    "tags": [
+      "官方",
+      "MoE"
+    ],
+    "colorIndex": 5,
+    "description": "OpenAI 开源权重 GPT-OSS 20B，MoE 架构。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-Q4_0.gguf",
+    "chatTemplate": "gpt-oss",
+    "capabilities": [
+      "chat",
+      "reasoning",
+      "code"
+    ]
+  },
+  {
+    "id": "unsloth-gpt-oss-20b-gguf-gpt-oss-20b-q4-1",
+    "name": "GPT-OSS-20B · Q4_1",
+    "author": "OpenAI",
+    "vendor": "OpenAI",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "openai/gpt-oss",
+    "githubStars": 21000,
+    "params": "21B-A3.6B",
+    "quant": "Q4_1",
+    "sizeInGB": 10.782,
+    "tags": [
+      "官方",
+      "MoE"
+    ],
+    "colorIndex": 5,
+    "description": "OpenAI 开源权重 GPT-OSS 20B，MoE 架构。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-Q4_1.gguf",
+    "chatTemplate": "gpt-oss",
+    "capabilities": [
+      "chat",
+      "reasoning",
+      "code"
+    ]
+  },
+  {
+    "id": "unsloth-gpt-oss-20b-gguf-gpt-oss-20b-q4-k-s",
+    "name": "GPT-OSS-20B · Q4_K_S",
+    "author": "OpenAI",
+    "vendor": "OpenAI",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "openai/gpt-oss",
+    "githubStars": 21000,
+    "params": "21B-A3.6B",
+    "quant": "Q4_K_S",
+    "sizeInGB": 10.821,
+    "tags": [
+      "官方",
+      "MoE"
+    ],
+    "colorIndex": 5,
+    "description": "OpenAI 开源权重 GPT-OSS 20B，MoE 架构。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-Q4_K_S.gguf",
+    "chatTemplate": "gpt-oss",
+    "capabilities": [
+      "chat",
+      "reasoning",
+      "code"
+    ]
+  },
+  {
+    "id": "unsloth-gpt-oss-20b-gguf-gpt-oss-20b-q5-k-s",
+    "name": "GPT-OSS-20B · Q5_K_S",
+    "author": "OpenAI",
+    "vendor": "OpenAI",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "openai/gpt-oss",
+    "githubStars": 21000,
+    "params": "21B-A3.6B",
+    "quant": "Q5_K_S",
+    "sizeInGB": 10.907,
+    "tags": [
+      "官方",
+      "MoE"
+    ],
+    "colorIndex": 5,
+    "description": "OpenAI 开源权重 GPT-OSS 20B，MoE 架构。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-Q5_K_S.gguf",
+    "chatTemplate": "gpt-oss",
+    "capabilities": [
+      "chat",
+      "reasoning",
+      "code"
+    ]
+  },
+  {
+    "id": "unsloth-gpt-oss-20b-gguf-gpt-oss-20b-f16",
+    "name": "GPT-OSS-20B · F16",
+    "author": "OpenAI",
+    "vendor": "OpenAI",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "openai/gpt-oss",
+    "githubStars": 21000,
+    "params": "21B-A3.6B",
+    "quant": "F16",
+    "sizeInGB": 12.845,
+    "tags": [
+      "官方",
+      "MoE"
+    ],
+    "colorIndex": 5,
+    "description": "OpenAI 开源权重 GPT-OSS 20B，MoE 架构。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-F16.gguf",
+    "chatTemplate": "gpt-oss",
+    "capabilities": [
+      "chat",
+      "reasoning",
+      "code"
+    ]
+  },
+  {
+    "id": "unsloth-gpt-oss-20b-gguf-gpt-oss-20b-ud-q4-k-xl",
+    "name": "GPT-OSS-20B · UD-Q4_K_XL",
+    "author": "OpenAI",
+    "vendor": "OpenAI",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "openai/gpt-oss",
+    "githubStars": 21000,
+    "params": "21B-A3.6B",
+    "quant": "UD-Q4_K_XL",
+    "sizeInGB": 12.2,
+    "tags": [
+      "官方",
+      "MoE"
+    ],
+    "colorIndex": 5,
+    "description": "OpenAI 开源权重 GPT-OSS 20B，MoE 架构。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-UD-Q4_K_XL.gguf",
+    "chatTemplate": "gpt-oss",
+    "capabilities": [
+      "chat",
+      "reasoning",
+      "code"
+    ]
+  },
+  {
+    "id": "lmstudio-community-gpt-oss-120b-gguf-gpt-oss-120b-mxfp4-part1",
+    "name": "GPT-OSS-120B · MXFP4 (1/2)",
+    "author": "OpenAI",
+    "vendor": "OpenAI",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "openai/gpt-oss",
+    "githubStars": 21000,
+    "params": "120B",
+    "quant": "MXFP4",
+    "sizeInGB": 59.139,
+    "tags": [
+      "官方",
+      "MoE",
+      "分片"
+    ],
+    "colorIndex": 5,
+    "description": "GPT-OSS-120B MXFP4 量化，第 1/2 分片（需配合第 2 分片）。",
+    "downloadUrl": "https://hf-mirror.com/lmstudio-community/gpt-oss-120b-GGUF/resolve/main/gpt-oss-120b-MXFP4-00001-of-00002.gguf",
+    "chatTemplate": "gpt-oss",
+    "capabilities": [
+      "chat",
+      "reasoning",
+      "code"
+    ]
+  },
+  {
+    "id": "stable-diffusion-v1-5-gguf-stable-diffusion-v1-5-pruned-emaonly-q4_0",
+    "name": "SD 1.5 · Q4_0",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "second-state/stable-diffusion-v1-5-GGUF",
+    "githubStars": 90000,
+    "params": "860M",
+    "quant": "Q4_0",
+    "sizeInGB": 3.073,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 1.5 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/second-state/stable-diffusion-v1-5-GGUF/resolve/main/stable-diffusion-v1-5-pruned-emaonly-Q4_0.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-v1-5-gguf-stable-diffusion-v1-5-pruned-emaonly-q4_1",
+    "name": "SD 1.5 · Q4_1",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "second-state/stable-diffusion-v1-5-GGUF",
+    "githubStars": 90000,
+    "params": "860M",
+    "quant": "Q4_1",
+    "sizeInGB": 3.26,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 1.5 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/second-state/stable-diffusion-v1-5-GGUF/resolve/main/stable-diffusion-v1-5-pruned-emaonly-Q4_1.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-v1-5-gguf-stable-diffusion-v1-5-pruned-emaonly-q5_0",
+    "name": "SD 1.5 · Q5_0",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "second-state/stable-diffusion-v1-5-GGUF",
+    "githubStars": 90000,
+    "params": "860M",
+    "quant": "Q5_0",
+    "sizeInGB": 3.725,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 1.5 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/second-state/stable-diffusion-v1-5-GGUF/resolve/main/stable-diffusion-v1-5-pruned-emaonly-Q5_0.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-v1-5-gguf-stable-diffusion-v1-5-pruned-emaonly-q5_1",
+    "name": "SD 1.5 · Q5_1",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "second-state/stable-diffusion-v1-5-GGUF",
+    "githubStars": 90000,
+    "params": "860M",
+    "quant": "Q5_1",
+    "sizeInGB": 1.528,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 1.5 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/second-state/stable-diffusion-v1-5-GGUF/resolve/main/stable-diffusion-v1-5-pruned-emaonly-Q5_1.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-v1-5-gguf-stable-diffusion-v1-5-pruned-emaonly-q8_0",
+    "name": "SD 1.5 · Q8_0",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "second-state/stable-diffusion-v1-5-GGUF",
+    "githubStars": 90000,
+    "params": "860M",
+    "quant": "Q8_0",
+    "sizeInGB": 5.029,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 1.5 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/second-state/stable-diffusion-v1-5-GGUF/resolve/main/stable-diffusion-v1-5-pruned-emaonly-Q8_0.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-v1-5-gguf-stable-diffusion-v1-5-pruned-emaonly-f16",
+    "name": "SD 1.5 · F16",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "second-state/stable-diffusion-v1-5-GGUF",
+    "githubStars": 90000,
+    "params": "860M",
+    "quant": "F16",
+    "sizeInGB": 6.426,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 1.5 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/second-state/stable-diffusion-v1-5-GGUF/resolve/main/stable-diffusion-v1-5-pruned-emaonly-f16.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-3.5-medium-gguf-sd3.5_medium-f16",
+    "name": "SD 3.5 Medium · F16",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "city96/stable-diffusion-3.5-medium-gguf",
+    "githubStars": 12000,
+    "params": "2B",
+    "quant": "F16",
+    "sizeInGB": 7.544,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 3.5 Medium 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/city96/stable-diffusion-3.5-medium-gguf/resolve/main/sd3.5_medium-F16.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-3.5-medium-gguf-sd3.5_medium-q3_k_m",
+    "name": "SD 3.5 Medium · Q3_K_M",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "city96/stable-diffusion-3.5-medium-gguf",
+    "githubStars": 12000,
+    "params": "2B",
+    "quant": "Q3_K_M",
+    "sizeInGB": 1.397,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 3.5 Medium 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/city96/stable-diffusion-3.5-medium-gguf/resolve/main/sd3.5_medium-Q3_K_M.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-3.5-medium-gguf-sd3.5_medium-q3_k_s",
+    "name": "SD 3.5 Medium · Q3_K_S",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "city96/stable-diffusion-3.5-medium-gguf",
+    "githubStars": 12000,
+    "params": "2B",
+    "quant": "Q3_K_S",
+    "sizeInGB": 1.304,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 3.5 Medium 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/city96/stable-diffusion-3.5-medium-gguf/resolve/main/sd3.5_medium-Q3_K_S.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-3.5-medium-gguf-sd3.5_medium-q4_0",
+    "name": "SD 3.5 Medium · Q4_0",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "city96/stable-diffusion-3.5-medium-gguf",
+    "githubStars": 12000,
+    "params": "2B",
+    "quant": "Q4_0",
+    "sizeInGB": 1.583,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 3.5 Medium 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/city96/stable-diffusion-3.5-medium-gguf/resolve/main/sd3.5_medium-Q4_0.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-3.5-medium-gguf-sd3.5_medium-q4_1",
+    "name": "SD 3.5 Medium · Q4_1",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "city96/stable-diffusion-3.5-medium-gguf",
+    "githubStars": 12000,
+    "params": "2B",
+    "quant": "Q4_1",
+    "sizeInGB": 1.676,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 3.5 Medium 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/city96/stable-diffusion-3.5-medium-gguf/resolve/main/sd3.5_medium-Q4_1.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-3.5-medium-gguf-sd3.5_medium-q4_k_m",
+    "name": "SD 3.5 Medium · Q4_K_M",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "city96/stable-diffusion-3.5-medium-gguf",
+    "githubStars": 12000,
+    "params": "2B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 1.664,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 3.5 Medium 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/city96/stable-diffusion-3.5-medium-gguf/resolve/main/sd3.5_medium-Q4_K_M.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-3.5-medium-gguf-sd3.5_medium-q4_k_s",
+    "name": "SD 3.5 Medium · Q4_K_S",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "city96/stable-diffusion-3.5-medium-gguf",
+    "githubStars": 12000,
+    "params": "2B",
+    "quant": "Q4_K_S",
+    "sizeInGB": 1.583,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 3.5 Medium 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/city96/stable-diffusion-3.5-medium-gguf/resolve/main/sd3.5_medium-Q4_K_S.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-3.5-medium-gguf-sd3.5_medium-q5_0",
+    "name": "SD 3.5 Medium · Q5_0",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "city96/stable-diffusion-3.5-medium-gguf",
+    "githubStars": 12000,
+    "params": "2B",
+    "quant": "Q5_0",
+    "sizeInGB": 1.956,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 3.5 Medium 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/city96/stable-diffusion-3.5-medium-gguf/resolve/main/sd3.5_medium-Q5_0.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-3.5-medium-gguf-sd3.5_medium-q5_1",
+    "name": "SD 3.5 Medium · Q5_1",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "city96/stable-diffusion-3.5-medium-gguf",
+    "githubStars": 12000,
+    "params": "2B",
+    "quant": "Q5_1",
+    "sizeInGB": 2.049,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 3.5 Medium 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/city96/stable-diffusion-3.5-medium-gguf/resolve/main/sd3.5_medium-Q5_1.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-3.5-medium-gguf-sd3.5_medium-q5_k_m",
+    "name": "SD 3.5 Medium · Q5_K_M",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "city96/stable-diffusion-3.5-medium-gguf",
+    "githubStars": 12000,
+    "params": "2B",
+    "quant": "Q5_K_M",
+    "sizeInGB": 2.142,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 3.5 Medium 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/city96/stable-diffusion-3.5-medium-gguf/resolve/main/sd3.5_medium-Q5_K_M.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-3.5-medium-gguf-sd3.5_medium-q5_k_s",
+    "name": "SD 3.5 Medium · Q5_K_S",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "city96/stable-diffusion-3.5-medium-gguf",
+    "githubStars": 12000,
+    "params": "2B",
+    "quant": "Q5_K_S",
+    "sizeInGB": 2.049,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 3.5 Medium 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/city96/stable-diffusion-3.5-medium-gguf/resolve/main/sd3.5_medium-Q5_K_S.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-3.5-medium-gguf-sd3.5_medium-q6_k",
+    "name": "SD 3.5 Medium · Q6_K",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "city96/stable-diffusion-3.5-medium-gguf",
+    "githubStars": 12000,
+    "params": "2B",
+    "quant": "Q6_K",
+    "sizeInGB": 2.421,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 3.5 Medium 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/city96/stable-diffusion-3.5-medium-gguf/resolve/main/sd3.5_medium-Q6_K.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-3.5-medium-gguf-sd3.5_medium-q8_0",
+    "name": "SD 3.5 Medium · Q8_0",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "city96/stable-diffusion-3.5-medium-gguf",
+    "githubStars": 12000,
+    "params": "2B",
+    "quant": "Q8_0",
+    "sizeInGB": 3.073,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SD 3.5 Medium 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/city96/stable-diffusion-3.5-medium-gguf/resolve/main/sd3.5_medium-Q8_0.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-xl-base-1.0-gguf-sd_xl_base_1.0_0_q4_0",
+    "name": "SDXL Base · Q4_0",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "kostakoff/stable-diffusion-xl-base-1.0-GGUF",
+    "githubStars": 13000,
+    "params": "3.5B",
+    "quant": "Q4_0",
+    "sizeInGB": 2.421,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SDXL Base 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/kostakoff/stable-diffusion-xl-base-1.0-GGUF/resolve/main/sd_xl_base_1.0_0_Q4_0.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-xl-base-1.0-gguf-sd_xl_base_1.0_0_q4_k",
+    "name": "SDXL Base · Q4_K_M",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "kostakoff/stable-diffusion-xl-base-1.0-GGUF",
+    "githubStars": 13000,
+    "params": "3.5B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 2.606,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SDXL Base 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/kostakoff/stable-diffusion-xl-base-1.0-GGUF/resolve/main/sd_xl_base_1.0_0_Q4_K.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "stable-diffusion-xl-base-1.0-gguf-sd_xl_base_1.0_0_bf16",
+    "name": "SDXL Base · BF16",
+    "author": "Stability AI",
+    "vendor": "社区开源",
+    "domain": "图像",
+    "vertical": "图像",
+    "license": "CreativeML OpenRAIL++-M",
+    "githubRepo": "kostakoff/stable-diffusion-xl-base-1.0-GGUF",
+    "githubStars": 13000,
+    "params": "3.5B",
+    "quant": "BF16",
+    "sizeInGB": 6.426,
+    "tags": [
+      "文生图",
+      "图像生成"
+    ],
+    "colorIndex": 4,
+    "description": "SDXL Base 文生图模型 GGUF 量化，静态图像生成（不做图像理解）。",
+    "downloadUrl": "https://hf-mirror.com/kostakoff/stable-diffusion-xl-base-1.0-GGUF/resolve/main/sd_xl_base_1.0_0_bf16.gguf",
+    "chatTemplate": "none",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "lgai-exaone-exaone-3-5-7-8b-instruct-gguf-exaone-3-5-7-8b-bf16",
+    "name": "EXAONE-3.5-7.8B · BF16",
+    "author": "LG AI Research",
+    "vendor": "LG AI Research",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "EXAONE License",
+    "githubRepo": "LGAI-EXAONE/EXAONE-3.5",
+    "githubStars": 2500,
+    "params": "7.8B",
+    "quant": "BF16",
+    "sizeInGB": 14.529,
+    "tags": [
+      "官方",
+      "指令"
+    ],
+    "colorIndex": 3,
+    "description": "LG EXAONE 3.5 7.8B 指令模型。",
+    "downloadUrl": "https://hf-mirror.com/LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct-GGUF/resolve/main/EXAONE-3.5-7.8B-Instruct-BF16.gguf",
+    "chatTemplate": "exaone",
+    "capabilities": [
+      "chat",
+      "code"
+    ]
+  },
+  {
+    "id": "lgai-exaone-exaone-3-5-7-8b-instruct-gguf-exaone-3-5-7-8b-iq4_xs",
+    "name": "EXAONE-3.5-7.8B · IQ4_XS",
+    "author": "LG AI Research",
+    "vendor": "LG AI Research",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "EXAONE License",
+    "githubRepo": "LGAI-EXAONE/EXAONE-3.5",
+    "githubStars": 2500,
+    "params": "7.8B",
+    "quant": "IQ4_XS",
+    "sizeInGB": 4.284,
+    "tags": [
+      "官方",
+      "指令"
+    ],
+    "colorIndex": 3,
+    "description": "LG EXAONE 3.5 7.8B 指令模型。",
+    "downloadUrl": "https://hf-mirror.com/LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct-GGUF/resolve/main/EXAONE-3.5-7.8B-Instruct-IQ4_XS.gguf",
+    "chatTemplate": "exaone",
+    "capabilities": [
+      "chat",
+      "code"
+    ]
+  },
+  {
+    "id": "lgai-exaone-exaone-3-5-7-8b-instruct-gguf-exaone-3-5-7-8b-q4_k_m",
+    "name": "EXAONE-3.5-7.8B · Q4_K_M",
+    "author": "LG AI Research",
+    "vendor": "LG AI Research",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "EXAONE License",
+    "githubRepo": "LGAI-EXAONE/EXAONE-3.5",
+    "githubStars": 2500,
+    "params": "7.8B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 4.443,
+    "tags": [
+      "官方",
+      "指令"
+    ],
+    "colorIndex": 3,
+    "description": "LG EXAONE 3.5 7.8B 指令模型。",
+    "downloadUrl": "https://hf-mirror.com/LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct-GGUF/resolve/main/EXAONE-3.5-7.8B-Instruct-Q4_K_M.gguf",
+    "chatTemplate": "exaone",
+    "capabilities": [
+      "chat",
+      "code"
+    ]
+  },
+  {
+    "id": "lgai-exaone-exaone-3-5-7-8b-instruct-gguf-exaone-3-5-7-8b-q5_k_m",
+    "name": "EXAONE-3.5-7.8B · Q5_K_M",
+    "author": "LG AI Research",
+    "vendor": "LG AI Research",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "EXAONE License",
+    "githubRepo": "LGAI-EXAONE/EXAONE-3.5",
+    "githubStars": 2500,
+    "params": "7.8B",
+    "quant": "Q5_K_M",
+    "sizeInGB": 5.215,
+    "tags": [
+      "官方",
+      "指令"
+    ],
+    "colorIndex": 3,
+    "description": "LG EXAONE 3.5 7.8B 指令模型。",
+    "downloadUrl": "https://hf-mirror.com/LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct-GGUF/resolve/main/EXAONE-3.5-7.8B-Instruct-Q5_K_M.gguf",
+    "chatTemplate": "exaone",
+    "capabilities": [
+      "chat",
+      "code"
+    ]
+  },
+  {
+    "id": "lgai-exaone-exaone-3-5-7-8b-instruct-gguf-exaone-3-5-7-8b-q6_k",
+    "name": "EXAONE-3.5-7.8B · Q6_K",
+    "author": "LG AI Research",
+    "vendor": "LG AI Research",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "EXAONE License",
+    "githubRepo": "LGAI-EXAONE/EXAONE-3.5",
+    "githubStars": 2500,
+    "params": "7.8B",
+    "quant": "Q6_K",
+    "sizeInGB": 5.96,
+    "tags": [
+      "官方",
+      "指令"
+    ],
+    "colorIndex": 3,
+    "description": "LG EXAONE 3.5 7.8B 指令模型。",
+    "downloadUrl": "https://hf-mirror.com/LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct-GGUF/resolve/main/EXAONE-3.5-7.8B-Instruct-Q6_K.gguf",
+    "chatTemplate": "exaone",
+    "capabilities": [
+      "chat",
+      "code"
+    ]
+  },
+  {
+    "id": "lgai-exaone-exaone-3-5-7-8b-instruct-gguf-exaone-3-5-7-8b-q8_0",
+    "name": "EXAONE-3.5-7.8B · Q8_0",
+    "author": "LG AI Research",
+    "vendor": "LG AI Research",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "EXAONE License",
+    "githubRepo": "LGAI-EXAONE/EXAONE-3.5",
+    "githubStars": 2500,
+    "params": "7.8B",
+    "quant": "Q8_0",
+    "sizeInGB": 7.637,
+    "tags": [
+      "官方",
+      "指令"
+    ],
+    "colorIndex": 3,
+    "description": "LG EXAONE 3.5 7.8B 指令模型。",
+    "downloadUrl": "https://hf-mirror.com/LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct-GGUF/resolve/main/EXAONE-3.5-7.8B-Instruct-Q8_0.gguf",
+    "chatTemplate": "exaone",
+    "capabilities": [
+      "chat",
+      "code"
+    ]
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-0.6b-base-bf16",
+    "name": "Qwen3-TTS 0.6B Base · BF16",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "0.6B",
+    "quant": "BF16",
+    "sizeInGB": 1.118,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 0.6B Base 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-0.6b-base-BF16.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-0.6b-base-f32",
+    "name": "Qwen3-TTS 0.6B Base · F32",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "0.6B",
+    "quant": "F32",
+    "sizeInGB": 2.235,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 0.6B Base 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-0.6b-base-F32.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-0.6b-base-q4_k_m",
+    "name": "Qwen3-TTS 0.6B Base · Q4_K_M",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "0.6B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 0.586,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 0.6B Base 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-0.6b-base-Q4_K_M.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-0.6b-base-q8_0",
+    "name": "Qwen3-TTS 0.6B Base · Q8_0",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "0.6B",
+    "quant": "Q8_0",
+    "sizeInGB": 1.024,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 0.6B Base 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-0.6b-base-Q8_0.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-0.6b-customvoice-bf16",
+    "name": "Qwen3-TTS 0.6B CustomVoice · BF16",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "0.6B",
+    "quant": "BF16",
+    "sizeInGB": 1.118,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 0.6B CustomVoice 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-0.6b-customvoice-BF16.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-0.6b-customvoice-f32",
+    "name": "Qwen3-TTS 0.6B CustomVoice · F32",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "0.6B",
+    "quant": "F32",
+    "sizeInGB": 2.235,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 0.6B CustomVoice 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-0.6b-customvoice-F32.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-0.6b-customvoice-q4_k_m",
+    "name": "Qwen3-TTS 0.6B CustomVoice · Q4_K_M",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "0.6B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 0.587,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 0.6B CustomVoice 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-0.6b-customvoice-Q4_K_M.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-0.6b-customvoice-q8_0",
+    "name": "Qwen3-TTS 0.6B CustomVoice · Q8_0",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "0.6B",
+    "quant": "Q8_0",
+    "sizeInGB": 1.024,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 0.6B CustomVoice 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-0.6b-customvoice-Q8_0.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-1.7b-base-bf16",
+    "name": "Qwen3-TTS 1.7B Base · BF16",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "1.7B",
+    "quant": "BF16",
+    "sizeInGB": 3.166,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 1.7B Base 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-base-BF16.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-1.7b-base-f32",
+    "name": "Qwen3-TTS 1.7B Base · F32",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "1.7B",
+    "quant": "F32",
+    "sizeInGB": 6.333,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 1.7B Base 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-base-F32.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-1.7b-base-q4_k_m",
+    "name": "Qwen3-TTS 1.7B Base · Q4_K_M",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "1.7B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 1.77,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 1.7B Base 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-base-Q4_K_M.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-1.7b-base-q8_0",
+    "name": "Qwen3-TTS 1.7B Base · Q8_0",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "1.7B",
+    "quant": "Q8_0",
+    "sizeInGB": 3.166,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 1.7B Base 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-base-Q8_0.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-1.7b-customvoice-bf16",
+    "name": "Qwen3-TTS 1.7B CustomVoice · BF16",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "1.7B",
+    "quant": "BF16",
+    "sizeInGB": 3.166,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 1.7B CustomVoice 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-customvoice-BF16.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-1.7b-customvoice-f32",
+    "name": "Qwen3-TTS 1.7B CustomVoice · F32",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "1.7B",
+    "quant": "F32",
+    "sizeInGB": 6.333,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 1.7B CustomVoice 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-customvoice-F32.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-1.7b-customvoice-q4_k_m",
+    "name": "Qwen3-TTS 1.7B CustomVoice · Q4_K_M",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "1.7B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 1.77,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 1.7B CustomVoice 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-customvoice-Q4_K_M.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-1.7b-customvoice-q8_0",
+    "name": "Qwen3-TTS 1.7B CustomVoice · Q8_0",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "1.7B",
+    "quant": "Q8_0",
+    "sizeInGB": 1.903,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 1.7B CustomVoice 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-customvoice-Q8_0.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-1.7b-voicedesign-bf16",
+    "name": "Qwen3-TTS 1.7B VoiceDesign · BF16",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "1.7B",
+    "quant": "BF16",
+    "sizeInGB": 3.166,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 1.7B VoiceDesign 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-voicedesign-BF16.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-1.7b-voicedesign-f32",
+    "name": "Qwen3-TTS 1.7B VoiceDesign · F32",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "1.7B",
+    "quant": "F32",
+    "sizeInGB": 6.333,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 1.7B VoiceDesign 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-voicedesign-F32.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-1.7b-voicedesign-q4_k_m",
+    "name": "Qwen3-TTS 1.7B VoiceDesign · Q4_K_M",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "1.7B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 1.77,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 1.7B VoiceDesign 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-voicedesign-Q4_K_M.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
+  },
+  {
+    "id": "serveurperso-qwen3-tts-gguf-qwen-talker-1.7b-voicedesign-q8_0",
+    "name": "Qwen3-TTS 1.7B VoiceDesign · Q8_0",
+    "author": "阿里云 Qwen",
+    "vendor": "阿里云 Qwen",
+    "domain": "全模态",
+    "vertical": "语音",
+    "license": "Apache 2.0",
+    "githubRepo": "QwenLM/Qwen3-TTS",
+    "githubStars": 8000,
+    "params": "1.7B",
+    "quant": "Q8_0",
+    "sizeInGB": 3.166,
+    "tags": [
+      "语音合成",
+      "TTS"
+    ],
+    "colorIndex": 1,
+    "description": "Qwen3-TTS 1.7B VoiceDesign 语音合成 talker，文本转语音。",
+    "downloadUrl": "https://hf-mirror.com/Serveurperso/Qwen3-TTS-GGUF/resolve/main/qwen-talker-1.7b-voicedesign-Q8_0.gguf",
+    "chatTemplate": "qwen",
+    "capabilities": [
+      "tts"
+    ],
+    "projectorUrl": "https://hf-mirror.com/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/resolve/main/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf",
+    "projectorSizeMB": 460
   }
 ]

@@ -35,112 +35,43 @@ AiModel _model({
   );
 }
 
-/// 生成 [count] 个同维度取值的模型（id 唯一）
-List<AiModel> _many(
-  int count, {
-  required String Function(int index) domain,
-  String vendor = 'V',
-}) {
-  return List<AiModel>.generate(
-    count,
-    (i) => _model(id: 'm$i', domain: domain(i), vendor: vendor),
-  );
-}
-
 void main() {
-  group('optionsWithMinCount', () {
-    test('保留达到阈值的选项，隐藏不足 20 个模型的选项', () {
+  group('筛选选项全部可见', () {
+    test('optionsWithMinCount 返回全部选项，不再隐藏小样本', () {
       final models = <AiModel>[
-        ..._many(25, domain: (_) => '文本'),
-        ..._many(3, domain: (_) => '音频').map(
-          (m) => _model(id: '${m.id}-a', domain: '音频'),
-        ),
+        _model(id: 'a', domain: '文本'),
+        _model(id: 'b', domain: '音频'),
       ];
-      final visible = optionsWithMinCount(
+      final result = optionsWithMinCount(
         models: models,
         options: const <String>['文本', '音频'],
         selector: (m) => m.domain,
       );
-      expect(visible, <String>['文本']);
+      expect(result, <String>['文本', '音频']);
     });
 
-    test('全部选项都不足阈值时回退展示全部，避免维度整体消失', () {
-      final models = _many(5, domain: (_) => '文本');
-      final visible = optionsWithMinCount(
-        models: models,
-        options: const <String>['文本', '视频'],
-        selector: (m) => m.domain,
+    test('能力维度返回全部枚举值；架构维度返回数据中实际存在的架构', () {
+      expect(capabilitiesWithMinCount(const <AiModel>[]),
+          ModelCapability.values);
+      expect(formatsWithMinCount(const <AiModel>[]), <ModelFormat>[ModelFormat.gguf]);
+      expect(
+        formatsWithMinCount([_model(id: 'x', format: ModelFormat.mnn)]),
+        <ModelFormat>[ModelFormat.mnn],
       );
-      expect(visible, <String>['文本', '视频']);
     });
 
-    test('忽略空值与空字符串，不产生幽灵选项', () {
+    test('countFor 正确统计每个选项的模型数', () {
       final models = <AiModel>[
-        ..._many(21, domain: (_) => '文本'),
-        _model(id: 'blank', domain: ''),
+        _model(id: 'a', vendor: 'A'),
+        _model(id: 'b', vendor: 'A'),
+        _model(id: 'c', vendor: 'B'),
       ];
-      final visible = optionsWithMinCount(
-        models: models,
-        options: const <String>['文本', ''],
-        selector: (m) => m.domain,
-      );
-      expect(visible, <String>['文本']);
-    });
-
-    test('阈值可调：minCount=3 时小样本选项也会露出', () {
-      final models = <AiModel>[
-        ..._many(4, domain: (_) => '文本'),
-        ..._many(3, domain: (_) => '音频'),
-      ];
-      final visible = optionsWithMinCount(
-        models: models,
-        options: const <String>['文本', '音频'],
-        selector: (m) => m.domain,
-        minCount: 3,
-      );
-      expect(visible, <String>['文本', '音频']);
+      expect(countFor(models: models, option: 'A', selector: (m) => m.vendor), 2);
+      expect(countFor(models: models, option: 'B', selector: (m) => m.vendor), 1);
     });
   });
 
-  group('capabilitiesWithMinCount / formatsWithMinCount', () {
-    test('能力维度按 effectiveCapabilities 计数并过滤', () {
-      final models = <AiModel>[
-        ...List<AiModel>.generate(
-          22,
-          (i) => _model(id: 'c$i', capabilities: [ModelCapability.chat]),
-        ),
-        ...List<AiModel>.generate(
-          2,
-          (i) => _model(id: 't$i', capabilities: [ModelCapability.tts]),
-        ),
-      ];
-      final visible = capabilitiesWithMinCount(models);
-      expect(visible, contains(ModelCapability.chat));
-      expect(visible, isNot(contains(ModelCapability.tts)));
-    });
-
-    test('能力维度无达标项时回退全部', () {
-      final models = List<AiModel>.generate(
-        2,
-        (i) => _model(id: 'x$i', capabilities: [ModelCapability.ocr]),
-      );
-      expect(capabilitiesWithMinCount(models), ModelCapability.values);
-    });
-
-    test('架构维度只保留有量产的架构', () {
-      final models = <AiModel>[
-        ...List<AiModel>.generate(24, (i) => _model(id: 'g$i')),
-        ...List<AiModel>.generate(
-          2,
-          (i) => _model(id: 'n$i', format: ModelFormat.mnn),
-        ),
-      ];
-      final visible = formatsWithMinCount(models);
-      expect(visible, <ModelFormat>[ModelFormat.gguf]);
-    });
-  });
-
-  group('商店数据完整性', () {
+  group('商店数据完整性（真实约束：每个选项都有 20+ 模型）', () {
     late List<AiModel> models;
 
     setUpAll(() {
@@ -152,7 +83,7 @@ void main() {
     });
 
     test('模型 id 唯一且必填字段非空', () {
-      expect(models.length, greaterThanOrEqualTo(800));
+      expect(models.length, greaterThanOrEqualTo(900));
       final ids = models.map((m) => m.id).toSet();
       expect(ids.length, models.length, reason: '存在重复 id');
       for (final m in models) {
@@ -167,96 +98,84 @@ void main() {
       }
     });
 
-    // 每个"会露出来的"选项都必须有 ≥20 个模型，保证点进去不空
-    void expectNoEmptyOption(
+    /// 所有选项（不再有"隐藏"概念）都必须 ≥20 个模型，
+    /// 这样 UI 全量展示时每个点进去都有内容。
+    void expectEveryOptionHas20(
       String label,
-      Iterable<String> visible,
+      Iterable<String> options,
       int Function(String option) countOf,
     ) {
-      expect(visible, isNotEmpty, reason: '$label 维度没有任何选项');
-      for (final option in visible) {
+      expect(options, isNotEmpty, reason: '$label 维度没有任何选项');
+      for (final option in options) {
         expect(
           countOf(option),
           greaterThanOrEqualTo(20),
-          reason: '$label / $option 只有 ${countOf(option)} 个模型',
+          reason: '$label / $option 只有 ${countOf(option)} 个模型（应 ≥20）',
         );
       }
     }
 
-    test('领域筛选每个可见选项都有 20+ 模型', () {
-      final options = models.map((m) => m.domain).toSet().toList();
-      final visible = optionsWithMinCount(
-        models: models,
-        options: options,
-        selector: (m) => m.domain,
-      );
-      expectNoEmptyOption(
+    test('领域：每个选项都有 20+ 模型', () {
+      expectEveryOptionHas20(
         '领域',
-        visible,
+        models.map((m) => m.domain).toSet(),
         (o) => models.where((m) => m.domain == o).length,
       );
     });
 
-    test('垂直筛选每个可见选项都有 20+ 模型', () {
-      final options = models.map((m) => m.vertical).toSet().toList();
-      final visible = optionsWithMinCount(
-        models: models,
-        options: options,
-        selector: (m) => m.vertical,
-      );
-      expectNoEmptyOption(
+    test('垂直：每个选项都有 20+ 模型', () {
+      expectEveryOptionHas20(
         '垂直',
-        visible,
+        models.map((m) => m.vertical).toSet(),
         (o) => models.where((m) => m.vertical == o).length,
       );
     });
 
-    test('厂商筛选每个可见选项都有 20+ 模型', () {
-      final options = models.map((m) => m.vendor).toSet().toList();
-      final visible = optionsWithMinCount(
-        models: models,
-        options: options,
-        selector: (m) => m.vendor,
-      );
-      expectNoEmptyOption(
+    test('厂商：每个选项都有 20+ 模型（含 OpenAI）', () {
+      expectEveryOptionHas20(
         '厂商',
-        visible,
+        models.map((m) => m.vendor).toSet(),
         (o) => models.where((m) => m.vendor == o).length,
       );
+      expect(models.where((m) => m.vendor == 'OpenAI').length,
+          greaterThanOrEqualTo(20));
     });
 
-    test('协议筛选每个可见选项都有 20+ 模型', () {
-      final options = models.map((m) => m.license).toSet().toList();
-      final visible = optionsWithMinCount(
-        models: models,
-        options: options,
-        selector: (m) => m.license,
-      );
-      expectNoEmptyOption(
+    test('协议：每个选项都有 20+ 模型（含 CreativeML / EXAONE）', () {
+      expectEveryOptionHas20(
         '协议',
-        visible,
+        models.map((m) => m.license).toSet(),
         (o) => models.where((m) => m.license == o).length,
       );
+      for (final license in <String>[
+        'CreativeML OpenRAIL++-M',
+        'EXAONE License',
+      ]) {
+        expect(models.where((m) => m.license == license).length,
+            greaterThanOrEqualTo(20),
+            reason: '$license 不足 20');
+      }
     });
 
-    test('能力 / 架构 / 体积每个可见档位都有 20+ 模型', () {
-      for (final c in capabilitiesWithMinCount(models)) {
-        expect(
-          models.where((m) => m.effectiveCapabilities.contains(c)).length,
-          greaterThanOrEqualTo(20),
-          reason: '能力 / ${c.label} 不足 20 个模型',
-        );
+    test('能力：每个选项都有 20+ 模型（含 tts）', () {
+      for (final c in ModelCapability.values) {
+        final count = models.where((m) => m.effectiveCapabilities.contains(c)).length;
+        expect(count, greaterThanOrEqualTo(20),
+            reason: '能力 / ${c.label} 只有 $count 个模型');
       }
+    });
+
+    test('架构与体积：每个档位都有 20+ 模型', () {
+      // 架构维度按数据中实际存在的格式校验（无量产模型的架构不进筛选）
       for (final f in formatsWithMinCount(models)) {
-        expect(
-          models.where((m) => m.format == f).length,
-          greaterThanOrEqualTo(20),
-          reason: '架构 / ${f.label} 不足 20 个模型',
-        );
+        final count = models.where((m) => m.format == f).length;
+        expect(count, greaterThanOrEqualTo(20),
+            reason: '架构 / ${f.label} 只有 $count 个模型');
       }
       for (final b in SizeBucket.values) {
         final count = models.where((m) => b.matches(m.sizeInGB)).length;
-        expect(count, greaterThanOrEqualTo(20), reason: '体积 / ${b.label} 不足 20 个模型');
+        expect(count, greaterThanOrEqualTo(20),
+            reason: '体积 / ${b.label} 只有 $count 个模型');
       }
     });
   });

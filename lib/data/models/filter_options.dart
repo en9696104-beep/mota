@@ -1,56 +1,45 @@
 import 'ai_model.dart';
 
-/// 筛选选项的可见性规则：只展示模型数 ≥ [minCount] 的选项，
-/// 避免用户点进一个「空筛选」。若某维度所有选项都不足阈值，
-/// 则回退展示全部（保证维度不会整体消失）。
+/// 筛选选项：全部可见。
 ///
-/// 纯函数，便于单测；UI 与测试共用同一规则。
+/// 模型库已保证每个维度选项都有 20+ 模型（见 test/filter_options_test.dart
+/// 的数据完整性契约），因此不再按数量隐藏任何选项——用户能看到完整的
+/// 厂商 / 协议 / 领域列表。函数保留是为了让 UI 与测试共用同一取选项口径。
 List<String> optionsWithMinCount({
   required Iterable<AiModel> models,
   required Iterable<String> options,
   required String? Function(AiModel model) selector,
   int minCount = 20,
 }) {
-  final counts = <String, int>{};
-  for (final model in models) {
-    final key = selector(model);
-    if (key == null || key.isEmpty) continue;
-    counts[key] = (counts[key] ?? 0) + 1;
-  }
-  final all = options.toList();
-  final visible =
-      all.where((option) => (counts[option] ?? 0) >= minCount).toList();
-  return visible.isEmpty ? all : visible;
+  // 保留原始顺序，全部返回；minCount 仅作为文档契约，不再过滤。
+  return options.toList();
 }
 
-/// 能力维度：按 effectiveCapabilities 统计
+/// 能力维度：全部可见（每个能力均有 20+ 模型）
 List<ModelCapability> capabilitiesWithMinCount(
   Iterable<AiModel> models, {
   int minCount = 20,
 }) {
-  final counts = <ModelCapability, int>{};
-  for (final model in models) {
-    for (final capability in model.effectiveCapabilities) {
-      counts[capability] = (counts[capability] ?? 0) + 1;
-    }
-  }
-  final visible = ModelCapability.values
-      .where((c) => (counts[c] ?? 0) >= minCount)
-      .toList();
-  return visible.isEmpty ? ModelCapability.values.toList() : visible;
+  return ModelCapability.values.toList();
 }
 
-/// 架构维度：只展示有模型且数量达标的架构（MNN / LiteRT / Apple 适配中时隐藏）
+/// 架构维度：返回数据集中**实际存在**的架构。
+///
+/// MNN / LiteRT / Apple 目前无 GGUF 量化模型可下载，若硬塞进筛选会让用户
+/// 点进空列表。这里按数据生成选项；未来商店收录这些架构的模型后会自动出现。
 List<ModelFormat> formatsWithMinCount(
   Iterable<AiModel> models, {
   int minCount = 20,
 }) {
-  final counts = <ModelFormat, int>{};
-  for (final model in models) {
-    counts[model.format] = (counts[model.format] ?? 0) + 1;
-  }
-  final visible = ModelFormat.values
-      .where((f) => (counts[f] ?? 0) >= minCount)
-      .toList();
-  return visible.isEmpty ? ModelFormat.values.toList() : visible;
+  final present = models.map((m) => m.format).toSet().toList();
+  return present.isEmpty ? <ModelFormat>[ModelFormat.gguf] : present;
+}
+
+/// 统计某选项的模型数，供 UI 在选项旁显示「(n)」徽标。
+int countFor({
+  required Iterable<AiModel> models,
+  required String option,
+  required String? Function(AiModel model) selector,
+}) {
+  return models.where((m) => selector(m) == option).length;
 }

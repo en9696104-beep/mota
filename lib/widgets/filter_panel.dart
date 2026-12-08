@@ -396,14 +396,9 @@ class _DimensionSections extends StatelessWidget {
     });
   }
 
-  /// 大小档位：只显示模型数 ≥20 的档位（全部不足时回退全部）
+  /// 大小档位：全部显示（每个档位均保证 20+ 模型）
   List<String> _visibleSizeLabels(List<AiModel> models) {
-    final visible = SizeBucket.values.where((bucket) {
-      final count = models.where((m) => bucket.matches(m.sizeInGB)).length;
-      return count >= 20;
-    }).toList();
-    final buckets = visible.isEmpty ? SizeBucket.values : visible;
-    return buckets.map((b) => b.label).toList();
+    return SizeBucket.values.map((b) => b.label).toList();
   }
 }
 
