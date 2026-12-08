@@ -62,7 +62,16 @@ class StoreController extends GetxController {
   /// 投影器补装进度（与主模型进度分开，互不干扰）
   final projectorProgress = <String, double>{}.obs;
 
-  /// 筛选面板是否展开
+  /// 搜索关键词（对名称 / 厂商 / 描述做大小写不敏感匹配）
+  final searchQuery = ''.obs;
+
+  void setSearch(String value) {
+    if (searchQuery.value == value) return;
+    searchQuery.value = value;
+    _applyFilter();
+  }
+
+  /// 筛选面板是否展开（保留旧接口兼容，现由底部抽屉承载）
   final panelExpanded = false.obs;
 
   // ---- 各维度多选状态（维度之间 AND，维度内部 OR）----
@@ -205,7 +214,7 @@ class StoreController extends GetxController {
     _applyFilter();
   }
 
-  /// 清空全部筛选
+  /// 清空全部筛选（保留搜索词，搜索有独立清除按钮）
   void clearFilters() {
     selectedSizes.clear();
     selectedVendors.clear();
@@ -417,6 +426,12 @@ class StoreController extends GetxController {
   }
 
   bool _matchAll(AiModel m) {
+    final q = searchQuery.value.trim().toLowerCase();
+    if (q.isNotEmpty) {
+      final haystack =
+          '${m.name} ${m.id} ${m.vendor} ${m.description}'.toLowerCase();
+      if (!haystack.contains(q)) return false;
+    }
     if (selectedSizes.isNotEmpty &&
         !selectedSizes.any((b) => b.matches(m.sizeInGB))) {
       return false;

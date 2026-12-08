@@ -5,9 +5,10 @@ import '../controllers/main_controller.dart';
 import '../work/screens/work_page.dart';
 import 'history_page.dart';
 import 'my_models_page.dart';
+import 'profile_page.dart';
 import 'store_page.dart';
 
-/// 根页面：底部导航栏 + 四个 Tab
+/// 根页面：底部导航栏 + 五个 Tab
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
 
@@ -16,6 +17,7 @@ class MainScreen extends StatelessWidget {
     StorePage(),
     HistoryPage(),
     WorkPage(),
+    ProfilePage(),
   ];
 
   @override
@@ -33,10 +35,10 @@ class MainScreen extends StatelessWidget {
         () => BottomNavigationBar(
           currentIndex: controller.tabIndex.value,
           onTap: controller.changeTab,
-          // 4 个 Tab 默认 shifting 会隐藏未选中标签，固定为 fixed
+          // 5 个 Tab 固定显示标签，避免 shifting 隐藏未选中项
           type: BottomNavigationBarType.fixed,
-          selectedFontSize: 11.5,
-          unselectedFontSize: 11,
+          selectedFontSize: 11,
+          unselectedFontSize: 10.5,
           items: <BottomNavigationBarItem>[
             BottomNavigationBarItem(
               icon: const Icon(Icons.memory_outlined),
@@ -57,6 +59,11 @@ class MainScreen extends StatelessWidget {
               icon: const Icon(Icons.hub_outlined),
               activeIcon: const Icon(Icons.hub),
               label: '工作'.tr,
+            ),
+            BottomNavigationBarItem(
+              icon: const Icon(Icons.person_outline),
+              activeIcon: const Icon(Icons.person),
+              label: '我的'.tr,
             ),
           ],
         ),

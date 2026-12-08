@@ -56,21 +56,25 @@ class _MyModelsPageState extends State<MyModelsPage> {
     final controller = Get.find<MyModelsController>();
     return Scaffold(
       appBar: AppBar(
-        title: Text('我的模型'.tr),
+        // 标题区承载计数，不再把四个动作全挤在右上角：
+        // 主操作只留「导入」，群聊/合作收进「更多」菜单。
+        title: Obx(
+          () => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('我的模型'.tr),
+              const SizedBox(height: 2),
+              Text(
+                '@n 个本地模型'.trParams({'n': '${controller.models.length}'}),
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 11,
+                ),
+              ),
+            ],
+          ),
+        ),
         actions: [
-          // 群聊（多 AI 串行对话）
-          IconButton(
-            icon: const Icon(Icons.forum_outlined, size: 20),
-            tooltip: '群聊（多 AI 对话）',
-            onPressed: () => Get.to(() => const GroupChatPage()),
-          ),
-          // 合作系统（多模型接力管线）
-          IconButton(
-            icon: const Icon(Icons.account_tree_outlined, size: 20),
-            tooltip: '合作系统',
-            onPressed: () => Get.to(() => const CooperationPage()),
-          ),
-          // 导入本地模型（+ 号）
           _importing
               ? const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16),
@@ -90,19 +94,43 @@ class _MyModelsPageState extends State<MyModelsPage> {
                   tooltip: '导入本地模型',
                   onPressed: _importModel,
                 ),
-          Obx(
-            () => Padding(
-              padding: const EdgeInsets.only(right: 16),
-              child: Center(
-                child: Text(
-                  '${controller.models.length} 个模型',
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 13,
-                  ),
+          PopupMenuButton<String>(
+            color: AppColors.surfaceHigh,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              side: const BorderSide(color: AppColors.border),
+            ),
+            onSelected: (value) {
+              if (value == 'group') {
+                Get.to(() => const GroupChatPage());
+              } else if (value == 'cooperation') {
+                Get.to(() => const CooperationPage());
+              }
+            },
+            itemBuilder: (_) => const <PopupMenuEntry<String>>[
+              PopupMenuItem<String>(
+                value: 'group',
+                child: Row(
+                  children: [
+                    Icon(Icons.forum_outlined,
+                        size: 18, color: AppColors.textSecondary),
+                    SizedBox(width: 10),
+                    Text('群聊（多 AI 对话）'),
+                  ],
                 ),
               ),
-            ),
+              PopupMenuItem<String>(
+                value: 'cooperation',
+                child: Row(
+                  children: [
+                    Icon(Icons.account_tree_outlined,
+                        size: 18, color: AppColors.textSecondary),
+                    SizedBox(width: 10),
+                    Text('合作系统'),
+                  ],
+                ),
+              ),
+            ],
           ),
         ],
       ),

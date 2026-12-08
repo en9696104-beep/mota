@@ -19,9 +19,31 @@ import '../widgets/mcp_preset_sheet.dart';
 import '../widgets/model_avatar.dart';
 import '../widgets/model_name_text.dart';
 
-/// 设置页：版本信息、检查更新、商店数据来源
+/// 设置页的独立分区；「我的」页按此打开二级页
+enum SettingsSection {
+  general('通用', Icons.tune),
+  chat('对话', Icons.chat_bubble_outline),
+  memory('记忆', Icons.psychology_outlined),
+  apiModels('API 模型', Icons.cloud_outlined),
+  localApi('本地 API', Icons.dns_outlined),
+  mcp('外部应用', Icons.extension_outlined),
+  plugins('DSH 插件', Icons.extension_outlined),
+  scripts('JS 脚本', Icons.code_outlined),
+  about('关于与更新', Icons.info_outlined),
+  storeData('商店数据', Icons.storefront_outlined);
+
+  const SettingsSection(this.label, this.icon);
+
+  final String label;
+  final IconData icon;
+}
+
+/// 设置页：不传 [section] 时为完整列表（兼容旧入口）；
+/// 传入时只显示该分区，供「我的」页作为二级页打开。
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({super.key});
+  const SettingsPage({super.key, this.section});
+
+  final SettingsSection? section;
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
@@ -214,46 +236,119 @@ class _SettingsPageState extends State<SettingsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final section = widget.section;
     return Scaffold(
-      appBar: AppBar(title: Text('设置'.tr)),
+      appBar: AppBar(
+        title: Text(
+          section == null ? '设置'.tr : section.label.tr,
+        ),
+      ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-        children: [
-          const _SectionTitle('通用'),
-          const _LanguageTile(),
-          const SizedBox(height: 20),
-          const _SectionTitle('记忆'),
-          const _MemorySection(),
-          const SizedBox(height: 20),
-          const _SectionTitle('对话'),
-          const _AskSection(),
-          const SizedBox(height: 20),
-          const _SectionTitle('API 模型'),
-          const _ApiModelsSection(),
-          const SizedBox(height: 20),
-          const _SectionTitle('插件'),
-          const _DshSection(),
-          const SizedBox(height: 20),
-          const _SectionTitle('关于'),
-          const _InfoTile(
-            icon: Icons.verified_outlined,
-            title: '当前版本',
-            value: 'v${AppConfig.currentVersion}',
+        padding: const EdgeInsets.fromLTRB(
+          AppSpace.lg,
+          AppSpace.md,
+          AppSpace.lg,
+          AppSpace.xl,
+        ),
+        children: _childrenFor(section),
+      ),
+    );
+  }
+
+  /// 按分区组装内容；null 时为原完整列表（向后兼容旧路由）
+  List<Widget> _childrenFor(SettingsSection? section) {
+    if (section == null) {
+      return <Widget>[
+        const _SectionTitle('通用'),
+        const _LanguageTile(),
+        const SizedBox(height: AppSpace.xl),
+        const _SectionTitle('记忆'),
+        const _MemorySection(),
+        const SizedBox(height: AppSpace.xl),
+        const _SectionTitle('对话'),
+        const _AskSection(),
+        const SizedBox(height: AppSpace.xl),
+        const _SectionTitle('API 模型'),
+        const _ApiModelsSection(),
+        const SizedBox(height: AppSpace.xl),
+        const _SectionTitle('插件'),
+        const _DshSection(),
+        const SizedBox(height: AppSpace.xl),
+        const _SectionTitle('关于'),
+        const _InfoTile(
+          icon: Icons.verified_outlined,
+          title: '当前版本',
+          value: 'v${AppConfig.currentVersion}',
+        ),
+        const SizedBox(height: AppSpace.sm),
+        _ActionTile(
+          icon: Icons.system_update_alt_outlined,
+          title: '检查更新',
+          subtitle: '从远端版本配置检查是否有新版本',
+          loading: _checking,
+          onTap: _checkUpdate,
+        ),
+        const SizedBox(height: AppSpace.xl),
+        const _ApiSection(),
+        const SizedBox(height: AppSpace.xl),
+        const _McpClientSection(),
+        const SizedBox(height: AppSpace.xl),
+        const _SectionTitle('JS 脚本'),
+        _ActionTile(
+          icon: Icons.code_outlined,
+          title: '脚本管理',
+          subtitle: '在 QuickJS 沙箱中编写并运行 JavaScript',
+          loading: false,
+          onTap: () => Get.toNamed(AppRoutes.scripts),
+        ),
+        const SizedBox(height: AppSpace.sm),
+        const _HintText(
+          '模型在对话中输出 javascript 代码块时会自动在沙箱中执行，'
+          '结果反馈给模型继续推理；也可以在这里手动管理脚本。'
+          '沙箱限制：5 秒超时、64MB 内存，无网络与文件访问。',
+        ),
+        const SizedBox(height: AppSpace.xl),
+        _storeDataTiles(),
+      ];
+    }
+
+    switch (section) {
+      case SettingsSection.general:
+        return const <Widget>[
+          _LanguageTile(),
+          SizedBox(height: AppSpace.md),
+          _HintText('界面语言即时生效，无需重启应用。'),
+        ];
+      case SettingsSection.chat:
+        return const <Widget>[
+          _AskSection(),
+        ];
+      case SettingsSection.memory:
+        return const <Widget>[
+          _MemorySection(),
+        ];
+      case SettingsSection.apiModels:
+        return const <Widget>[
+          _ApiModelsSection(),
+        ];
+      case SettingsSection.localApi:
+        return const <Widget>[
+          _ApiSection(),
+        ];
+      case SettingsSection.mcp:
+        return const <Widget>[
+          _McpClientSection(),
+        ];
+      case SettingsSection.plugins:
+        return const <Widget>[
+          _DshSection(),
+          SizedBox(height: AppSpace.md),
+          _HintText(
+            '插件会在对话中自动可用；导入对话包时同目录的 DSH 插件也会一并安装。',
           ),
-          const SizedBox(height: 8),
-          _ActionTile(
-            icon: Icons.system_update_alt_outlined,
-            title: '检查更新',
-            subtitle: '从远端版本配置检查是否有新版本',
-            loading: _checking,
-            onTap: _checkUpdate,
-          ),
-          const SizedBox(height: 20),
-          const _ApiSection(),
-          const SizedBox(height: 20),
-          const _McpClientSection(),
-          const SizedBox(height: 20),
-          const _SectionTitle('JS 脚本'),
+        ];
+      case SettingsSection.scripts:
+        return <Widget>[
           _ActionTile(
             icon: Icons.code_outlined,
             title: '脚本管理',
@@ -261,42 +356,66 @@ class _SettingsPageState extends State<SettingsPage> {
             loading: false,
             onTap: () => Get.toNamed(AppRoutes.scripts),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpace.md),
           const _HintText(
             '模型在对话中输出 javascript 代码块时会自动在沙箱中执行，'
             '结果反馈给模型继续推理；也可以在这里手动管理脚本。'
             '沙箱限制：5 秒超时、64MB 内存，无网络与文件访问。',
           ),
-          const SizedBox(height: 20),
-          const _SectionTitle('商店数据'),
-          Obx(
-            () => _InfoTile(
-              icon: Icons.cloud_outlined,
-              title: '数据来源',
-              value: ModelRepository.to.dataSource.value,
-            ),
+        ];
+      case SettingsSection.about:
+        return <Widget>[
+          const _InfoTile(
+            icon: Icons.verified_outlined,
+            title: '当前版本',
+            value: 'v${AppConfig.currentVersion}',
           ),
-          const SizedBox(height: 8),
-          Obx(
-            () => _InfoTile(
-              icon: Icons.inventory_2_outlined,
-              title: '模型数量',
-              value: '@n 个'.trParams({
-                'n': '${ModelRepository.to.models.length}',
-              }),
-            ),
+          const SizedBox(height: AppSpace.sm),
+          _ActionTile(
+            icon: Icons.system_update_alt_outlined,
+            title: '检查更新',
+            subtitle: '从远端版本配置检查是否有新版本',
+            loading: _checking,
+            onTap: _checkUpdate,
           ),
-          const SizedBox(height: 8),
-          const _HintText(
-            '商店数据启动时自动从远端同步，失败时使用本地缓存，'
-            '断网时使用 App 内置数据，全程无需手动操作。',
+        ];
+      case SettingsSection.storeData:
+        return <Widget>[
+          _storeDataTiles(),
+        ];
+    }
+  }
+
+  Widget _storeDataTiles() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Obx(
+          () => _InfoTile(
+            icon: Icons.cloud_outlined,
+            title: '数据来源',
+            value: ModelRepository.to.dataSource.value,
           ),
-        ],
-      ),
+        ),
+        const SizedBox(height: AppSpace.sm),
+        Obx(
+          () => _InfoTile(
+            icon: Icons.inventory_2_outlined,
+            title: '模型数量',
+            value: '@n 个'.trParams({
+              'n': '${ModelRepository.to.models.length}',
+            }),
+          ),
+        ),
+        const SizedBox(height: AppSpace.sm),
+        const _HintText(
+          '商店数据启动时自动从远端同步，失败时使用本地缓存，'
+          '断网时使用 App 内置数据，全程无需手动操作。',
+        ),
+      ],
     );
   }
 }
-
 /// 界面语言选择：跟随系统 / 中文 / English（即时生效）
 class _LanguageTile extends StatelessWidget {
   const _LanguageTile();

@@ -26,6 +26,42 @@ class AppColors {
   ];
 }
 
+/// 间距 / 圆角 / 字号 token：统一层级，避免散落的魔法数字
+class AppSpace {
+  AppSpace._();
+
+  static const double xs = 4;
+  static const double sm = 8;
+  static const double md = 12;
+  static const double lg = 16;
+  static const double xl = 24;
+  static const double xxl = 32;
+}
+
+class AppRadius {
+  AppRadius._();
+
+  static const double sm = 8;
+  static const double md = 12;
+  static const double lg = 16;
+  static const double xl = 20;
+}
+
+class AppFont {
+  AppFont._();
+
+  /// 辅助说明 / 次级信息
+  static const double caption = 11;
+  /// 卡片副标题 / 列表次级文字
+  static const double body = 12.5;
+  /// 列表主标题 / 按钮
+  static const double title = 14;
+  /// 卡片主标题
+  static const double heading = 16;
+  /// 页面大标题
+  static const double display = 22;
+}
+
 class AppTheme {
   AppTheme._();
 
@@ -47,7 +83,7 @@ class AppTheme {
         titleSpacing: 16,
         titleTextStyle: TextStyle(
           color: AppColors.textPrimary,
-          fontSize: 22,
+          fontSize: AppFont.display,
           fontWeight: FontWeight.w600,
         ),
         iconTheme: IconThemeData(color: AppColors.textPrimary),

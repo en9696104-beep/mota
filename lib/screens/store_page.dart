@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../controllers/store_controller.dart';
-import '../routes/app_routes.dart';
 import '../theme/app_theme.dart';
 import '../widgets/filter_panel.dart';
 import '../widgets/model_card.dart';
 
-/// Tab 2：模型商店（多维度筛选 + 模型卡片列表）
+/// Tab 2：模型商店（搜索 + 筛选条 + 模型卡片列表）
+/// 7 维筛选收进底部抽屉，首屏只保留搜索、已选 chips 与排序，列表占满屏幕。
 class StorePage extends StatelessWidget {
   const StorePage({super.key});
 
@@ -16,39 +16,21 @@ class StorePage extends StatelessWidget {
     final controller = Get.find<StoreController>();
     return Scaffold(
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('模型商店'.tr),
-            const SizedBox(height: 2),
-            Text(
-              'GGUF 格式 · 下载后完全离线运行'.tr,
-              style: const TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 11,
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          // 设置（检查更新 / 商店数据来源）
-          IconButton(
-            icon: const Icon(Icons.settings_outlined, size: 20),
-            tooltip: '设置',
-            color: AppColors.textSecondary,
-            onPressed: () => Get.toNamed(AppRoutes.settings),
-          ),
-        ],
+        title: Text('模型商店'.tr),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 多维度筛选面板（替代原四个分类标签）
+          _SearchBar(controller: controller),
           const FilterPanel(),
-          // 结果统计 + 排序下拉
           Obx(
             () => Padding(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+              padding: const EdgeInsets.fromLTRB(
+                AppSpace.lg,
+                AppSpace.xs,
+                AppSpace.lg,
+                AppSpace.sm,
+              ),
               child: Row(
                 children: [
                   Expanded(
@@ -60,16 +42,15 @@ class StorePage extends StatelessWidget {
                               .trParams({'n': '${controller.models.length}'}),
                       style: const TextStyle(
                         color: AppColors.textTertiary,
-                        fontSize: 11.5,
+                        fontSize: AppFont.caption,
                       ),
                     ),
                   ),
-                  // 排序切换：热度（默认）/ 大小 / 名称
                   PopupMenuButton<SortMode>(
                     initialValue: controller.sortBy.value,
                     color: AppColors.surfaceHigh,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       side: const BorderSide(color: AppColors.border),
                     ),
                     onSelected: controller.setSortBy,
@@ -95,7 +76,7 @@ class StorePage extends StatelessWidget {
                                       color: controller.sortBy.value == m
                                           ? AppColors.accent
                                           : AppColors.textSecondary,
-                                      fontSize: 12.5,
+                                      fontSize: AppFont.body,
                                     ),
                                   ),
                                 ],
@@ -109,8 +90,7 @@ class StorePage extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: AppColors.surfaceHigh,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AppColors.border),
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
                       ),
                       child: Row(
                         children: [
@@ -125,7 +105,7 @@ class StorePage extends StatelessWidget {
                               controller.sortBy.value.label.tr,
                               style: const TextStyle(
                                 color: AppColors.textSecondary,
-                                fontSize: 12,
+                                fontSize: AppFont.body,
                               ),
                             ),
                           ),
@@ -142,24 +122,96 @@ class StorePage extends StatelessWidget {
               ),
             ),
           ),
-          // 模型卡片列表
           Expanded(
             child: Obx(
               () => controller.models.isEmpty
                   ? _EmptyResult(
-                      hasFilter: controller.activeFilterCount > 0,
-                      onClear: controller.clearFilters,
+                      hasFilter: controller.activeFilterCount > 0 ||
+                          controller.searchQuery.value.isNotEmpty,
+                      onClear: () {
+                        controller.clearFilters();
+                        controller.setSearch('');
+                      },
                     )
                   : ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpace.lg,
+                        AppSpace.xs,
+                        AppSpace.lg,
+                        AppSpace.xl,
+                      ),
                       itemCount: controller.models.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 12),
+                      separatorBuilder: (_, __) =>
+                          const SizedBox(height: AppSpace.md),
                       itemBuilder: (_, index) =>
                           ModelCard(model: controller.models[index]),
                     ),
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// 搜索框：单一主要输入，不堆按钮
+class _SearchBar extends StatelessWidget {
+  const _SearchBar({required this.controller});
+
+  final StoreController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpace.lg,
+        AppSpace.sm,
+        AppSpace.lg,
+        AppSpace.xs,
+      ),
+      child: Container(
+        height: 40,
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.md),
+        ),
+        child: TextField(
+          onChanged: controller.setSearch,
+          style: const TextStyle(
+            color: AppColors.textPrimary,
+            fontSize: AppFont.body,
+          ),
+          cursorColor: AppColors.accent,
+          decoration: InputDecoration(
+            hintText: '搜索模型名称 / 厂商 / 描述'.tr,
+            hintStyle: const TextStyle(
+              color: AppColors.textTertiary,
+              fontSize: AppFont.body,
+            ),
+            prefixIcon: const Icon(
+              Icons.search,
+              size: 18,
+              color: AppColors.textTertiary,
+            ),
+            suffixIcon: Obx(
+              () => controller.searchQuery.value.isEmpty
+                  ? const SizedBox.shrink()
+                  : IconButton(
+                      icon: const Icon(
+                        Icons.close,
+                        size: 16,
+                        color: AppColors.textTertiary,
+                      ),
+                      onPressed: () => controller.setSearch(''),
+                    ),
+            ),
+            border: InputBorder.none,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: AppSpace.md,
+              vertical: 10,
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -184,16 +236,16 @@ class _EmptyResult extends StatelessWidget {
               size: 40,
               color: AppColors.textTertiary,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpace.md),
             Text(
               hasFilter ? '没有符合筛选条件的模型'.tr : '商店暂无数据'.tr,
               style: const TextStyle(
                 color: AppColors.textSecondary,
-                fontSize: 13,
+                fontSize: AppFont.body,
               ),
             ),
             if (hasFilter) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpace.md),
               TextButton(
                 onPressed: onClear,
                 child: Text(

@@ -8,124 +8,302 @@ import '../services/model_repository.dart';
 import '../theme/app_theme.dart';
 import '../theme/format_theme.dart';
 
-/// 多维度筛选面板：大小 / 厂商 / 领域 / 垂直 / 协议
-/// 维度之间 AND，维度内部 OR（多选组合过滤）
+/// 商店首屏的筛选条：一个「筛选」入口 + 已选条件 chips（点 chip 即取消）。
+/// 完整的 7 维面板通过 [FilterSheet] 以底部抽屉呈现，让列表占满屏幕。
 class FilterPanel extends StatelessWidget {
   const FilterPanel({super.key});
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<StoreController>();
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // 头部：展开/收起 + 激活条件数 + 清空
-          InkWell(
-            borderRadius: BorderRadius.circular(14),
-            onTap: controller.togglePanel,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-              child: Row(
+    return Obx(
+      () {
+        final chips = _activeChips(controller);
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpace.lg,
+            AppSpace.sm,
+            AppSpace.lg,
+            AppSpace.xs,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 children: [
-                  const Icon(Icons.tune, size: 16, color: AppColors.accent),
-                  const SizedBox(width: 8),
-                  Text(
-                    '多维度筛选'.tr,
-                    style: const TextStyle(
-                      color: AppColors.textPrimary,
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Obx(() {
-                    final n = controller.activeFilterCount;
-                    if (n == 0) {
-                      return Text(
-                        '未筛选'.tr,
-                        style: const TextStyle(
-                          color: AppColors.textTertiary,
-                          fontSize: 11.5,
-                        ),
-                      );
-                    }
-                    return Container(
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => FilterSheet.show(),
+                    child: Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 7,
-                        vertical: 1.5,
+                        horizontal: AppSpace.md,
+                        vertical: 9,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.accentSoft,
-                        borderRadius: BorderRadius.circular(8),
+                        color: AppColors.surfaceHigh,
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
                       ),
-                      child: Text(
-                        '@count 个条件'.trParams({'count': '$n'}),
-                        style: const TextStyle(
-                          color: AppColors.accent,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    );
-                  }),
-                  const Spacer(),
-                  // 清空
-                  Obx(() {
-                    if (controller.activeFilterCount == 0) {
-                      return const SizedBox.shrink();
-                    }
-                    return GestureDetector(
-                      onTap: controller.clearFilters,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        child: Text(
-                          '清空'.tr,
-                          style: const TextStyle(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.tune,
+                            size: 15,
                             color: AppColors.accent,
-                            fontSize: 12,
+                          ),
+                          const SizedBox(width: 6),
+                          const Text(
+                            '筛选',
+                            style: TextStyle(
+                              color: AppColors.textPrimary,
+                              fontSize: AppFont.body,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          if (controller.activeFilterCount > 0) ...[
+                            const SizedBox(width: 6),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 1,
+                              ),
+                              decoration: const BoxDecoration(
+                                color: AppColors.accent,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Text(
+                                '${controller.activeFilterCount}',
+                                style: const TextStyle(
+                                  color: Colors.black,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpace.sm),
+                  if (controller.activeFilterCount > 0)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: controller.clearFilters,
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: AppSpace.xs,
+                          vertical: 8,
+                        ),
+                        child: Text(
+                          '清空',
+                          style: TextStyle(
+                            color: AppColors.textTertiary,
+                            fontSize: AppFont.caption,
                           ),
                         ),
                       ),
-                    );
-                  }),
-                  Obx(
-                    () => AnimatedRotation(
-                      turns: controller.panelExpanded.value ? 0.5 : 0,
-                      duration: const Duration(milliseconds: 180),
-                      child: const Icon(
-                        Icons.expand_more,
-                        size: 18,
-                        color: AppColors.textSecondary,
-                      ),
                     ),
-                  ),
                 ],
+              ),
+              if (chips.isNotEmpty) ...[
+                const SizedBox(height: AppSpace.sm),
+                Wrap(
+                  spacing: AppSpace.sm,
+                  runSpacing: AppSpace.xs,
+                  children: chips,
+                ),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  /// 已选条件 → 可点击取消的 chip
+  List<Widget> _activeChips(StoreController controller) {
+    final chips = <Widget>[];
+    void add(String label, VoidCallback onRemove) {
+      chips.add(
+        GestureDetector(
+          onTap: onRemove,
+          child: Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 9,
+              vertical: 4,
+            ),
+            decoration: BoxDecoration(
+              color: AppColors.accentSoft,
+              borderRadius: BorderRadius.circular(AppRadius.sm),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  label,
+                  style: const TextStyle(
+                    color: AppColors.accent,
+                    fontSize: AppFont.caption,
+                  ),
+                ),
+                const SizedBox(width: 3),
+                const Icon(
+                  Icons.close,
+                  size: 11,
+                  color: AppColors.accent,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    for (final f in controller.selectedFormats) {
+      add(f.label, () => controller.toggleFormat(f));
+    }
+    for (final b in controller.selectedSizes) {
+      add(b.label, () => controller.toggleSize(b));
+    }
+    for (final c in controller.selectedCapabilities) {
+      add(c.label, () => controller.toggleCapability(c));
+    }
+    for (final d in controller.selectedDomains) {
+      add(d.tr, () => controller.toggleDomain(d));
+    }
+    for (final v in controller.selectedVerticals) {
+      add(v.tr, () => controller.toggleVertical(v));
+    }
+    for (final v in controller.selectedVendors) {
+      add(v, () => controller.toggleVendor(v));
+    }
+    for (final l in controller.selectedLicenses) {
+      add(l, () => controller.toggleLicense(l));
+    }
+    return chips;
+  }
+}
+
+/// 7 维筛选的底部抽屉。筛选实时生效，底部按钮只负责关闭。
+class FilterSheet {
+  FilterSheet._();
+
+  static Future<void> show() {
+    final controller = Get.find<StoreController>();
+    return Get.bottomSheet<void>(
+      SafeArea(
+        child: _FilterSheetBody(controller: controller),
+      ),
+      backgroundColor: AppColors.background,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.xl),
+        ),
+      ),
+    );
+  }
+}
+
+class _FilterSheetBody extends StatelessWidget {
+  const _FilterSheetBody({required this.controller});
+
+  final StoreController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.of(context).size.height * 0.88,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // 拖拽指示条
+          Center(
+            child: Container(
+              margin: const EdgeInsets.only(top: AppSpace.sm),
+              width: 36,
+              height: 4,
+              decoration: BoxDecoration(
+                color: AppColors.surfaceHigh,
+                borderRadius: BorderRadius.circular(2),
               ),
             ),
           ),
-          // 展开的维度区（小屏防溢出：限高 + 滚动，修复分类展示不全）
-          Obx(
-            () => AnimatedCrossFade(
-              duration: const Duration(milliseconds: 180),
-              crossFadeState: controller.panelExpanded.value
-                  ? CrossFadeState.showFirst
-                  : CrossFadeState.showSecond,
-              firstChild: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxHeight: MediaQuery.of(context).size.height * 0.55,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpace.lg,
+              AppSpace.md,
+              AppSpace.lg,
+              AppSpace.sm,
+            ),
+            child: Row(
+              children: [
+                const Text(
+                  '筛选模型',
+                  style: TextStyle(
+                    color: AppColors.textPrimary,
+                    fontSize: AppFont.heading,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-                child: SingleChildScrollView(
-                  child: _DimensionSections(controller: controller),
+                const Spacer(),
+                Obx(
+                  () => controller.activeFilterCount == 0
+                      ? const SizedBox.shrink()
+                      : GestureDetector(
+                          onTap: controller.clearFilters,
+                          child: const Text(
+                            '清空筛选',
+                            style: TextStyle(
+                              color: AppColors.textTertiary,
+                              fontSize: AppFont.body,
+                            ),
+                          ),
+                        ),
+                ),
+              ],
+            ),
+          ),
+          Flexible(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg),
+              child: _DimensionSections(controller: controller),
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpace.lg,
+              AppSpace.sm,
+              AppSpace.lg,
+              AppSpace.lg,
+            ),
+            decoration: const BoxDecoration(
+              color: AppColors.surface,
+              border: Border(
+                top: BorderSide(color: AppColors.border, width: 0.5),
+              ),
+            ),
+            child: FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.accent,
+                foregroundColor: Colors.black,
+                padding: const EdgeInsets.symmetric(vertical: AppSpace.md),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
               ),
-              secondChild: const SizedBox(width: double.infinity),
+              onPressed: () => Get.back(),
+              child: Obx(
+                () => Text(
+                  '查看 @n 个模型'
+                      .trParams({'n': '${controller.models.length}'}),
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ),
             ),
           ),
         ],
@@ -144,84 +322,76 @@ class _DimensionSections extends StatelessWidget {
     // Obx：领域/垂直等选项为动态 getter，目录就绪或更新后自动刷新
     return Obx(() {
       final models = ModelRepository.to.models;
-      return Padding(
-        padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Divider(color: AppColors.border, height: 1),
-            const SizedBox(height: 10),
-            // 架构维度：专属极客配色 Chip（置顶，最基础的筛选维度）
-            _FormatDimensionTitle(
-              formats: formatsWithMinCount(models),
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _FormatDimensionTitle(formats: formatsWithMinCount(models)),
+          _DimensionTitle(
+            title: '大小',
+            options: _visibleSizeLabels(models),
+            selected: controller.selectedSizes.map((b) => b.label).toList(),
+            onToggle: (label) {
+              final bucket =
+                  SizeBucket.values.firstWhere((b) => b.label == label);
+              controller.toggleSize(bucket);
+            },
+          ),
+          _DimensionTitle(
+            title: '能力',
+            options: capabilitiesWithMinCount(models)
+                .map((c) => c.label)
+                .toList(),
+            selected:
+                controller.selectedCapabilities.map((c) => c.label).toList(),
+            onToggle: (label) {
+              final cap = ModelCapability.values
+                  .firstWhere((c) => c.label == label);
+              controller.toggleCapability(cap);
+            },
+          ),
+          _DimensionTitle(
+            title: '领域',
+            options: optionsWithMinCount(
+              models: models,
+              options: controller.domainOptions,
+              selector: (m) => m.domain,
             ),
-            _DimensionTitle(
-              title: '大小',
-              options: _visibleSizeLabels(models),
-              selected: controller.selectedSizes.map((b) => b.label).toList(),
-              onToggle: (label) {
-                final bucket = SizeBucket.values
-                    .firstWhere((b) => b.label == label);
-                controller.toggleSize(bucket);
-              },
+            selected: controller.selectedDomains.toList(),
+            onToggle: controller.toggleDomain,
+            translateOptions: true,
+          ),
+          _DimensionTitle(
+            title: '垂直',
+            options: optionsWithMinCount(
+              models: models,
+              options: controller.verticalOptions,
+              selector: (m) => m.vertical,
             ),
-            _DimensionTitle(
-              title: '能力',
-              options: capabilitiesWithMinCount(models)
-                  .map((c) => c.label)
-                  .toList(),
-              selected:
-                  controller.selectedCapabilities.map((c) => c.label).toList(),
-              onToggle: (label) {
-                final cap = ModelCapability.values
-                    .firstWhere((c) => c.label == label);
-                controller.toggleCapability(cap);
-              },
+            selected: controller.selectedVerticals.toList(),
+            onToggle: controller.toggleVertical,
+            translateOptions: true,
+          ),
+          _DimensionTitle(
+            title: '厂商',
+            options: optionsWithMinCount(
+              models: models,
+              options: controller.vendorOptions,
+              selector: (m) => m.vendor,
             ),
-            _DimensionTitle(
-              title: '领域',
-              options: optionsWithMinCount(
-                models: models,
-                options: controller.domainOptions,
-                selector: (m) => m.domain,
-              ),
-              selected: controller.selectedDomains.toList(),
-              onToggle: controller.toggleDomain,
-              translateOptions: true,
+            selected: controller.selectedVendors.toList(),
+            onToggle: controller.toggleVendor,
+          ),
+          _DimensionTitle(
+            title: '协议',
+            options: optionsWithMinCount(
+              models: models,
+              options: controller.licenseOptions,
+              selector: (m) => m.license,
             ),
-            _DimensionTitle(
-              title: '垂直',
-              options: optionsWithMinCount(
-                models: models,
-                options: controller.verticalOptions,
-                selector: (m) => m.vertical,
-              ),
-              selected: controller.selectedVerticals.toList(),
-              onToggle: controller.toggleVertical,
-              translateOptions: true,
-            ),
-            _DimensionTitle(
-              title: '厂商',
-              options: optionsWithMinCount(
-                models: models,
-                options: controller.vendorOptions,
-                selector: (m) => m.vendor,
-              ),
-              selected: controller.selectedVendors.toList(),
-              onToggle: controller.toggleVendor,
-            ),
-            _DimensionTitle(
-              title: '协议',
-              options: optionsWithMinCount(
-                models: models,
-                options: controller.licenseOptions,
-                selector: (m) => m.license,
-              ),
-              selected: controller.selectedLicenses.toList(),
-              onToggle: controller.toggleLicense,
-            ),
-          ],
-        ),
+            selected: controller.selectedLicenses.toList(),
+            onToggle: controller.toggleLicense,
+          ),
+        ],
       );
     });
   }
@@ -229,8 +399,7 @@ class _DimensionSections extends StatelessWidget {
   /// 大小档位：只显示模型数 ≥20 的档位（全部不足时回退全部）
   List<String> _visibleSizeLabels(List<AiModel> models) {
     final visible = SizeBucket.values.where((bucket) {
-      final count =
-          models.where((m) => bucket.matches(m.sizeInGB)).length;
+      final count = models.where((m) => bucket.matches(m.sizeInGB)).length;
       return count >= 20;
     }).toList();
     final buckets = visible.isEmpty ? SizeBucket.values : visible;
@@ -258,7 +427,7 @@ class _DimensionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: AppSpace.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -266,14 +435,14 @@ class _DimensionTitle extends StatelessWidget {
             title.tr,
             style: const TextStyle(
               color: AppColors.textTertiary,
-              fontSize: 11,
+              fontSize: AppFont.caption,
               fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSpace.sm),
           Wrap(
-            spacing: 6,
-            runSpacing: 6,
+            spacing: AppSpace.sm,
+            runSpacing: AppSpace.sm,
             children: options.map((opt) {
               final isSelected = selected.contains(opt);
               final display = translateOptions ? opt.tr : opt;
@@ -288,7 +457,7 @@ class _DimensionTitle extends StatelessWidget {
                     color: isSelected
                         ? AppColors.accentSoft
                         : AppColors.surfaceHigh,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                     border: Border.all(
                       color: isSelected
                           ? AppColors.accent
@@ -301,7 +470,7 @@ class _DimensionTitle extends StatelessWidget {
                       color: isSelected
                           ? AppColors.accent
                           : AppColors.textSecondary,
-                      fontSize: 12,
+                      fontSize: AppFont.body,
                     ),
                   ),
                 ),
@@ -326,7 +495,7 @@ class _FormatDimensionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.find<StoreController>();
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: AppSpace.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -334,16 +503,16 @@ class _FormatDimensionTitle extends StatelessWidget {
             '架构'.tr,
             style: const TextStyle(
               color: AppColors.textTertiary,
-              fontSize: 11,
+              fontSize: AppFont.caption,
               fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSpace.sm),
           Obx(() {
             final selected = controller.selectedFormats;
             return Wrap(
-              spacing: 6,
-              runSpacing: 6,
+              spacing: AppSpace.sm,
+              runSpacing: AppSpace.sm,
               children: formats.map((format) {
                 final isSelected = selected.contains(format);
                 return GestureDetector(
@@ -354,22 +523,22 @@ class _FormatDimensionTitle extends StatelessWidget {
                       vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      // LiteRT 选中时直接铺渐变底色；其余用半透明主色
                       gradient: (format == ModelFormat.litert && isSelected)
                           ? FormatTheme.gradientOf(format)
                           : null,
                       color: format == ModelFormat.litert
                           ? (isSelected
-                                ? null
-                                : FormatTheme.softOf(format))
+                              ? null
+                              : FormatTheme.softOf(format))
                           : (isSelected
-                                ? FormatTheme.selectedOf(format)
-                                : FormatTheme.softOf(format)),
-                      borderRadius: BorderRadius.circular(8),
+                              ? FormatTheme.selectedOf(format)
+                              : FormatTheme.softOf(format)),
+                      borderRadius: BorderRadius.circular(AppRadius.sm),
                       border: Border.all(
                         color: isSelected
                             ? FormatTheme.colorOf(format)
-                            : FormatTheme.colorOf(format).withValues(alpha: 0.35),
+                            : FormatTheme.colorOf(format)
+                                .withValues(alpha: 0.35),
                       ),
                     ),
                     child: Row(
@@ -393,7 +562,7 @@ class _FormatDimensionTitle extends StatelessWidget {
                               format,
                               selected: isSelected,
                             ),
-                            fontSize: 12,
+                            fontSize: AppFont.body,
                             fontWeight: isSelected
                                 ? FontWeight.w700
                                 : FontWeight.w500,
