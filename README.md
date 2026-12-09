@@ -40,7 +40,7 @@
 - **API 模型**：导入 OpenAI 兼容接口配置，可接云端或自建服务
 - **多模型协作**：群聊、合作系统角色分工
 - **扩展能力**：Ask 人机问答、Work 工作台、记忆、JS 脚本、DSH 插件、MCP 客户端
-- **四架构真实模型**（v3.5.0）：MNN（阿里淘宝 MNN 官方 24 款，权重 + 配置成对）、LiteRT（Google litert-community 为主，28 款）、Apple Core ML（WhisperKit 35 款组件），加上 GGUF 共四种架构均可筛选且各 20+
+- **四架构真实模型**（v3.5.0）：MNN（阿里淘宝 MNN 官方 24 款，权重 + 配置成对）、LiteRT（Google litert-community 为主，28 款）、Apple Core ML（WhisperKit 36 款组件），加上 GGUF 共四种架构均可筛选且各 20+
 - **LFM 厂商**（v3.5.0）：Liquid AI LFM 全系列 41 款（LFM2 / LFM2.5 / LFM3），覆盖 GGUF 与 MNN；非 GGUF 架构标注「适配中」，暂不支持直接对话
 - **Base 分类**（v3.5.0）：新增「Base」垂直分类（71 个预训练底座），含 GPT-1 社区复刻与 GPT-2 124M / 355M / 774M / 1.5B 全系列，以及 Qwen / Llama / Mistral / Phi 的 BASE 版本；卡片、筛选与进入对话前均明确警告 **Base 并非传统对话模型**
 - **一键导入**（v3.5.0）：DeepSeek / ChatGPT 导出的 JSON、JSONL、Markdown、HTML 与 zip 自动识别，对话进「历史」只读查看；同包内的 DSH 插件自动安装
