@@ -131,13 +131,13 @@ void main() {
       );
     });
 
-    test('厂商：每个选项都有 20+ 模型（含 OpenAI / LFM）', () {
+    test('厂商：每个选项都有 20+ 模型（含 OpenAI / LFM / 字节跳动）', () {
       expectEveryOptionHas20(
         '厂商',
         models.map((m) => m.vendor).toSet(),
         (o) => models.where((m) => m.vendor == o).length,
       );
-      for (final vendor in <String>['OpenAI', 'LFM']) {
+      for (final vendor in <String>['OpenAI', 'LFM', '字节跳动']) {
         expect(models.where((m) => m.vendor == vendor).length,
             greaterThanOrEqualTo(20),
             reason: '$vendor 不足 20');

@@ -104,6 +104,11 @@ class StoreController extends GetxController {
     'mnn': ['mnn', '阿里mnn'],
     'litert': ['litert', 'tflite', 'google'],
     'apple': ['apple', 'mlmodel', 'coreml', 'core ml'],
+    '字节跳动': ['字节跳动', '字节', 'bytedance', 'byte dance', 'seed', '豆包', 'doubao', 'ui-tars', 'uitars'],
+    '字节': ['字节跳动', '字节', 'bytedance', 'byte dance', 'seed', '豆包', 'doubao', 'ui-tars', 'uitars'],
+    'bytedance': ['字节跳动', '字节', 'bytedance', 'byte dance', 'seed', '豆包', 'doubao', 'ui-tars', 'uitars'],
+    '豆包': ['字节跳动', '字节', 'bytedance', '豆包', 'doubao'],
+    'seed': ['seed', '字节跳动', 'bytedance', 'seed-coder', 'seed-oss', 'seedvr'],
   };
 
   /// 展开单个关键词为候选词集合（含自身；未登记别名时仅返回自身）。

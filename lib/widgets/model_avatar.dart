@@ -22,6 +22,8 @@ const Map<String, String> kAuthorIcons = {
   'OpenAI': 'openai',
   '零一万物 01.AI': 'yi01',
   '上海AI实验室': 'shanghaiailab',
+  '字节跳动': 'bytedance',
+  'ByteDance': 'bytedance',
   '学术开源': 'academic',
   '百度': 'baidu',
   '金融社区': 'finance',

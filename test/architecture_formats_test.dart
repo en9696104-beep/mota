@@ -85,6 +85,40 @@ void main() {
     });
   });
 
+  group('字节跳动厂商', () {
+    test('字节跳动有 20+ 模型且覆盖多个真实系列', () {
+      final bd = models.where((m) => m.vendor == '字节跳动').toList();
+      expect(bd.length, greaterThanOrEqualTo(20),
+          reason: '字节跳动只有 ${bd.length} 个模型');
+      final names = bd.map((m) => m.name).join(' ');
+      for (final series in <String>[
+        'Seed-Coder',
+        'Seed-OSS',
+        'UI-TARS',
+        'SeedVR',
+      ]) {
+        expect(names, contains(series), reason: '缺少字节跳动 $series 系列');
+      }
+      for (final m in bd) {
+        expect(m.downloadUrl, isNotNull);
+        expect(Uri.parse(m.downloadUrl!).host, contains('hf-mirror.com'),
+            reason: '${m.name} 下载地址非法');
+      }
+    });
+
+    test('字节跳动视觉模型（UI-TARS）均带投影器', () {
+      final bdVision = models
+          .where((m) =>
+              m.vendor == '字节跳动' && m.hasCapability(ModelCapability.vision))
+          .toList();
+      expect(bdVision, isNotEmpty);
+      for (final m in bdVision) {
+        expect(m.projectorUrl, isNotNull, reason: '${m.name} 缺投影器');
+        expect(m.projectorSizeMB, greaterThan(0));
+      }
+    });
+  });
+
   test('数据无重复 id', () {
     final ids = models.map((m) => m.id).toList();
     expect(ids.length, ids.toSet().length);

@@ -29446,5 +29446,931 @@
     "format": "apple",
     "projectorUrl": null,
     "projectorSizeMB": 0
+  },
+  {
+    "id": "unsloth-seed-coder-8b-instruct-gguf-seed-coder-8b-instruct-q3-k-m",
+    "name": "Seed-Coder-8B-Instruct · Q3_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "代码",
+    "license": "Apache 2.0",
+    "githubRepo": "unsloth/Seed-Coder-8B-Instruct-GGUF",
+    "githubStars": 3000,
+    "params": "8B",
+    "quant": "Q3_K_M",
+    "sizeInGB": 3.87,
+    "tags": [
+      "代码"
+    ],
+    "colorIndex": 0,
+    "description": "字节跳动 Seed-Coder 代码模型（指令版）。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/Seed-Coder-8B-Instruct-GGUF/resolve/main/Seed-Coder-8B-Instruct-Q3_K_M.gguf",
+    "capabilities": [
+      "chat",
+      "code"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "unsloth-seed-coder-8b-instruct-gguf-seed-coder-8b-instruct-q4-k-m",
+    "name": "Seed-Coder-8B-Instruct · Q4_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "代码",
+    "license": "Apache 2.0",
+    "githubRepo": "unsloth/Seed-Coder-8B-Instruct-GGUF",
+    "githubStars": 3000,
+    "params": "8B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 4.72,
+    "tags": [
+      "代码"
+    ],
+    "colorIndex": 1,
+    "description": "字节跳动 Seed-Coder 代码模型（指令版）。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/Seed-Coder-8B-Instruct-GGUF/resolve/main/Seed-Coder-8B-Instruct-Q4_K_M.gguf",
+    "capabilities": [
+      "chat",
+      "code"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "unsloth-seed-coder-8b-instruct-gguf-seed-coder-8b-instruct-q5-k-m",
+    "name": "Seed-Coder-8B-Instruct · Q5_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "代码",
+    "license": "Apache 2.0",
+    "githubRepo": "unsloth/Seed-Coder-8B-Instruct-GGUF",
+    "githubStars": 3000,
+    "params": "8B",
+    "quant": "Q5_K_M",
+    "sizeInGB": 5.49,
+    "tags": [
+      "代码"
+    ],
+    "colorIndex": 2,
+    "description": "字节跳动 Seed-Coder 代码模型（指令版）。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/Seed-Coder-8B-Instruct-GGUF/resolve/main/Seed-Coder-8B-Instruct-Q5_K_M.gguf",
+    "capabilities": [
+      "chat",
+      "code"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "unsloth-seed-coder-8b-instruct-gguf-seed-coder-8b-instruct-q6-k",
+    "name": "Seed-Coder-8B-Instruct · Q6_K（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "代码",
+    "license": "Apache 2.0",
+    "githubRepo": "unsloth/Seed-Coder-8B-Instruct-GGUF",
+    "githubStars": 3000,
+    "params": "8B",
+    "quant": "Q6_K",
+    "sizeInGB": 6.31,
+    "tags": [
+      "代码"
+    ],
+    "colorIndex": 3,
+    "description": "字节跳动 Seed-Coder 代码模型（指令版）。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/Seed-Coder-8B-Instruct-GGUF/resolve/main/Seed-Coder-8B-Instruct-Q6_K.gguf",
+    "capabilities": [
+      "chat",
+      "code"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "unsloth-seed-coder-8b-instruct-gguf-seed-coder-8b-instruct-q8-0",
+    "name": "Seed-Coder-8B-Instruct · Q8_0（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "代码",
+    "license": "Apache 2.0",
+    "githubRepo": "unsloth/Seed-Coder-8B-Instruct-GGUF",
+    "githubStars": 3000,
+    "params": "8B",
+    "quant": "Q8_0",
+    "sizeInGB": 8.17,
+    "tags": [
+      "代码"
+    ],
+    "colorIndex": 4,
+    "description": "字节跳动 Seed-Coder 代码模型（指令版）。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/Seed-Coder-8B-Instruct-GGUF/resolve/main/Seed-Coder-8B-Instruct-Q8_0.gguf",
+    "capabilities": [
+      "chat",
+      "code"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "unsloth-seed-coder-8b-reasoning-gguf-seed-coder-8b-reasoning-q3-k-m",
+    "name": "Seed-Coder-8B-Reasoning · Q3_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "代码",
+    "license": "Apache 2.0",
+    "githubRepo": "unsloth/Seed-Coder-8B-Reasoning-GGUF",
+    "githubStars": 2500,
+    "params": "8B",
+    "quant": "Q3_K_M",
+    "sizeInGB": 3.87,
+    "tags": [
+      "代码"
+    ],
+    "colorIndex": 5,
+    "description": "字节跳动 Seed-Coder 代码模型（推理版）。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/Seed-Coder-8B-Reasoning-GGUF/resolve/main/Seed-Coder-8B-Reasoning-Q3_K_M.gguf",
+    "capabilities": [
+      "chat",
+      "code",
+      "reasoning"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "unsloth-seed-coder-8b-reasoning-gguf-seed-coder-8b-reasoning-q4-k-m",
+    "name": "Seed-Coder-8B-Reasoning · Q4_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "代码",
+    "license": "Apache 2.0",
+    "githubRepo": "unsloth/Seed-Coder-8B-Reasoning-GGUF",
+    "githubStars": 2500,
+    "params": "8B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 4.72,
+    "tags": [
+      "代码"
+    ],
+    "colorIndex": 6,
+    "description": "字节跳动 Seed-Coder 代码模型（推理版）。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/Seed-Coder-8B-Reasoning-GGUF/resolve/main/Seed-Coder-8B-Reasoning-Q4_K_M.gguf",
+    "capabilities": [
+      "chat",
+      "code",
+      "reasoning"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "unsloth-seed-coder-8b-reasoning-gguf-seed-coder-8b-reasoning-q5-k-m",
+    "name": "Seed-Coder-8B-Reasoning · Q5_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "代码",
+    "license": "Apache 2.0",
+    "githubRepo": "unsloth/Seed-Coder-8B-Reasoning-GGUF",
+    "githubStars": 2500,
+    "params": "8B",
+    "quant": "Q5_K_M",
+    "sizeInGB": 5.49,
+    "tags": [
+      "代码"
+    ],
+    "colorIndex": 7,
+    "description": "字节跳动 Seed-Coder 代码模型（推理版）。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/Seed-Coder-8B-Reasoning-GGUF/resolve/main/Seed-Coder-8B-Reasoning-Q5_K_M.gguf",
+    "capabilities": [
+      "chat",
+      "code",
+      "reasoning"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "unsloth-seed-coder-8b-reasoning-gguf-seed-coder-8b-reasoning-q6-k",
+    "name": "Seed-Coder-8B-Reasoning · Q6_K（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "代码",
+    "license": "Apache 2.0",
+    "githubRepo": "unsloth/Seed-Coder-8B-Reasoning-GGUF",
+    "githubStars": 2500,
+    "params": "8B",
+    "quant": "Q6_K",
+    "sizeInGB": 6.31,
+    "tags": [
+      "代码"
+    ],
+    "colorIndex": 8,
+    "description": "字节跳动 Seed-Coder 代码模型（推理版）。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/Seed-Coder-8B-Reasoning-GGUF/resolve/main/Seed-Coder-8B-Reasoning-Q6_K.gguf",
+    "capabilities": [
+      "chat",
+      "code",
+      "reasoning"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "unsloth-seed-coder-8b-reasoning-gguf-seed-coder-8b-reasoning-q8-0",
+    "name": "Seed-Coder-8B-Reasoning · Q8_0（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "代码",
+    "license": "Apache 2.0",
+    "githubRepo": "unsloth/Seed-Coder-8B-Reasoning-GGUF",
+    "githubStars": 2500,
+    "params": "8B",
+    "quant": "Q8_0",
+    "sizeInGB": 8.17,
+    "tags": [
+      "代码"
+    ],
+    "colorIndex": 9,
+    "description": "字节跳动 Seed-Coder 代码模型（推理版）。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/Seed-Coder-8B-Reasoning-GGUF/resolve/main/Seed-Coder-8B-Reasoning-Q8_0.gguf",
+    "capabilities": [
+      "chat",
+      "code",
+      "reasoning"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "second-state-seed-coder-8b-instruct-gguf-seed-coder-8b-instruct-q4-k-m",
+    "name": "Seed-Coder-8B-Instruct · Q4_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "代码",
+    "license": "Apache 2.0",
+    "githubRepo": "second-state/Seed-Coder-8B-Instruct-GGUF",
+    "githubStars": 800,
+    "params": "8B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 4.72,
+    "tags": [
+      "代码"
+    ],
+    "colorIndex": 10,
+    "description": "字节跳动 Seed-Coder 代码模型（second-state 量化）。",
+    "downloadUrl": "https://hf-mirror.com/second-state/Seed-Coder-8B-Instruct-GGUF/resolve/main/Seed-Coder-8B-Instruct-Q4_K_M.gguf",
+    "capabilities": [
+      "chat",
+      "code"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "second-state-seed-coder-8b-instruct-gguf-seed-coder-8b-instruct-q6-k",
+    "name": "Seed-Coder-8B-Instruct · Q6_K（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "代码",
+    "license": "Apache 2.0",
+    "githubRepo": "second-state/Seed-Coder-8B-Instruct-GGUF",
+    "githubStars": 800,
+    "params": "8B",
+    "quant": "Q6_K",
+    "sizeInGB": 6.31,
+    "tags": [
+      "代码"
+    ],
+    "colorIndex": 11,
+    "description": "字节跳动 Seed-Coder 代码模型（second-state 量化）。",
+    "downloadUrl": "https://hf-mirror.com/second-state/Seed-Coder-8B-Instruct-GGUF/resolve/main/Seed-Coder-8B-Instruct-Q6_K.gguf",
+    "capabilities": [
+      "chat",
+      "code"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "second-state-seed-coder-8b-reasoning-gguf-seed-coder-8b-reasoning-q4-k-m",
+    "name": "Seed-Coder-8B-Reasoning · Q4_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "代码",
+    "license": "Apache 2.0",
+    "githubRepo": "second-state/Seed-Coder-8B-Reasoning-GGUF",
+    "githubStars": 800,
+    "params": "8B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 4.72,
+    "tags": [
+      "代码"
+    ],
+    "colorIndex": 12,
+    "description": "字节跳动 Seed-Coder 推理模型（second-state 量化）。",
+    "downloadUrl": "https://hf-mirror.com/second-state/Seed-Coder-8B-Reasoning-GGUF/resolve/main/Seed-Coder-8B-Reasoning-Q4_K_M.gguf",
+    "capabilities": [
+      "chat",
+      "code",
+      "reasoning"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "second-state-seed-coder-8b-reasoning-gguf-seed-coder-8b-reasoning-q6-k",
+    "name": "Seed-Coder-8B-Reasoning · Q6_K（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "代码",
+    "license": "Apache 2.0",
+    "githubRepo": "second-state/Seed-Coder-8B-Reasoning-GGUF",
+    "githubStars": 800,
+    "params": "8B",
+    "quant": "Q6_K",
+    "sizeInGB": 6.31,
+    "tags": [
+      "代码"
+    ],
+    "colorIndex": 13,
+    "description": "字节跳动 Seed-Coder 推理模型（second-state 量化）。",
+    "downloadUrl": "https://hf-mirror.com/second-state/Seed-Coder-8B-Reasoning-GGUF/resolve/main/Seed-Coder-8B-Reasoning-Q6_K.gguf",
+    "capabilities": [
+      "chat",
+      "code",
+      "reasoning"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "mradermacher-seed-coder-8b-base-gguf-seed-coder-8b-base-q4-k-m",
+    "name": "Seed-Coder-8B-Base · Q4_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "Base",
+    "license": "Apache 2.0",
+    "githubRepo": "mradermacher/Seed-Coder-8B-Base-GGUF",
+    "githubStars": 600,
+    "params": "8B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 4.72,
+    "tags": [
+      "Base"
+    ],
+    "colorIndex": 14,
+    "description": "字节跳动 Seed 预训练底座，并非传统对话模型（直接对话通常只会续写文本）。",
+    "downloadUrl": "https://hf-mirror.com/mradermacher/Seed-Coder-8B-Base-GGUF/resolve/main/Seed-Coder-8B-Base.Q4_K_M.gguf",
+    "capabilities": [
+      "foundation"
+    ]
+  },
+  {
+    "id": "mradermacher-seed-coder-8b-base-gguf-seed-coder-8b-base-q6-k",
+    "name": "Seed-Coder-8B-Base · Q6_K（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "Base",
+    "license": "Apache 2.0",
+    "githubRepo": "mradermacher/Seed-Coder-8B-Base-GGUF",
+    "githubStars": 600,
+    "params": "8B",
+    "quant": "Q6_K",
+    "sizeInGB": 6.31,
+    "tags": [
+      "Base"
+    ],
+    "colorIndex": 15,
+    "description": "字节跳动 Seed 预训练底座，并非传统对话模型（直接对话通常只会续写文本）。",
+    "downloadUrl": "https://hf-mirror.com/mradermacher/Seed-Coder-8B-Base-GGUF/resolve/main/Seed-Coder-8B-Base.Q6_K.gguf",
+    "capabilities": [
+      "foundation"
+    ]
+  },
+  {
+    "id": "mradermacher-seed-coder-8b-base-gguf-seed-coder-8b-base-q8-0",
+    "name": "Seed-Coder-8B-Base · Q8_0（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "Base",
+    "license": "Apache 2.0",
+    "githubRepo": "mradermacher/Seed-Coder-8B-Base-GGUF",
+    "githubStars": 600,
+    "params": "8B",
+    "quant": "Q8_0",
+    "sizeInGB": 8.17,
+    "tags": [
+      "Base"
+    ],
+    "colorIndex": 16,
+    "description": "字节跳动 Seed 预训练底座，并非传统对话模型（直接对话通常只会续写文本）。",
+    "downloadUrl": "https://hf-mirror.com/mradermacher/Seed-Coder-8B-Base-GGUF/resolve/main/Seed-Coder-8B-Base.Q8_0.gguf",
+    "capabilities": [
+      "foundation"
+    ]
+  },
+  {
+    "id": "lmstudio-community-seed-oss-36b-instruct-gguf-seed-oss-36b-instruct-q4-k-m",
+    "name": "Seed-OSS-36B-Instruct · Q4_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "lmstudio-community/Seed-OSS-36B-Instruct-GGUF",
+    "githubStars": 2000,
+    "params": "36B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 20.27,
+    "tags": [],
+    "colorIndex": 17,
+    "description": "字节跳动 Seed-OSS 36B 开源模型（指令版）。",
+    "downloadUrl": "https://hf-mirror.com/lmstudio-community/Seed-OSS-36B-Instruct-GGUF/resolve/main/Seed-OSS-36B-Instruct-Q4_K_M.gguf",
+    "capabilities": [
+      "chat",
+      "reasoning"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "lmstudio-community-seed-oss-36b-instruct-gguf-seed-oss-36b-instruct-q6-k",
+    "name": "Seed-OSS-36B-Instruct · Q6_K（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "lmstudio-community/Seed-OSS-36B-Instruct-GGUF",
+    "githubStars": 2000,
+    "params": "36B",
+    "quant": "Q6_K",
+    "sizeInGB": 27.63,
+    "tags": [],
+    "colorIndex": 0,
+    "description": "字节跳动 Seed-OSS 36B 开源模型（指令版）。",
+    "downloadUrl": "https://hf-mirror.com/lmstudio-community/Seed-OSS-36B-Instruct-GGUF/resolve/main/Seed-OSS-36B-Instruct-Q6_K.gguf",
+    "capabilities": [
+      "chat",
+      "reasoning"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "lmstudio-community-seed-oss-36b-instruct-gguf-seed-oss-36b-instruct-q8-0",
+    "name": "Seed-OSS-36B-Instruct · Q8_0（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "lmstudio-community/Seed-OSS-36B-Instruct-GGUF",
+    "githubStars": 2000,
+    "params": "36B",
+    "quant": "Q8_0",
+    "sizeInGB": 35.78,
+    "tags": [],
+    "colorIndex": 1,
+    "description": "字节跳动 Seed-OSS 36B 开源模型（指令版）。",
+    "downloadUrl": "https://hf-mirror.com/lmstudio-community/Seed-OSS-36B-Instruct-GGUF/resolve/main/Seed-OSS-36B-Instruct-Q8_0.gguf",
+    "capabilities": [
+      "chat",
+      "reasoning"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "unsloth-seed-oss-36b-instruct-gguf-seed-oss-36b-instruct-q3-k-m",
+    "name": "Seed-OSS-36B-Instruct · Q3_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "unsloth/Seed-OSS-36B-Instruct-GGUF",
+    "githubStars": 4000,
+    "params": "36B",
+    "quant": "Q3_K_M",
+    "sizeInGB": 16.41,
+    "tags": [],
+    "colorIndex": 2,
+    "description": "字节跳动 Seed-OSS 36B 开源模型（unsloth 量化）。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/Seed-OSS-36B-Instruct-GGUF/resolve/main/Seed-OSS-36B-Instruct-Q3_K_M.gguf",
+    "capabilities": [
+      "chat",
+      "reasoning"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "unsloth-seed-oss-36b-instruct-gguf-seed-oss-36b-instruct-q4-k-m",
+    "name": "Seed-OSS-36B-Instruct · Q4_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "unsloth/Seed-OSS-36B-Instruct-GGUF",
+    "githubStars": 4000,
+    "params": "36B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 20.27,
+    "tags": [],
+    "colorIndex": 3,
+    "description": "字节跳动 Seed-OSS 36B 开源模型（unsloth 量化）。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/Seed-OSS-36B-Instruct-GGUF/resolve/main/Seed-OSS-36B-Instruct-Q4_K_M.gguf",
+    "capabilities": [
+      "chat",
+      "reasoning"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "unsloth-seed-oss-36b-instruct-gguf-seed-oss-36b-instruct-q5-k-m",
+    "name": "Seed-OSS-36B-Instruct · Q5_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "unsloth/Seed-OSS-36B-Instruct-GGUF",
+    "githubStars": 4000,
+    "params": "36B",
+    "quant": "Q5_K_M",
+    "sizeInGB": 23.84,
+    "tags": [],
+    "colorIndex": 4,
+    "description": "字节跳动 Seed-OSS 36B 开源模型（unsloth 量化）。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/Seed-OSS-36B-Instruct-GGUF/resolve/main/Seed-OSS-36B-Instruct-Q5_K_M.gguf",
+    "capabilities": [
+      "chat",
+      "reasoning"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "unsloth-seed-oss-36b-instruct-gguf-seed-oss-36b-instruct-q6-k",
+    "name": "Seed-OSS-36B-Instruct · Q6_K（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "unsloth/Seed-OSS-36B-Instruct-GGUF",
+    "githubStars": 4000,
+    "params": "36B",
+    "quant": "Q6_K",
+    "sizeInGB": 27.63,
+    "tags": [],
+    "colorIndex": 5,
+    "description": "字节跳动 Seed-OSS 36B 开源模型（unsloth 量化）。",
+    "downloadUrl": "https://hf-mirror.com/unsloth/Seed-OSS-36B-Instruct-GGUF/resolve/main/Seed-OSS-36B-Instruct-Q6_K.gguf",
+    "capabilities": [
+      "chat",
+      "reasoning"
+    ],
+    "chatTemplate": "chatml"
+  },
+  {
+    "id": "mradermacher-seed-oss-36b-base-gguf-seed-oss-36b-base-q4-k-m",
+    "name": "Seed-OSS-36B-Base · Q4_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "Base",
+    "license": "Apache 2.0",
+    "githubRepo": "mradermacher/Seed-OSS-36B-Base-GGUF",
+    "githubStars": 700,
+    "params": "36B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 20.27,
+    "tags": [
+      "Base"
+    ],
+    "colorIndex": 6,
+    "description": "字节跳动 Seed 预训练底座，并非传统对话模型（直接对话通常只会续写文本）。",
+    "downloadUrl": "https://hf-mirror.com/mradermacher/Seed-OSS-36B-Base-GGUF/resolve/main/Seed-OSS-36B-Base.Q4_K_M.gguf",
+    "capabilities": [
+      "foundation"
+    ]
+  },
+  {
+    "id": "mradermacher-seed-oss-36b-base-gguf-seed-oss-36b-base-q6-k",
+    "name": "Seed-OSS-36B-Base · Q6_K（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "文本",
+    "vertical": "Base",
+    "license": "Apache 2.0",
+    "githubRepo": "mradermacher/Seed-OSS-36B-Base-GGUF",
+    "githubStars": 700,
+    "params": "36B",
+    "quant": "Q6_K",
+    "sizeInGB": 27.63,
+    "tags": [
+      "Base"
+    ],
+    "colorIndex": 7,
+    "description": "字节跳动 Seed 预训练底座，并非传统对话模型（直接对话通常只会续写文本）。",
+    "downloadUrl": "https://hf-mirror.com/mradermacher/Seed-OSS-36B-Base-GGUF/resolve/main/Seed-OSS-36B-Base.Q6_K.gguf",
+    "capabilities": [
+      "foundation"
+    ]
+  },
+  {
+    "id": "mradermacher-ui-tars-1-5-7b-gguf-ui-tars-1-5-7b-q4-k-m",
+    "name": "UI-TARS-1.5-7B · Q4_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "多模态",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "mradermacher/UI-TARS-1.5-7B-GGUF",
+    "githubStars": 3500,
+    "params": "7B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 4.36,
+    "tags": [
+      "视觉",
+      "GUI"
+    ],
+    "colorIndex": 8,
+    "description": "字节跳动 UI-TARS GUI 智能体（视觉版）。",
+    "downloadUrl": "https://hf-mirror.com/mradermacher/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B.Q4_K_M.gguf",
+    "capabilities": [
+      "chat",
+      "vision"
+    ],
+    "chatTemplate": "chatml",
+    "projectorUrl": "https://hf-mirror.com/mradermacher/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B.mmproj-f16.gguf",
+    "projectorSizeMB": 1291
+  },
+  {
+    "id": "mradermacher-ui-tars-1-5-7b-gguf-ui-tars-1-5-7b-q6-k",
+    "name": "UI-TARS-1.5-7B · Q6_K（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "多模态",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "mradermacher/UI-TARS-1.5-7B-GGUF",
+    "githubStars": 3500,
+    "params": "7B",
+    "quant": "Q6_K",
+    "sizeInGB": 5.82,
+    "tags": [
+      "视觉",
+      "GUI"
+    ],
+    "colorIndex": 9,
+    "description": "字节跳动 UI-TARS GUI 智能体（视觉版）。",
+    "downloadUrl": "https://hf-mirror.com/mradermacher/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B.Q6_K.gguf",
+    "capabilities": [
+      "chat",
+      "vision"
+    ],
+    "chatTemplate": "chatml",
+    "projectorUrl": "https://hf-mirror.com/mradermacher/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B.mmproj-f16.gguf",
+    "projectorSizeMB": 1291
+  },
+  {
+    "id": "mradermacher-ui-tars-1-5-7b-gguf-ui-tars-1-5-7b-q8-0",
+    "name": "UI-TARS-1.5-7B · Q8_0（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "多模态",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "mradermacher/UI-TARS-1.5-7B-GGUF",
+    "githubStars": 3500,
+    "params": "7B",
+    "quant": "Q8_0",
+    "sizeInGB": 7.54,
+    "tags": [
+      "视觉",
+      "GUI"
+    ],
+    "colorIndex": 10,
+    "description": "字节跳动 UI-TARS GUI 智能体（视觉版）。",
+    "downloadUrl": "https://hf-mirror.com/mradermacher/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B.Q8_0.gguf",
+    "capabilities": [
+      "chat",
+      "vision"
+    ],
+    "chatTemplate": "chatml",
+    "projectorUrl": "https://hf-mirror.com/mradermacher/UI-TARS-1.5-7B-GGUF/resolve/main/UI-TARS-1.5-7B.mmproj-f16.gguf",
+    "projectorSizeMB": 1291
+  },
+  {
+    "id": "lmstudio-community-ui-tars-7b-dpo-gguf-ui-tars-7b-dpo-q4-k-m",
+    "name": "UI-TARS-7B-DPO · Q4_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "多模态",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "lmstudio-community/UI-TARS-7B-DPO-GGUF",
+    "githubStars": 1800,
+    "params": "7B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 4.36,
+    "tags": [
+      "视觉",
+      "GUI"
+    ],
+    "colorIndex": 11,
+    "description": "字节跳动 UI-TARS 7B DPO（视觉 GUI）。",
+    "downloadUrl": "https://hf-mirror.com/lmstudio-community/UI-TARS-7B-DPO-GGUF/resolve/main/UI-TARS-7B-DPO-Q4_K_M.gguf",
+    "capabilities": [
+      "chat",
+      "vision"
+    ],
+    "chatTemplate": "chatml",
+    "projectorUrl": "https://hf-mirror.com/lmstudio-community/UI-TARS-7B-DPO-GGUF/resolve/main/mmproj-model-f16.gguf",
+    "projectorSizeMB": 1290
+  },
+  {
+    "id": "lmstudio-community-ui-tars-7b-dpo-gguf-ui-tars-7b-dpo-q6-k",
+    "name": "UI-TARS-7B-DPO · Q6_K（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "多模态",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "lmstudio-community/UI-TARS-7B-DPO-GGUF",
+    "githubStars": 1800,
+    "params": "7B",
+    "quant": "Q6_K",
+    "sizeInGB": 5.82,
+    "tags": [
+      "视觉",
+      "GUI"
+    ],
+    "colorIndex": 12,
+    "description": "字节跳动 UI-TARS 7B DPO（视觉 GUI）。",
+    "downloadUrl": "https://hf-mirror.com/lmstudio-community/UI-TARS-7B-DPO-GGUF/resolve/main/UI-TARS-7B-DPO-Q6_K.gguf",
+    "capabilities": [
+      "chat",
+      "vision"
+    ],
+    "chatTemplate": "chatml",
+    "projectorUrl": "https://hf-mirror.com/lmstudio-community/UI-TARS-7B-DPO-GGUF/resolve/main/mmproj-model-f16.gguf",
+    "projectorSizeMB": 1290
+  },
+  {
+    "id": "lmstudio-community-ui-tars-7b-dpo-gguf-ui-tars-7b-dpo-q8-0",
+    "name": "UI-TARS-7B-DPO · Q8_0（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "多模态",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "lmstudio-community/UI-TARS-7B-DPO-GGUF",
+    "githubStars": 1800,
+    "params": "7B",
+    "quant": "Q8_0",
+    "sizeInGB": 7.54,
+    "tags": [
+      "视觉",
+      "GUI"
+    ],
+    "colorIndex": 13,
+    "description": "字节跳动 UI-TARS 7B DPO（视觉 GUI）。",
+    "downloadUrl": "https://hf-mirror.com/lmstudio-community/UI-TARS-7B-DPO-GGUF/resolve/main/UI-TARS-7B-DPO-Q8_0.gguf",
+    "capabilities": [
+      "chat",
+      "vision"
+    ],
+    "chatTemplate": "chatml",
+    "projectorUrl": "https://hf-mirror.com/lmstudio-community/UI-TARS-7B-DPO-GGUF/resolve/main/mmproj-model-f16.gguf",
+    "projectorSizeMB": 1290
+  },
+  {
+    "id": "lmstudio-community-ui-tars-2b-sft-gguf-ui-tars-2b-sft-q4-k-m",
+    "name": "UI-TARS-2B-SFT · Q4_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "多模态",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "lmstudio-community/UI-TARS-2B-SFT-GGUF",
+    "githubStars": 1200,
+    "params": "2B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 1.04,
+    "tags": [
+      "视觉",
+      "GUI"
+    ],
+    "colorIndex": 14,
+    "description": "字节跳动 UI-TARS 2B SFT（视觉 GUI）。",
+    "downloadUrl": "https://hf-mirror.com/lmstudio-community/UI-TARS-2B-SFT-GGUF/resolve/main/UI-TARS-2B-SFT-Q4_K_M.gguf",
+    "capabilities": [
+      "chat",
+      "vision"
+    ],
+    "chatTemplate": "chatml",
+    "projectorUrl": "https://hf-mirror.com/lmstudio-community/UI-TARS-2B-SFT-GGUF/resolve/main/mmproj-model-f16.gguf",
+    "projectorSizeMB": 1270
+  },
+  {
+    "id": "lmstudio-community-ui-tars-2b-sft-gguf-ui-tars-2b-sft-q8-0",
+    "name": "UI-TARS-2B-SFT · Q8_0（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "多模态",
+    "vertical": "通用",
+    "license": "Apache 2.0",
+    "githubRepo": "lmstudio-community/UI-TARS-2B-SFT-GGUF",
+    "githubStars": 1200,
+    "params": "2B",
+    "quant": "Q8_0",
+    "sizeInGB": 1.76,
+    "tags": [
+      "视觉",
+      "GUI"
+    ],
+    "colorIndex": 15,
+    "description": "字节跳动 UI-TARS 2B SFT（视觉 GUI）。",
+    "downloadUrl": "https://hf-mirror.com/lmstudio-community/UI-TARS-2B-SFT-GGUF/resolve/main/UI-TARS-2B-SFT-Q8_0.gguf",
+    "capabilities": [
+      "chat",
+      "vision"
+    ],
+    "chatTemplate": "chatml",
+    "projectorUrl": "https://hf-mirror.com/lmstudio-community/UI-TARS-2B-SFT-GGUF/resolve/main/mmproj-model-f16.gguf",
+    "projectorSizeMB": 1270
+  },
+  {
+    "id": "cmeka-seedvr2-gguf-seedvr2-ema-3b-q4-k-m",
+    "name": "SeedVR2 · Q4_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "视频",
+    "vertical": "图像",
+    "license": "Apache 2.0",
+    "githubRepo": "cmeka/SeedVR2-GGUF",
+    "githubStars": 900,
+    "params": "3B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 1.86,
+    "tags": [
+      "视频生成"
+    ],
+    "colorIndex": 16,
+    "description": "字节跳动 SeedVR2 视频生成模型。",
+    "downloadUrl": "https://hf-mirror.com/cmeka/SeedVR2-GGUF/resolve/main/seedvr2_ema_3b-Q4_K_M.gguf",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "cmeka-seedvr2-gguf-seedvr2-ema-3b-q8-0",
+    "name": "SeedVR2 · Q8_0（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "视频",
+    "vertical": "图像",
+    "license": "Apache 2.0",
+    "githubRepo": "cmeka/SeedVR2-GGUF",
+    "githubStars": 900,
+    "params": "3B",
+    "quant": "Q8_0",
+    "sizeInGB": 3.41,
+    "tags": [
+      "视频生成"
+    ],
+    "colorIndex": 17,
+    "description": "字节跳动 SeedVR2 视频生成模型。",
+    "downloadUrl": "https://hf-mirror.com/cmeka/SeedVR2-GGUF/resolve/main/seedvr2_ema_3b-Q8_0.gguf",
+    "capabilities": [
+      "image"
+    ]
+  },
+  {
+    "id": "cmeka-seedvr2-gguf-seedvr2-ema-7b-q4-k-m",
+    "name": "SeedVR2 · Q4_K_M（字节跳动）",
+    "author": "字节跳动",
+    "vendor": "字节跳动",
+    "domain": "视频",
+    "vertical": "图像",
+    "license": "Apache 2.0",
+    "githubRepo": "cmeka/SeedVR2-GGUF",
+    "githubStars": 900,
+    "params": "7B",
+    "quant": "Q4_K_M",
+    "sizeInGB": 4.43,
+    "tags": [
+      "视频生成"
+    ],
+    "colorIndex": 0,
+    "description": "字节跳动 SeedVR2 视频生成模型。",
+    "downloadUrl": "https://hf-mirror.com/cmeka/SeedVR2-GGUF/resolve/main/seedvr2_ema_7b-Q4_K_M.gguf",
+    "capabilities": [
+      "image"
+    ]
   }
 ]

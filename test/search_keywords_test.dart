@@ -67,6 +67,16 @@ void main() {
       expect(StoreController.expandKeyword('mnn'), contains('mnn'));
       expect(StoreController.expandKeyword('qwen3'), <String>['qwen3']);
     });
+
+    test('字节跳动厂商别名展开（字节 / bytedance / 豆包 / seed）', () {
+      for (final word in <String>['字节跳动', '字节', 'bytedance', '豆包', 'seed']) {
+        expect(
+          StoreController.expandKeyword(word),
+          containsAll(<String>['字节跳动', 'bytedance']),
+          reason: '关键词 $word 未展开为字节跳动同义词',
+        );
+      }
+    });
   });
 
   group('搜索索引', () {
