@@ -22,10 +22,64 @@ class DownloadedModelCard extends StatelessWidget {
 
   /// 进入对话页：按架构路由——GGUF 走 llama.cpp 引擎；
   /// MNN / LiteRT / Apple 引擎适配中，弹优雅提示并阻止进入，防止闪退
-  void _openChat() {
+  Future<void> _openChat() async {
     if (model.format != ModelFormat.gguf) {
       _showEnginePendingToast(model.format);
       return;
+    }
+    if (model.isBase) {
+      final confirmed = await Get.dialog<bool>(
+        AlertDialog(
+          backgroundColor: AppColors.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          title: Row(
+            children: [
+              const Icon(Icons.warning_amber_rounded,
+                  color: AppColors.warning, size: 20),
+              const SizedBox(width: 8),
+              Text(
+                '并非传统对话模型'.tr,
+                style: const TextStyle(
+                  color: AppColors.warning,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          content: Text(
+            'Base 是预训练底座：直接对话通常只会续写文本，不会按指令回答问题。仍要进入对话吗？'
+                .tr,
+            style: const TextStyle(
+              color: AppColors.textSecondary,
+              fontSize: 13,
+              height: 1.5,
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Get.back(result: false),
+              child: Text(
+                '取消'.tr,
+                style: const TextStyle(color: AppColors.textSecondary),
+              ),
+            ),
+            TextButton(
+              onPressed: () => Get.back(result: true),
+              child: Text(
+                '仍要进入'.tr,
+                style: const TextStyle(
+                  color: AppColors.warning,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true) return;
     }
     final controller = Get.find<MyModelsController>();
     final path = controller.pathFor(model.id);
@@ -293,6 +347,17 @@ class DownloadedModelCard extends StatelessWidget {
               runSpacing: 4,
               children: model.tags.take(2).map((t) => TagChip(t)).toList(),
             ),
+            if (model.isBase) ...[
+              const SizedBox(height: 4),
+              Text(
+                'Base · 并非传统对话模型'.tr,
+                style: const TextStyle(
+                  color: AppColors.warning,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
             const Spacer(),
             Row(
               children: [

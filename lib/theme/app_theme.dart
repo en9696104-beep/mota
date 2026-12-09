@@ -14,6 +14,8 @@ class AppColors {
   static const Color accent = Color(0xFF00E5A0); // 主题色（薄荷绿）
   static const Color accentSoft = Color(0x1F00E5A0); // 主题色弱填充
   static const Color danger = Color(0xFFFF6B6B); // 危险 / 删除
+  static const Color warning = Color(0xFFF5A524); // Base 等非对话模型提示
+  static const Color warningSoft = Color(0x1FF5A524);
 
   /// 头像渐变色，按 colorIndex 循环取用
   static const List<List<Color>> avatarGradients = <List<Color>>[

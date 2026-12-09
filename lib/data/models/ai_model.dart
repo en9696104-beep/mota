@@ -18,7 +18,10 @@ enum ModelCapability {
   reasoning('推理', '数理逻辑 / 思维链'),
 
   /// 图像 / 视频生成（FLUX、SDXL 等）：产出素材，不做图像理解
-  image('绘图', '文生图 / 图生图 / 视频生成');
+  image('绘图', '文生图 / 图生图 / 视频生成'),
+
+  /// 预训练底座（Base）：不是指令微调的对话模型，对话时通常只会续写文本
+  foundation('基础模型', '预训练底座 · 非传统对话模型');
 
   const ModelCapability(this.label, this.hint);
 
@@ -214,6 +217,10 @@ class AiModel {
   /// 是否具备某能力（按生效能力判断）
   bool hasCapability(ModelCapability c) => effectiveCapabilities.contains(c);
 
+  /// 是否为预训练底座模型（Base）：不能当作传统对话模型使用
+  bool get isBase =>
+      vertical == 'Base' || capabilities.contains(ModelCapability.foundation);
+
   /// 按 domain/vertical/tags 推导能力（商店数据未声明时的兜底）
   List<ModelCapability> _deriveCapabilities() {
     final result = <ModelCapability>{};
@@ -232,8 +239,11 @@ class AiModel {
     if (generatesMedia) {
       result.add(ModelCapability.image);
     }
-    // 文本类模型默认具备对话能力
-    if (domain == '文本' || domain == '多模态' || domain == '全模态') {
+    // Base 是预训练底座，绝不能推导成对话模型
+    if (isBase) {
+      result.add(ModelCapability.foundation);
+    } else if (domain == '文本' || domain == '多模态' || domain == '全模态') {
+      // 文本类模型默认具备对话能力
       result.add(ModelCapability.chat);
     }
     if (!generatesMedia &&

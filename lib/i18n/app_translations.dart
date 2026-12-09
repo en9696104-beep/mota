@@ -207,6 +207,14 @@ class AppTranslations extends Translations {
     '移除': 'Remove',
     '复制地址': 'Copy URL',
     '启动失败': 'Start failed',
+    '基础模型': 'Foundation',
+    'Base · 并非传统对话模型': 'Base · Not a chat model',
+    '并非传统对话模型': 'Not a chat model',
+    '仍要进入': 'Continue anyway',
+    'Base 是预训练底座：直接对话通常只会续写文本，不会按指令回答问题。仍要进入对话吗？':
+        'Base is a pretrained foundation model: chatting usually continues text instead of following instructions. Still open chat?',
+    'Base 并非传统对话模型，直接对话通常只会续写文本而非回答问题。':
+        'Base is not a traditional chat model; direct chatting usually continues text rather than answering questions.',
     '我的': 'Me',
     '偏好': 'Preferences',
     '模型与能力': 'Models & Capabilities',

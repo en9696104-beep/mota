@@ -371,6 +371,10 @@ class _DimensionSections extends StatelessWidget {
             onToggle: controller.toggleVertical,
             translateOptions: true,
           ),
+          if (controller.selectedVerticals.contains('Base')) ...[
+            const SizedBox(height: 6),
+            const _BaseHint(),
+          ],
           _DimensionTitle(
             title: '厂商',
             options: optionsWithMinCount(
@@ -570,6 +574,49 @@ class _FormatDimensionTitle extends StatelessWidget {
               }).toList(),
             );
           }),
+        ],
+      ),
+    );
+  }
+}
+
+
+/// 选中 Base 时的醒目提示：避免把预训练底座当成对话模型使用
+class _BaseHint extends StatelessWidget {
+  const _BaseHint();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpace.sm,
+        vertical: AppSpace.sm,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.warningSoft,
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(
+            Icons.warning_amber_rounded,
+            size: 15,
+            color: AppColors.warning,
+          ),
+          const SizedBox(width: AppSpace.xs),
+          Expanded(
+            child: Text(
+              'Base 并非传统对话模型，直接对话通常只会续写文本而非回答问题。'
+                  .tr,
+              style: const TextStyle(
+                color: AppColors.warning,
+                fontSize: AppFont.caption,
+                height: 1.4,
+              ),
+            ),
+          ),
         ],
       ),
     );
