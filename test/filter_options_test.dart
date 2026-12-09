@@ -131,14 +131,17 @@ void main() {
       );
     });
 
-    test('厂商：每个选项都有 20+ 模型（含 OpenAI）', () {
+    test('厂商：每个选项都有 20+ 模型（含 OpenAI / LFM）', () {
       expectEveryOptionHas20(
         '厂商',
         models.map((m) => m.vendor).toSet(),
         (o) => models.where((m) => m.vendor == o).length,
       );
-      expect(models.where((m) => m.vendor == 'OpenAI').length,
-          greaterThanOrEqualTo(20));
+      for (final vendor in <String>['OpenAI', 'LFM']) {
+        expect(models.where((m) => m.vendor == vendor).length,
+            greaterThanOrEqualTo(20),
+            reason: '$vendor 不足 20');
+      }
     });
 
     test('协议：每个选项都有 20+ 模型（含 CreativeML / EXAONE）', () {
@@ -166,8 +169,8 @@ void main() {
     });
 
     test('架构与体积：每个档位都有 20+ 模型', () {
-      // 架构维度按数据中实际存在的格式校验（无量产模型的架构不进筛选）
-      for (final f in formatsWithMinCount(models)) {
+      // 四种架构（GGUF / MNN / LiteRT / Apple）均已补齐真实模型
+      for (final f in ModelFormat.values) {
         final count = models.where((m) => m.format == f).length;
         expect(count, greaterThanOrEqualTo(20),
             reason: '架构 / ${f.label} 只有 $count 个模型');

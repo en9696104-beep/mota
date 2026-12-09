@@ -80,6 +80,7 @@ enum ModelFormat {
   static ModelFormat fromExtension(String ext) {
     switch (ext.toLowerCase()) {
       case '.mnn':
+      case '.mnn.weight':
         return ModelFormat.mnn;
       case '.litertlm':
       case '.tflite':
