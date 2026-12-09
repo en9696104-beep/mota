@@ -209,6 +209,33 @@ class AiModel {
   /// 是否需要配套投影器（多模态/语音类模型）
   bool get needsProjector => projectorUrl != null && projectorUrl!.isNotEmpty;
 
+  /// 搜索索引：把所有可检索字段拼成一条归一化（小写）字符串。
+  ///
+  /// 除名称 / id / 厂商 / 描述外，还纳入作者、标签、参数量、量化、领域、
+  /// 垂直分类、协议、架构格式与能力标签，保证「按关键词」能命中隐藏属性
+  /// （例如搜 "vision" 命中视觉模型、搜 "MNN" 命中 MNN 架构）。
+  String get searchIndex {
+    final capText = effectiveCapabilities
+        .map((c) => '${c.name} ${c.label} ${c.hint}')
+        .join(' ');
+    return [
+      name,
+      id,
+      author,
+      vendor,
+      description,
+      params,
+      quant,
+      domain,
+      vertical,
+      license,
+      format.name,
+      format.label,
+      ...tags,
+      capText,
+    ].join(' ').toLowerCase();
+  }
+
   /// 生效的能力列表：JSON 显式声明优先，否则按元数据推导
   List<ModelCapability> get effectiveCapabilities {
     if (capabilities.isNotEmpty) return capabilities;

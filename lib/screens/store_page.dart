@@ -22,6 +22,7 @@ class StorePage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _SearchBar(controller: controller),
+          _HotKeywords(controller: controller),
           const FilterPanel(),
           Obx(
             () => Padding(
@@ -183,7 +184,7 @@ class _SearchBar extends StatelessWidget {
           ),
           cursorColor: AppColors.accent,
           decoration: InputDecoration(
-            hintText: '搜索模型名称 / 厂商 / 描述'.tr,
+            hintText: '搜索模型 / 厂商 / 标签 / 能力，空格分隔多关键词'.tr,
             hintStyle: const TextStyle(
               color: AppColors.textTertiary,
               fontSize: AppFont.body,
@@ -213,6 +214,65 @@ class _SearchBar extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// 热门搜索关键词：一键填充，帮助用户发现「按能力 / 架构」搜索的用法。
+/// 仅在没有输入关键词时显示，避免干扰已聚焦的搜索结果。
+class _HotKeywords extends StatelessWidget {
+  const _HotKeywords({required this.controller});
+
+  final StoreController controller;
+
+  static const List<String> _words = <String>[
+    '视觉',
+    '代码',
+    '推理',
+    '语音',
+    'Base',
+    'GGUF',
+    'MNN',
+    'LFM',
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(
+      () => controller.searchQuery.value.isNotEmpty
+          ? const SizedBox.shrink()
+          : Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpace.lg,
+                0,
+                AppSpace.lg,
+                AppSpace.xs,
+              ),
+              child: SizedBox(
+                height: 30,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: _words.length,
+                  separatorBuilder: (_, __) => const SizedBox(width: 6),
+                  itemBuilder: (_, i) {
+                    final word = _words[i];
+                    return ActionChip(
+                      label: Text(
+                        word,
+                        style: const TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: AppFont.caption,
+                        ),
+                      ),
+                      backgroundColor: AppColors.surface,
+                      side: const BorderSide(color: AppColors.border),
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      onPressed: () => controller.setSearch(word),
+                    );
+                  },
+                ),
+              ),
+            ),
     );
   }
 }

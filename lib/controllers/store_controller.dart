@@ -62,13 +62,61 @@ class StoreController extends GetxController {
   /// 投影器补装进度（与主模型进度分开，互不干扰）
   final projectorProgress = <String, double>{}.obs;
 
-  /// 搜索关键词（对名称 / 厂商 / 描述做大小写不敏感匹配）
+  /// 搜索关键词（空格分隔多词 AND；命中 AiModel.searchIndex 全部可检索字段）
   final searchQuery = ''.obs;
+
+  /// 当前生效的关键词列表（已归一化、去空、同义词展开前的原始词）。
+  /// 供 UI 显示已输入关键词 chip 与测试使用。
+  List<String> get searchKeywords => splitKeywords(searchQuery.value);
 
   void setSearch(String value) {
     if (searchQuery.value == value) return;
     searchQuery.value = value;
     _applyFilter();
+  }
+
+  /// 按空格拆分关键词（兼容全角空格 / 逗号 / 顿号），去空并去重。
+  static List<String> splitKeywords(String raw) {
+    if (raw.trim().isEmpty) return const <String>[];
+    return raw
+        .split(RegExp(r'[\s,，、]+'))
+        .map((w) => w.trim().toLowerCase())
+        .where((w) => w.isNotEmpty)
+        .toSet()
+        .toList();
+  }
+
+  /// 关键词同义词表：输入别名时等价展开为多个候选词（任一命中即可）。
+  /// 例如「视觉 / vision / 图像理解」都能命中具备 vision 能力的模型。
+  static const Map<String, List<String>> _keywordAliases = {
+    '视觉': ['视觉', 'vision', '多模态', '图像理解', 'vlm'],
+    'vision': ['视觉', 'vision', '多模态', '图像理解', 'vlm'],
+    '语音': ['语音', 'asr', 'tts', '语音识别', '语音合成', 'audio'],
+    'asr': ['语音', 'asr', '语音识别', 'speech'],
+    'tts': ['语音', 'tts', '语音合成'],
+    '绘图': ['绘图', 'image', '文生图', '图像生成', 'sdxl', 'flux', 'stable diffusion'],
+    '代码': ['代码', 'code', 'coder', '编程'],
+    '推理': ['推理', 'reasoning', '思维链', '深度思考', 'r1'],
+    '向量': ['向量', 'embedding', 'embed', 'rerank', '重排'],
+    'base': ['base', '基础模型', '预训练', '底座', 'foundation'],
+    '基础模型': ['base', '基础模型', '预训练', '底座', 'foundation'],
+    'gguf': ['gguf', 'llama.cpp'],
+    'mnn': ['mnn', '阿里mnn'],
+    'litert': ['litert', 'tflite', 'google'],
+    'apple': ['apple', 'mlmodel', 'coreml', 'core ml'],
+  };
+
+  /// 展开单个关键词为候选词集合（含自身；未登记别名时仅返回自身）。
+  static List<String> expandKeyword(String word) =>
+      _keywordAliases[word] ?? [word];
+
+  /// 多关键词 AND 匹配：每个关键词（含同义词）都必须在搜索索引中命中。
+  bool matchesKeywords(AiModel m) {
+    final index = m.searchIndex;
+    for (final word in searchKeywords) {
+      if (!expandKeyword(word).any(index.contains)) return false;
+    }
+    return true;
   }
 
   /// 筛选面板是否展开（保留旧接口兼容，现由底部抽屉承载）
@@ -426,12 +474,7 @@ class StoreController extends GetxController {
   }
 
   bool _matchAll(AiModel m) {
-    final q = searchQuery.value.trim().toLowerCase();
-    if (q.isNotEmpty) {
-      final haystack =
-          '${m.name} ${m.id} ${m.vendor} ${m.description}'.toLowerCase();
-      if (!haystack.contains(q)) return false;
-    }
+    if (searchKeywords.isNotEmpty && !matchesKeywords(m)) return false;
     if (selectedSizes.isNotEmpty &&
         !selectedSizes.any((b) => b.matches(m.sizeInGB))) {
       return false;

@@ -239,6 +239,8 @@ class AppTranslations extends Translations {
     '清空筛选': 'Clear filters',
     '查看 @n 个模型': 'Show @n models',
     '搜索模型名称 / 厂商 / 描述': 'Search name / vendor / description',
+    '搜索模型 / 厂商 / 标签 / 能力，空格分隔多关键词':
+        'Search name / vendor / tags / capabilities, space-separated keywords',
     '@n 个本地模型': '@n local models',
     '连接外部应用': 'Connect Apps',
     '一键接入常用工具服务，本地模型即可调用其能力':
