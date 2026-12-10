@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'bmoe_backend.dart';
+
 /// 一个导入的远程 API 模型（OpenAI 兼容 /chat/completions）
 class ApiModelConfig {
   ApiModelConfig({
@@ -11,6 +13,10 @@ class ApiModelConfig {
     required this.baseUrl,
     required this.apiKey,
     required this.model,
+    this.kind = 'api',
+    this.offloadMode = '',
+    this.ggufPath = '',
+    this.contextSize = 0,
   });
 
   /// 本地唯一 id（聊天记录以 api:<id> 作为 modelId 持久化）
@@ -22,12 +28,34 @@ class ApiModelConfig {
   /// 请求体里的 model 字段（如 deepseek-chat、gpt-4o-mini）
   String model;
 
+  /// 配置来源：'api' 为普通 OpenAI 兼容模型；'bmoe' 为 BigMoeOnEdge 后端。
+  String kind;
+
+  /// BMOE 专家卸载模式（BmoeOffloadMode.name），仅 kind='bmoe' 时有效。
+  String offloadMode;
+
+  /// BMOE 服务端加载的 GGUF 路径（用于重现启动命令），普通 API 模型为空。
+  String ggufPath;
+
+  /// BMOE 上下文长度，0 表示未设置。
+  int contextSize;
+
+  /// 是否为 BMOE 专家卸载后端
+  bool get isBmoe => kind == 'bmoe';
+
+  /// 对应专家卸载模式（非法值回退为 auto）
+  BmoeOffloadMode get bmoeMode => BmoeOffloadMode.fromName(offloadMode);
+
   Map<String, dynamic> toJson() => <String, dynamic>{
     'id': id,
     'name': name,
     'baseUrl': baseUrl,
     'apiKey': apiKey,
     'model': model,
+    'kind': kind,
+    'offloadMode': offloadMode,
+    'ggufPath': ggufPath,
+    'contextSize': contextSize,
   };
 
   static ApiModelConfig fromJson(Map<String, dynamic> json) => ApiModelConfig(
@@ -36,6 +64,10 @@ class ApiModelConfig {
         baseUrl: _str(json['baseUrl'], ''),
         apiKey: _str(json['apiKey'], ''),
         model: _str(json['model'], ''),
+        kind: _str(json['kind'], 'api'),
+        offloadMode: _str(json['offloadMode'], ''),
+        ggufPath: _str(json['ggufPath'], ''),
+        contextSize: (json['contextSize'] as num?)?.toInt() ?? 0,
       );
 
   /// 容错取值：非字符串值（损坏数据）安全转为字符串
@@ -110,6 +142,10 @@ class ApiModelService extends GetxService {
     required String baseUrl,
     required String apiKey,
     required String model,
+    String kind = 'api',
+    String offloadMode = '',
+    String ggufPath = '',
+    int contextSize = 0,
   }) async {
     final config = ApiModelConfig(
       id: DateTime.now().microsecondsSinceEpoch.toRadixString(36),
@@ -117,6 +153,10 @@ class ApiModelService extends GetxService {
       baseUrl: baseUrl.trim(),
       apiKey: apiKey.trim(),
       model: model.trim(),
+      kind: kind,
+      offloadMode: offloadMode,
+      ggufPath: ggufPath.trim(),
+      contextSize: contextSize,
     );
     configs.add(config);
     await _persist();

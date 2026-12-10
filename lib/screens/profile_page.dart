@@ -59,6 +59,12 @@ class ProfilePage extends StatelessWidget {
             section: SettingsSection.localApi,
           ),
           _EntryTile(
+            icon: Icons.memory_outlined,
+            title: 'BMOE 专家卸载',
+            subtitle: '运行超过内存大小的 MoE 模型',
+            section: SettingsSection.bmoe,
+          ),
+          _EntryTile(
             icon: Icons.extension_outlined,
             title: '外部应用',
             subtitle: 'MCP 预设与配置导入',

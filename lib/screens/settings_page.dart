@@ -15,6 +15,7 @@ import '../services/apk_install_service.dart';
 import '../services/remote/api_model_service.dart';
 import '../services/update_checker.dart';
 import '../theme/app_theme.dart';
+import '../widgets/bmoe_section.dart';
 import '../widgets/mcp_preset_sheet.dart';
 import '../widgets/model_avatar.dart';
 import '../widgets/model_name_text.dart';
@@ -26,6 +27,7 @@ enum SettingsSection {
   memory('记忆', Icons.psychology_outlined),
   apiModels('API 模型', Icons.cloud_outlined),
   localApi('本地 API', Icons.dns_outlined),
+  bmoe('BMOE 专家卸载', Icons.memory_outlined),
   mcp('外部应用', Icons.extension_outlined),
   plugins('DSH 插件', Icons.extension_outlined),
   scripts('JS 脚本', Icons.code_outlined),
@@ -271,6 +273,9 @@ class _SettingsPageState extends State<SettingsPage> {
         const _SectionTitle('API 模型'),
         const _ApiModelsSection(),
         const SizedBox(height: AppSpace.xl),
+        const _SectionTitle('BMOE 专家卸载'),
+        const BmoeSection(),
+        const SizedBox(height: AppSpace.xl),
         const _SectionTitle('插件'),
         const _DshSection(),
         const SizedBox(height: AppSpace.xl),
@@ -334,6 +339,10 @@ class _SettingsPageState extends State<SettingsPage> {
       case SettingsSection.localApi:
         return const <Widget>[
           _ApiSection(),
+        ];
+      case SettingsSection.bmoe:
+        return const <Widget>[
+          BmoeSection(),
         ];
       case SettingsSection.mcp:
         return const <Widget>[

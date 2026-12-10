@@ -39,6 +39,7 @@
 - **关键词搜索**：搜索覆盖名称 / 厂商 / 描述 / 标签 / 参数量 / 量化 / 领域 / 能力 / 架构；空格分隔多个关键词为 AND 关系，内置同义词（视觉 / vision、语音 / asr、绘图、代码、推理、向量、Base、GGUF / MNN / LiteRT / Apple 等），首屏提供热门关键词一键搜索；全部 1139 个模型下载地址经 HEAD 实测可达（含字节跳动 40 个唯一链接，全 200）
 - **投影器可选**（v3.4.0）：下载 OCR / 视觉 / 语音等多模态模型时可关闭投影器，只下主模型省流量与空间；日后想用多模态，在「我的模型」卡片点「补装投影器」单独补下即可
 - **API 模型**：导入 OpenAI 兼容接口配置，可接云端或自建服务
+- **BMOE 专家卸载**（v3.5.0）：通过 OpenAI 兼容协议连接本机运行的 [BigMoeOnEdge](https://github.com/Helldez/BigMoeOnEdge) 服务，运行超过内存大小的 MoE 模型（专家按需从磁盘流式加载）。提供四种专家卸载模式：自动规划（`--auto`）、专家流式 + 内存缓存（ `--moe-stream --cache-mb auto`）、专家流式 + 显卡缓存（`--device-cache-mb auto`）、关闭卸载纯 mmap；一键生成启动命令、测试连通性、添加后即可在「API 模型」中直接对话。引擎为 Helldez 的 **Apache-2.0** 开源项目，MOTA 仅通过 HTTP API 接入，未复制其源码
 - **多模型协作**：群聊、合作系统角色分工
 - **扩展能力**：Ask 人机问答、Work 工作台、记忆、JS 脚本、DSH 插件、MCP 客户端
 - **四架构真实模型**（v3.5.0）：MNN（阿里淘宝 MNN 官方 24 款，权重 + 配置成对）、LiteRT（Google litert-community 为主，28 款）、Apple Core ML（WhisperKit 36 款组件），加上 GGUF 共四种架构均可筛选且各 20+

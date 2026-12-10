@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:mota/screens/profile_page.dart';
 
 /// 前端改版结构契约：
-/// 1. 「我的」页按 偏好 / 模型与能力 / 系统 三组聚合 10 个二级入口
+/// 1. 「我的」页按 偏好 / 模型与能力 / 系统 三组聚合二级入口（含 BMOE 专家卸载）
 /// 2. 底部导航为 5 个 Tab（模型 / 商店 / 对话 / 工作 / 我的）
 void main() {
   testWidgets('我的页聚合全部二级入口且分组清晰', (tester) async {
@@ -21,22 +21,26 @@ void main() {
       expect(find.text(label), findsOneWidget, reason: '顶部缺少: $label');
     }
 
-    // 滚动到底部：ListView 懒加载，底部入口在滚动后才构建
-    for (int i = 0; i < 8; i++) {
-      await tester.drag(find.byType(ListView), const Offset(0, -400));
+    // 「模型与能力」组前两项：初始视口可见
+    for (final label in <String>['API 模型', '本地 API']) {
+      expect(find.text(label), findsOneWidget, reason: '缺少: $label');
+    }
+
+    // 滚动两次后：BMOE / 外部应用 / 底部「系统」组全部进入视口
+    for (int i = 0; i < 2; i++) {
+      await tester.drag(find.byType(ListView), const Offset(0, -300));
       await tester.pumpAndSettle();
     }
     for (final label in <String>[
-      '系统',
-      'API 模型',
-      '本地 API',
+      'BMOE 专家卸载',
       '外部应用',
       'DSH 插件',
       'JS 脚本',
+      '系统',
       '关于与更新',
       '商店数据',
     ]) {
-      expect(find.text(label), findsOneWidget, reason: '底部缺少: $label');
+      expect(find.text(label), findsOneWidget, reason: '滚动后缺少: $label');
     }
   });
 
