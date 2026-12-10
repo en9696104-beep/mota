@@ -98,6 +98,19 @@ flutter build linux --release    # Linux x64
 
 Android 产物需满足 16KB 页对齐（本项目已验证所有 ELF64 动态库兼容）。Linux 产物位于 `build/linux/x64/release/bundle/`。
 
+### Windows x64
+
+Flutter 的 `build windows` **只能在 Windows 主机上执行**（依赖 Visual Studio 的 MSVC 工具链），Linux/macOS 无法交叉编译。两种方式：
+
+```powershell
+# 方式一：本地构建（Windows 10/11 + VS2022 "Desktop development with C++" + Flutter）
+.\scripts\build_windows.ps1
+```
+
+- 方式二：推送 `v*` 标签或在 Actions 页手动触发 **Build Windows** 工作流，runner 会自动构建并把 zip 上传到 Artifacts / Release。
+
+产物为 `mota-v<版本>-windows-x64.zip`，解压后运行 `mota.exe`（同目录 `data/` 为运行资源，不可拆分）。原生推理依赖 llamadart 的 llama.cpp Windows 二进制（Vulkan，无 GPU 回退 CPU），无需额外安装。
+
 ## 许可证与版权
 
 本项目采用 **Apache License 2.0**：
